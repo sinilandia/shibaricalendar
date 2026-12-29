@@ -1065,6 +1065,11 @@ html[data-mode="dark"] .event-card[data-org="club_more"] .org-marker {
   border-radius: 12px;
   background-color: #FFFFFF;
   display: block;
+  transition: filter 220ms ease;
+}
+
+html[data-mode="dark"] .gcal-iframe {
+  filter: invert(0.92) hue-rotate(180deg) contrast(0.95) brightness(0.95);
 }
 
 @media (max-width: 639px) {
