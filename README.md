@@ -55,7 +55,7 @@ Then open `http://localhost:8000`.
 
 ## Privacy & Security
 
-- No analytics, tracking, or cookies (only `localStorage` for your Light/Dark mode preference).
+- Cookie-free, privacy-friendly visit counting via [GoatCounter](https://www.goatcounter.com) (no cookies, no personal data stored; only `localStorage` for your Light/Dark mode preference).
 - Strict `https://` + domain allowlist enforced in [apps-script/Code.gs](apps-script/Code.gs), [scripts/build_from_csv.py](scripts/build_from_csv.py), and [site/app.js](site/app.js).
 - Formula-injection guard (`safeCell_`) prefixes scraped values starting with `=`, `+`, `-`, `@`, `\t`, or `\r` before writing to Sheets.
 - Pure DOM text rendering (`textContent`, zero `innerHTML`) prevents XSS.

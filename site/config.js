@@ -4,6 +4,7 @@ window.SHIBARI_CALENDAR_CONFIG = {
   timezone: 'Europe/Helsinki',
   dataUrl: './data/events.json',
   icsPath: './events.ics',
+  goatcounterCode: 'sinilandia',
   googleCalendar: {
     addUrl:
       'https://calendar.google.com/calendar/u/0?cid=YjU3OWJlODA2OGE4MGUyZjQ4NDM5YTFkZTEwMmNkYTM5ZTE0OTAzMGQ5OGMxOTczMjY2NTdmZTk1MDdhZTFmNkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t',

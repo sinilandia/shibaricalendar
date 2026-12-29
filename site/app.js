@@ -661,6 +661,39 @@
       });
   }
 
+  function loadVisitorCounter() {
+    var gcCode = cfg && cfg.goatcounterCode;
+    var wrap = document.getElementById('retro-counter');
+    var digitsEl = document.getElementById('retro-counter-digits');
+    if (!gcCode || !wrap || !digitsEl) return;
+
+    var url = 'https://' + encodeURIComponent(String(gcCode).trim()) + '.goatcounter.com/counter/TOTAL.json';
+    setTimeout(function () {
+      fetch(url, { mode: 'cors' })
+        .then(function (resp) {
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          return resp.json();
+        })
+        .then(function (data) {
+          var digits = String((data && data.count) || '').replace(/[^0-9]/g, '');
+          if (!digits) return;
+          var padded = digits.padStart(5, '0');
+          digitsEl.textContent = '';
+          for (var i = 0; i < padded.length; i++) {
+            var cell = document.createElement('span');
+            cell.className = 'retro-digit';
+            cell.textContent = padded.charAt(i);
+            digitsEl.appendChild(cell);
+          }
+          wrap.title = Number(digits).toLocaleString() + ' total visits';
+          wrap.classList.remove('hidden');
+        })
+        .catch(function () {
+          // Stay hidden gracefully if disabled, blocked, or offline.
+        });
+    }, 400);
+  }
+
   function wireControls() {
     document.getElementById('btn-theme-toggle').addEventListener('click', function () {
       setTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
@@ -719,4 +752,5 @@
   wireControls();
   renderFooter();
   loadEvents();
+  loadVisitorCounter();
 })();
