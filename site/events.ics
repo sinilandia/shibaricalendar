@@ -8,7 +8,7 @@ X-WR-TIMEZONE:Europe/Helsinki
 X-WR-CALDESC:Shibari classes, workshops and peer rope in Helsinki
 BEGIN:VEVENT
 UID:kakumeikan-2026-12-30-jam-evening-open-level@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20261230T160000Z
 DTEND:20261230T200000Z
 SUMMARY:Jam evening (open level) (Kakumei Kan)
@@ -21,7 +21,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-06-shibari-alkeiskurssi-pareille@shibari-calendar.lo
  cal
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270106T090000Z
 DTEND:20270106T120000Z
 SUMMARY:[SOLD OUT] Shibari alkeiskurssi pareille (Kakumei Kan)
@@ -35,7 +35,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-06-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270106T160000Z
 DTEND:20270106T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
@@ -50,20 +50,19 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubmore-2027-01-07@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270107T153000Z
 DTEND:20270107T190000Z
 SUMMARY:Bondage playnight (Club More)
 LOCATION:Vallila
-DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nCheck club
- -more.com/bondageplaynight/ for monthly teaching themes.\n\nDetails & tick
- ets: https://club-more.com/bondageplaynight/
+DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nDetails & 
+ tickets: https://club-more.com/bondageplaynight/
 URL:https://club-more.com/bondageplaynight/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9163@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270112T164500Z
 DTEND:20270112T200000Z
 SUMMARY:Shibari Ropeplay - Salonki (Shibari Ropeplay)
@@ -84,7 +83,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-13-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270113T160000Z
 DTEND:20270113T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
@@ -99,20 +98,19 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubmore-2027-01-14@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270114T153000Z
 DTEND:20270114T190000Z
 SUMMARY:Bondage playnight (Club More)
 LOCATION:Vallila
-DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nCheck club
- -more.com/bondageplaynight/ for monthly teaching themes.\n\nDetails & tick
- ets: https://club-more.com/bondageplaynight/
+DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nDetails & 
+ tickets: https://club-more.com/bondageplaynight/
 URL:https://club-more.com/bondageplaynight/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9036@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270116T090000Z
 DTEND:20270116T140000Z
 SUMMARY:Shibari Ropeplay alkeiskurssi (Shibari Ropeplay)
@@ -132,7 +130,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9160@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270119T164500Z
 DTEND:20270119T200000Z
 SUMMARY:Shibari Ropeplay - Opetus (Shibari Ropeplay)
@@ -153,7 +151,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-20-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270120T160000Z
 DTEND:20270120T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
@@ -168,21 +166,20 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubmore-2027-01-21@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270121T153000Z
 DTEND:20270121T190000Z
 SUMMARY:Bondage playnight (Club More)
 LOCATION:Vallila
-DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nCheck club
- -more.com/bondageplaynight/ for monthly teaching themes.\n\nDetails & tick
- ets: https://club-more.com/bondageplaynight/
+DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nDetails & 
+ tickets: https://club-more.com/bondageplaynight/
 URL:https://club-more.com/bondageplaynight/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-23-performance-evening-by-osian-kinbaku-praqu@shibar
  i-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270123T163000Z
 DTEND:20270123T183000Z
 SUMMARY:Performance evening by Osian Kinbaku (Praque) and SaaraTsuru (Kakum
@@ -195,7 +192,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9166@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270126T164500Z
 DTEND:20270126T200000Z
 SUMMARY:Shibari Ropeplay - Labwork (Shibari Ropeplay)
@@ -216,7 +213,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-27-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270127T160000Z
 DTEND:20270127T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
@@ -231,21 +228,20 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubmore-2027-01-28@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270128T153000Z
 DTEND:20270128T190000Z
 SUMMARY:Bondage playnight (Club More)
 LOCATION:Vallila
-DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nCheck club
- -more.com/bondageplaynight/ for monthly teaching themes.\n\nDetails & tick
- ets: https://club-more.com/bondageplaynight/
+DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nDetails & 
+ tickets: https://club-more.com/bondageplaynight/
 URL:https://club-more.com/bondageplaynight/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-28-coaching-session-open-level@shibari-calendar.loca
  l
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270128T160000Z
 DTEND:20270128T190000Z
 SUMMARY:Coaching session (open level) (Kakumei Kan)
@@ -258,7 +254,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-30-suspension-practice-saturday-advanced-jono@shibar
  i-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270130T090000Z
 DTEND:20270130T160000Z
 SUMMARY:[SOLD OUT] Suspension practice Saturday (advanced) JONO (Kakumei Ka
@@ -273,7 +269,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-31-hashira-workshop-intermediate-jono@shibari-calend
  ar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270131T090000Z
 DTEND:20270131T160000Z
 SUMMARY:[SOLD OUT] Hashira workshop (intermediate++) JONO (Kakumei Kan)
@@ -286,7 +282,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9165@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270202T164500Z
 DTEND:20270202T200000Z
 SUMMARY:Shibari Ropeplay - Salonki: Styles and Stories (Shibari Ropeplay)
@@ -308,7 +304,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-03-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270203T160000Z
 DTEND:20270203T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
@@ -323,7 +319,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9161@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270209T164500Z
 DTEND:20270209T200000Z
 SUMMARY:Shibari Ropeplay - Opetus (Shibari Ropeplay)
@@ -344,7 +340,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-10-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270210T160000Z
 DTEND:20270210T200000Z
 SUMMARY:Wednesday workshop and evening jam (intermediate) (Kakumei Kan)
@@ -358,7 +354,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-11-suspension-practice-advanced@shibari-calendar.loc
  al
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270211T160000Z
 DTEND:20270211T190000Z
 SUMMARY:Suspension practice (advanced) (Kakumei Kan)
@@ -370,7 +366,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9167@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270216T164500Z
 DTEND:20270216T200000Z
 SUMMARY:Shibari Ropeplay - Labwork (Shibari Ropeplay)
@@ -391,7 +387,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-17-beginners-jam-evening-beginners@shibari-calendar.
  local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270217T160000Z
 DTEND:20270217T190000Z
 SUMMARY:Beginners jam evening (beginners ) (Kakumei Kan)
@@ -404,7 +400,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9164@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270223T164500Z
 DTEND:20270223T200000Z
 SUMMARY:Shibari Ropeplay - Salonki (Shibari Ropeplay)
@@ -425,7 +421,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-24-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270224T160000Z
 DTEND:20270224T200000Z
 SUMMARY:Wednesday workshop and evening jam (intermediate) (Kakumei Kan)
@@ -438,7 +434,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9162@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270302T164500Z
 DTEND:20270302T200000Z
 SUMMARY:Shibari Ropeplay - Opetus (Shibari Ropeplay)
@@ -458,7 +454,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9168@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270309T164500Z
 DTEND:20270309T200000Z
 SUMMARY:Shibari Ropeplay - Labwork (Shibari Ropeplay)
@@ -478,7 +474,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9037@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270320T090000Z
 DTEND:20270320T140000Z
 SUMMARY:Shibari Ropeplay alkeiskurssi (Shibari Ropeplay)
@@ -498,7 +494,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9038@shibari-calendar.local
-DTSTAMP:20261229T183322Z
+DTSTAMP:20261229T190757Z
 DTSTART:20270529T080000Z
 DTEND:20270529T130000Z
 SUMMARY:Shibari Ropeplay alkeiskurssi (Shibari Ropeplay)

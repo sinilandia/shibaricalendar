@@ -1197,7 +1197,7 @@ function scrapeClubMore_(today) {
         location: 'Vallila',
         status: 'open',
         price: '10 €',
-        notes: 'Check club-more.com/bondageplaynight/ for monthly teaching themes.',
+        notes: '',
         url: CONFIG.SOURCES.CLUB_MORE_PAGE,
         source_url: CONFIG.SOURCES.CLUB_MORE_CALENDAR,
         last_seen: today,

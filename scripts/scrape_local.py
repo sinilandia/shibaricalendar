@@ -779,7 +779,7 @@ def scrape_club_more(today: str) -> List[Dict[str, str]]:
                 "location": "Vallila",
                 "status": "open",
                 "price": "10 €",
-                "notes": "Check club-more.com/bondageplaynight/ for monthly teaching themes.",
+                "notes": "",
                 "url": SOURCES["CLUB_MORE_PAGE"],
                 "source_url": SOURCES["CLUB_MORE_CALENDAR"],
                 "last_seen": today,
