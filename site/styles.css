@@ -224,18 +224,42 @@ html[data-mode="dark"] {
   }
 }
 
+.site-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-logo {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: block;
+}
+
 .site-title {
   margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: "Unbounded", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
   line-height: 1.15;
   color: var(--ink);
 }
 
 @media (min-width: 640px) {
+  .site-title-row {
+    gap: 12px;
+  }
+
+  .site-logo {
+    width: 36px;
+    height: 36px;
+  }
+
   .site-title {
-    font-size: 34px;
+    font-size: 25px;
   }
 }
 
@@ -664,9 +688,10 @@ html[data-mode="dark"] .footer-org-link[data-org="club_more"] .org-marker {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-family: "Unbounded", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--month-fg);
   background-color: var(--month-bg);
@@ -680,6 +705,7 @@ html[data-mode="dark"] .footer-org-link[data-org="club_more"] .org-marker {
 .month-count {
   padding: 3px 10px;
   border-radius: 9999px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 12px;
   font-weight: 600;
   background-color: var(--month-count-bg);
