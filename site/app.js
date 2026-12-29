@@ -669,7 +669,7 @@
 
     var url = 'https://' + encodeURIComponent(String(gcCode).trim()) + '.goatcounter.com/counter/TOTAL.json';
     setTimeout(function () {
-      fetch(url, { mode: 'cors' })
+      fetch(url, { mode: 'cors', cache: 'no-store' })
         .then(function (resp) {
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
           return resp.json();
@@ -685,7 +685,7 @@
             cell.textContent = padded.charAt(i);
             digitsEl.appendChild(cell);
           }
-          wrap.title = Number(digits).toLocaleString() + ' total visits';
+          wrap.title = Number(digits).toLocaleString() + ' total visits (updates periodically)';
           wrap.classList.remove('hidden');
         })
         .catch(function () {
