@@ -23,7 +23,7 @@ A zero-cost (€0/month), zero-Google-Cloud aggregator for shibari classes, work
 4. Reload the Google Sheet — you'll see a new **Shibari Calendar** menu in the top bar:
    - Click **Shibari Calendar → Run full scrape & sync** (approve the one-time *"Google hasn't verified this app"* prompt via **Advanced → Go to [project]**).
    - This creates the 4 tabs (`Scraped`, `Overrides`, `Manual`, `Published`), populates them, and diff-syncs upcoming events into your public Google Calendar.
-   - Click **Shibari Calendar → Install daily trigger (06:00)** so it updates every morning automatically.
+   - Click **Shibari Calendar → Install twice-daily triggers (06:00 & 18:00)** so it updates every morning and evening automatically.
 
 ### 2. Publish ONLY the `Published` tab as CSV
 1. In your Google Sheet, go to **File → Share → Publish to web**.
@@ -42,7 +42,7 @@ A zero-cost (€0/month), zero-Google-Cloud aggregator for shibari classes, work
 *(Even before setting `PUBLISHED_SHEET_CSV_URL`, the GitHub Action falls back to `scripts/scrape_local.py` so the site works right away!)*
 
 ## Managing Events in Your Sheet
-- **`Scraped`** *(auto-updated daily)* — leave this tab alone; the scraper manages it.
+- **`Scraped`** *(auto-updated twice daily)* — leave this tab alone; the scraper manages it.
 - **`Overrides`** *(yours, never overwritten)* — copy any `event_id` from `Scraped`, fill in only the columns you want to fix (e.g. change `start_date`, `price`, `beginner_friendly`, or `status`), or set `hidden` to `TRUE` to remove an event. Then click **Shibari Calendar → Rebuild from Overrides & Manual**.
 - **`Manual`** *(yours, never overwritten)* — add one-off visiting teachers, pop-ups, or events from other Finnish cities!
 

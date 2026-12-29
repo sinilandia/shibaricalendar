@@ -49,6 +49,7 @@ const CONFIG = {
     HS_WORKSHOPS: 'https://www.helsinkishibari.com/workshops',
     HS_PEER_ROPE: 'https://www.helsinkishibari.com/peer-rope',
     KAKUMEI_KAN: 'https://kakumeikan.fi/workshops/',
+    KAKUMEI_KAN_API: 'https://kakumeikan.fi/wp-json/wc/store/v1/products?per_page=100',
     CLUBX: 'https://clubx.biletti.fi/',
     CLUB_MORE_API: 'https://club-more.com/wp-json/wp/v2/pages/229',
     CLUB_MORE_PAGE: 'https://club-more.com/bondageplaynight/',
@@ -105,7 +106,7 @@ function onOpen() {
     .addItem('Rebuild from Overrides & Manual', 'rebuildAndSyncOnly')
     .addSeparator()
     .addItem('Setup / verify tabs', 'setupSheets')
-    .addItem('Install daily trigger (06:00)', 'installDailyTrigger')
+    .addItem('Install twice-daily triggers (06:00 & 18:00)', 'installDailyTrigger')
     .addToUi();
 }
 
@@ -143,13 +144,15 @@ function installDailyTrigger() {
       ScriptApp.deleteTrigger(t);
     }
   });
-  ScriptApp.newTrigger('runFullScrapeAndSync')
-    .timeBased()
-    .inTimezone(CONFIG.TIMEZONE)
-    .atHour(6)
-    .everyDays(1)
-    .create();
-  Logger.log('Installed daily 06:00 Europe/Helsinki trigger for runFullScrapeAndSync.');
+  [6, 18].forEach((hour) => {
+    ScriptApp.newTrigger('runFullScrapeAndSync')
+      .timeBased()
+      .inTimezone(CONFIG.TIMEZONE)
+      .atHour(hour)
+      .everyDays(1)
+      .create();
+  });
+  Logger.log('Installed twice-daily (06:00 & 18:00 Europe/Helsinki) triggers for runFullScrapeAndSync.');
 }
 
 // ============================================================================
@@ -572,6 +575,105 @@ function scrapeClubX_(today) {
 }
 
 // 2. Kakumei Kan (WordPress / WooCommerce)
+function normalizeKakumeiKanUrl_(url) {
+  return String(url || '').trim().replace(/\/+$/, '').toLowerCase();
+}
+
+function probeUrlNoRedirect_(url) {
+  try {
+    const res = UrlFetchApp.fetch(url, {
+      method: 'get',
+      muteHttpExceptions: true,
+      followRedirects: false,
+      headers: { 'User-Agent': CONFIG.USER_AGENT },
+    });
+    const code = res.getResponseCode();
+    const headers = res.getHeaders() || {};
+    let location = '';
+    const keys = Object.keys(headers);
+    for (let i = 0; i < keys.length; i++) {
+      if (keys[i].toLowerCase() === 'location') {
+        const val = headers[keys[i]];
+        const rawLoc = Array.isArray(val) ? val[0] : val;
+        if (rawLoc) location = resolveUrl_(String(rawLoc), url);
+        break;
+      }
+    }
+    return { code, location };
+  } catch (e) {
+    Logger.log(`Kakumei Kan URL probe skipped for ${url}: ${e}`);
+    return null;
+  }
+}
+
+function extractKakumeiKanDate_(product) {
+  if (!product) return '';
+  const fields = [product.name, product.description, product.short_description];
+  const dateRe = /\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b/;
+  for (let i = 0; i < fields.length; i++) {
+    const text = cleanText_(stripHtml_(fields[i]));
+    if (!text) continue;
+    const m = text.match(dateRe);
+    if (!m) continue;
+    const d = Number(m[1]);
+    const mo = Number(m[2]);
+    const y = Number(m[3]);
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d) {
+      return formatYmd_(y, mo, d);
+    }
+  }
+  return '';
+}
+
+function fetchKakumeiKanProductsByUrl_() {
+  const byUrl = {};
+  try {
+    const raw = fetchText_(CONFIG.SOURCES.KAKUMEI_KAN_API);
+    const products = JSON.parse(raw);
+    if (!Array.isArray(products)) {
+      Logger.log('Kakumei Kan Store API skipped: response was not an array');
+      return byUrl;
+    }
+    products.forEach((p) => {
+      if (!p || !p.permalink) return;
+      const key = normalizeKakumeiKanUrl_(p.permalink);
+      if (key) byUrl[key] = p;
+    });
+  } catch (e) {
+    Logger.log('Kakumei Kan Store API skipped: ' + e);
+  }
+  return byUrl;
+}
+
+function extractKakumeiKanTimes_(product) {
+  if (!product) return { start_time: '', end_time: '' };
+
+  const kloRe = /(?:^|[^a-zäöå])klo\.?\s*(\d{1,2})(?:[:.](\d{2}))?\s*[-–—]\s*(\d{1,2})(?:[:.](\d{2}))?(?!\d)/i;
+  const colonRe = /\b(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})\b/;
+  const fields = [product.description, product.short_description];
+
+  for (let i = 0; i < fields.length; i++) {
+    const text = cleanText_(stripHtml_(fields[i]));
+    if (!text) continue;
+    const m = text.match(kloRe) || text.match(colonRe);
+    if (!m) continue;
+
+    const sh = Number(m[1]);
+    const sm = m[2] !== undefined ? Number(m[2]) : 0;
+    const eh = Number(m[3]);
+    const em = m[4] !== undefined ? Number(m[4]) : 0;
+    if (sh >= 0 && sh <= 23 && sm >= 0 && sm <= 59 && eh >= 0 && eh <= 23 && em >= 0 && em <= 59) {
+      return {
+        start_time: `${pad2_(sh)}:${pad2_(sm)}`,
+        end_time: `${pad2_(eh)}:${pad2_(em)}`,
+      };
+    }
+  }
+
+  return { start_time: '', end_time: '' };
+}
+
 function scrapeKakumeiKan_(today) {
   const html = fetchText_(CONFIG.SOURCES.KAKUMEI_KAN);
   const pMatches = html.match(/<p[^>]*class="[^"]*wp-block-paragraph[^"]*"[^>]*>[\s\S]*?<\/p>/gi) || [];
@@ -661,7 +763,15 @@ function scrapeKakumeiKan_(today) {
     majorityYear[k] = bestY;
   });
 
-  return rawItems.map((it) => {
+  const productsByUrl = fetchKakumeiKanProductsByUrl_();
+  const hasStoreProducts = Object.keys(productsByUrl).length > 0;
+  const listedUrls = {};
+  rawItems.forEach((it) => {
+    listedUrls[normalizeKakumeiKanUrl_(it.href)] = true;
+  });
+
+  const results = [];
+  rawItems.forEach((it) => {
     let year = it.year;
     if (it.slugYear && year === it.slugYear + 1) {
       year = it.slugYear;
@@ -669,13 +779,54 @@ function scrapeKakumeiKan_(today) {
       year = majorityYear[it.monthGroup];
     }
 
-    const startDate = formatYmd_(year, it.month, it.day);
-    const endDate = it.endDay ? formatYmd_(year, it.endMonth || it.month, it.endDay) : startDate;
+    let startDate = formatYmd_(year, it.month, it.day);
+    let endDate = it.endDay ? formatYmd_(year, it.endMonth || it.month, it.endDay) : startDate;
+    let effectiveHref = it.href;
+    const hrefKey = normalizeKakumeiKanUrl_(effectiveHref);
+    let product = productsByUrl[hrefKey];
+
+    if (!product && hasStoreProducts && startDate >= today && /^https:\/\/(?:www\.)?kakumeikan\.fi\/tuote\//i.test(effectiveHref)) {
+      const probe = probeUrlNoRedirect_(effectiveHref);
+      if (probe) {
+        if (probe.code === 404 || probe.code === 410) {
+          return;
+        }
+        if (probe.code >= 300 && probe.code < 400 && probe.location) {
+          const targetKey = normalizeKakumeiKanUrl_(probe.location);
+          if (targetKey !== hrefKey) {
+            if (listedUrls[targetKey] || !/\/tuote\//i.test(targetKey)) {
+              return;
+            }
+            if (productsByUrl[targetKey]) {
+              product = productsByUrl[targetKey];
+              effectiveHref = product.permalink || probe.location;
+              listedUrls[targetKey] = true;
+              const redirectedDate = extractKakumeiKanDate_(product);
+              if (redirectedDate) {
+                startDate = redirectedDate;
+                endDate = redirectedDate;
+              }
+            }
+          }
+        }
+      }
+    }
 
     let status = 'open';
     if (/sold\s*out|loppuunmyyty/i.test(it.rest)) status = 'sold_out';
     else if (/\bfull\b|täynnä/i.test(it.rest)) status = 'full';
     else if (/cancel|peruttu/i.test(it.rest)) status = 'cancelled';
+
+    if (product && status === 'open') {
+      const prodName = cleanText_(stripHtml_(product.name));
+      if (/cancel|peruttu/i.test(prodName)) {
+        status = 'cancelled';
+      } else if (/sold\s*out|loppuunmyyty/i.test(prodName) || product.is_in_stock === false) {
+        status = 'sold_out';
+      } else if (/\bfull\b|täynnä/i.test(prodName)) {
+        status = 'full';
+      }
+    }
 
     const title = cleanText_(
       it.rest
@@ -689,8 +840,9 @@ function scrapeKakumeiKan_(today) {
                      !/intermediate|advanced|suspension/i.test(title);
 
     const eventId = `kakumeikan-${startDate}-${slugify_(title).slice(0, 42)}`;
+    const times = extractKakumeiKanTimes_(product);
 
-    return {
+    results.push({
       event_id: eventId,
       city: CONFIG.DEFAULT_CITY,
       org: 'kakumei_kan',
@@ -700,17 +852,19 @@ function scrapeKakumeiKan_(today) {
       beginner_friendly: beginner ? 'TRUE' : 'FALSE',
       start_date: startDate,
       end_date: endDate,
-      start_time: '',
-      end_time: '',
+      start_time: times.start_time,
+      end_time: times.end_time,
       location: 'Hakaniemi',
       status,
       price: '',
       notes: '',
-      url: sanitizeUrl_(it.href) || CONFIG.SOURCES.KAKUMEI_KAN,
+      url: sanitizeUrl_(effectiveHref) || CONFIG.SOURCES.KAKUMEI_KAN,
       source_url: CONFIG.SOURCES.KAKUMEI_KAN,
       last_seen: today,
-    };
+    });
   });
+
+  return results;
 }
 
 // 3. Helsinki Shibari Workshops (Squarespace)

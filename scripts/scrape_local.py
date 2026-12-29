@@ -14,6 +14,7 @@ import html as html_lib
 import json
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -36,6 +37,7 @@ SOURCES = {
     "HS_WORKSHOPS": "https://www.helsinkishibari.com/workshops",
     "HS_PEER_ROPE": "https://www.helsinkishibari.com/peer-rope",
     "KAKUMEI_KAN": "https://kakumeikan.fi/workshops/",
+    "KAKUMEI_KAN_API": "https://kakumeikan.fi/wp-json/wc/store/v1/products?per_page=100",
     "CLUBX": "https://clubx.biletti.fi/",
     "CLUB_MORE_API": "https://club-more.com/wp-json/wp/v2/pages/229",
     "CLUB_MORE_PAGE": "https://club-more.com/bondageplaynight/",
@@ -225,6 +227,94 @@ def scrape_clubx(today: str) -> List[Dict[str, str]]:
 
 
 # 2. Kakumei Kan
+def normalize_kakumei_kan_url(url: str) -> str:
+    return (url or "").strip().rstrip("/").lower()
+
+
+def probe_url_no_redirect(url: str) -> Optional[tuple[int, str]]:
+    class _NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    opener = urllib.request.build_opener(_NoRedirect())
+    req = urllib.request.Request(url, method="GET", headers={"User-Agent": USER_AGENT})
+    try:
+        with opener.open(req, timeout=15) as resp:
+            loc = resp.headers.get("Location") or ""
+            return (resp.status, urllib.parse.urljoin(url, loc) if loc else "")
+    except urllib.error.HTTPError as exc:
+        loc = exc.headers.get("Location") if exc.headers else ""
+        return (exc.code, urllib.parse.urljoin(url, loc) if loc else "")
+    except Exception as exc:
+        print(f"[WARN] Kakumei Kan URL probe skipped for {url}: {exc}", file=sys.stderr)
+        return None
+
+
+def extract_kakumei_kan_date(product: Optional[dict]) -> str:
+    if not product:
+        return ""
+    date_re = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
+    for field in ("name", "description", "short_description"):
+        text = clean_text(strip_html(str(product.get(field) or "")))
+        if not text:
+            continue
+        m = date_re.search(text)
+        if not m:
+            continue
+        try:
+            return fmt_ymd(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+        except ValueError:
+            continue
+    return ""
+
+
+def fetch_kakumei_kan_products_by_url() -> Dict[str, dict]:
+    by_url: Dict[str, dict] = {}
+    try:
+        raw = fetch_text(SOURCES["KAKUMEI_KAN_API"])
+        products = json.loads(raw)
+        if not isinstance(products, list):
+            print("[WARN] Kakumei Kan Store API skipped: response was not a list", file=sys.stderr)
+            return by_url
+        for p in products:
+            if not isinstance(p, dict) or not p.get("permalink"):
+                continue
+            key = normalize_kakumei_kan_url(str(p["permalink"]))
+            if key:
+                by_url[key] = p
+    except Exception as exc:
+        print(f"[WARN] Kakumei Kan Store API skipped: {exc}", file=sys.stderr)
+    return by_url
+
+
+def extract_kakumei_kan_times(product: Optional[dict]) -> tuple[str, str]:
+    if not product:
+        return ("", "")
+
+    klo_re = re.compile(
+        r"(?:^|[^a-zäöå])klo\.?\s*(\d{1,2})(?:[:.](\d{2}))?\s*[-–—]\s*(\d{1,2})(?:[:.](\d{2}))?(?!\d)",
+        re.I,
+    )
+    colon_re = re.compile(r"\b(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})\b")
+
+    for field in ("description", "short_description"):
+        text = clean_text(strip_html(str(product.get(field) or "")))
+        if not text:
+            continue
+        m = klo_re.search(text) or colon_re.search(text)
+        if not m:
+            continue
+
+        sh = int(m.group(1))
+        sm = int(m.group(2)) if m.group(2) is not None else 0
+        eh = int(m.group(3))
+        em = int(m.group(4)) if m.group(4) is not None else 0
+        if 0 <= sh <= 23 and 0 <= sm <= 59 and 0 <= eh <= 23 and 0 <= em <= 59:
+            return (f"{sh:02d}:{sm:02d}", f"{eh:02d}:{em:02d}")
+
+    return ("", "")
+
+
 def scrape_kakumei_kan(today: str) -> List[Dict[str, str]]:
     html_src = fetch_text(SOURCES["KAKUMEI_KAN"])
     p_matches = re.findall(r'<p[^>]*class="[^"]*wp-block-paragraph[^"]*"[^>]*>[\s\S]*?</p>', html_src, re.I)
@@ -289,6 +379,9 @@ def scrape_kakumei_kan(today: str) -> List[Dict[str, str]]:
         group_counts.setdefault(mg, Counter())[int(it["slug_year"] or it["year"])] += 1  # type: ignore[arg-type]
     majority_year = {mg: cnt.most_common(1)[0][0] for mg, cnt in group_counts.items() if cnt}
 
+    products_by_url = fetch_kakumei_kan_products_by_url()
+    has_store_products = bool(products_by_url)
+    listed_urls = {normalize_kakumei_kan_url(str(it["href"])) for it in raw_items}
     results: List[Dict[str, str]] = []
     for it in raw_items:
         year = int(it["year"])  # type: ignore[arg-type]
@@ -303,6 +396,34 @@ def scrape_kakumei_kan(today: str) -> List[Dict[str, str]]:
         day = int(it["day"])  # type: ignore[arg-type]
         start_date = fmt_ymd(year, month, day)
         end_date = fmt_ymd(year, month, int(it["end_day"])) if it["end_day"] else start_date  # type: ignore[arg-type]
+        effective_href = str(it["href"])
+        href_key = normalize_kakumei_kan_url(effective_href)
+        product = products_by_url.get(href_key)
+
+        if (
+            not product
+            and has_store_products
+            and start_date >= today
+            and re.match(r"^https://(?:www\.)?kakumeikan\.fi/tuote/", effective_href, re.I)
+        ):
+            probe = probe_url_no_redirect(effective_href)
+            if probe is not None:
+                code, location = probe
+                if code in (404, 410):
+                    continue
+                if 300 <= code < 400 and location:
+                    target_key = normalize_kakumei_kan_url(location)
+                    if target_key != href_key:
+                        if target_key in listed_urls or "/tuote/" not in target_key:
+                            continue
+                        if target_key in products_by_url:
+                            product = products_by_url[target_key]
+                            effective_href = str(product.get("permalink") or location)
+                            listed_urls.add(target_key)
+                            redirected_date = extract_kakumei_kan_date(product)
+                            if redirected_date:
+                                start_date = redirected_date
+                                end_date = redirected_date
 
         rest = str(it["rest"])
         if re.search(r"sold\s*out|loppuunmyyty", rest, re.I):
@@ -313,6 +434,15 @@ def scrape_kakumei_kan(today: str) -> List[Dict[str, str]]:
             status = "cancelled"
         else:
             status = "open"
+
+        if product and status == "open":
+            prod_name = clean_text(strip_html(str(product.get("name") or "")))
+            if re.search(r"cancel|peruttu", prod_name, re.I):
+                status = "cancelled"
+            elif re.search(r"sold\s*out|loppuunmyyty", prod_name, re.I) or product.get("is_in_stock") is False:
+                status = "sold_out"
+            elif re.search(r"\bfull\b|täynnä", prod_name, re.I):
+                status = "full"
 
         title = clean_text(
             re.sub(
@@ -328,6 +458,8 @@ def scrape_kakumei_kan(today: str) -> List[Dict[str, str]]:
             and not re.search(r"intermediate|advanced|suspension", title, re.I)
         )
 
+        start_time, end_time = extract_kakumei_kan_times(product)
+
         results.append({
             "event_id": f"kakumeikan-{start_date}-{slugify(title)[:42]}",
             "city": DEFAULT_CITY,
@@ -338,13 +470,13 @@ def scrape_kakumei_kan(today: str) -> List[Dict[str, str]]:
             "beginner_friendly": "TRUE" if beginner else "FALSE",
             "start_date": start_date,
             "end_date": end_date,
-            "start_time": "",
-            "end_time": "",
+            "start_time": start_time,
+            "end_time": end_time,
             "location": "Hakaniemi",
             "status": status,
             "price": "",
             "notes": "",
-            "url": sanitize_url(str(it["href"])) or SOURCES["KAKUMEI_KAN"],
+            "url": sanitize_url(effective_href) or SOURCES["KAKUMEI_KAN"],
             "source_url": SOURCES["KAKUMEI_KAN"],
             "last_seen": today,
         })
