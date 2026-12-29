@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shibari Calendar — Helsinki</title>
+  <meta name="description" content="Upcoming shibari classes, workshops, peer rope and bondage play nights in Helsinki." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('shibari-calendar-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-mode', mode);
+      } catch (e) {
+        document.documentElement.setAttribute('data-mode', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Ambient Blurred Nordic Aurora Mesh Backdrop -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <div class="ambient-orb ambient-orb-4"></div>
+  </div>
+
+  <div class="page-shell">
+    <div class="container">
+
+      <!-- Header -->
+      <header class="site-header">
+        <div class="header-top">
+          <div class="header-brand">
+            <h1 id="site-title" class="site-title">Shibari Calendar</h1>
+            <p id="site-subtitle" class="site-subtitle">Shibari classes and jams in Helsinki</p>
+          </div>
+          <div class="header-actions">
+            <a id="btn-add-gcal" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">+</span>
+              <span>Google Calendar</span>
+            </a>
+            <button id="btn-ics" class="btn btn-secondary" type="button">
+              <span>Subscribe (.ics)</span>
+            </button>
+            <button id="btn-theme-toggle" class="btn btn-secondary btn-icon" type="button" aria-label="Toggle light or dark mode">
+              <span id="theme-icon" aria-hidden="true">☾</span>
+              <span id="theme-label">Dark</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- Primary Segmented Tabs -->
+        <div class="tab-row">
+          <div class="tab-track" role="tablist" aria-label="View switcher">
+            <button id="tab-list" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-list">
+              List View
+            </button>
+            <button id="tab-calendar" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-calendar">
+              Calendar View
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- List View Panel -->
+      <main id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="panel-list">
+        <section class="filters" aria-label="Event filters">
+          <!-- Search bar (full-width first row) -->
+          <div class="search-wrap">
+            <input id="search-input" class="search-input" type="search" placeholder="Search title, teacher, theme..." aria-label="Search events" />
+          </div>
+
+          <!-- City filter bar (auto-hidden when only 1 city exists) -->
+          <div id="city-filters" class="chip-strip hidden" role="group" aria-label="City filter"></div>
+
+          <!-- Row 1: Time presets -->
+          <div class="chip-strip" role="group" aria-label="Time window presets">
+            <button data-time="all" class="chip" type="button" aria-pressed="true">All upcoming</button>
+            <button data-time="week" class="chip" type="button" aria-pressed="false">This week</button>
+            <button data-time="month" class="chip" type="button" aria-pressed="false">This month</button>
+          </div>
+
+          <!-- Row 2: Event type & Beginner-friendly chips with live counts -->
+          <div id="type-filters" class="chip-strip" role="group" aria-label="Event type and level filters"></div>
+
+          <!-- Row 3: Organization chips -->
+          <div id="org-filters" class="chip-strip" role="group" aria-label="Organization filters"></div>
+
+          <!-- Row 4: Display toggles -->
+          <div class="filter-toggles" role="group" aria-label="Display options">
+            <label class="toggle-label">
+              <input id="hide-unavailable" type="checkbox" class="toggle-checkbox" />
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span>Hide Full / Sold Out / Cancelled</span>
+            </label>
+            <label class="toggle-label">
+              <input id="show-past" type="checkbox" class="toggle-checkbox" />
+              <span class="toggle-switch" aria-hidden="true"></span>
+              <span>Show past events (this month)</span>
+            </label>
+          </div>
+
+          <!-- Active Filter Summary Bar -->
+          <div id="active-filter-bar" class="active-filter-bar hidden">
+            <span id="filter-count-label" class="active-filter-text"></span>
+            <button id="btn-clear-filters" class="clear-btn" type="button">Clear filters</button>
+          </div>
+        </section>
+
+        <div id="event-list" class="event-list">
+          <div class="glass-card state-card">
+            <p class="state-title">Loading upcoming events…</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Calendar View Panel -->
+      <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" class="panel-calendar hidden">
+        <div class="calendar-note">
+          <span>Google Calendar view (Europe/Helsinki). Filters apply in List View.</span>
+          <a id="link-direct-ical" class="inline-link" href="./events.ics" download="shibari-calendar.ics">Download .ics file</a>
+        </div>
+        <div class="glass-card calendar-bezel">
+          <iframe
+            id="gcal-iframe"
+            class="gcal-iframe"
+            title="Shibari Calendar Google Calendar embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="footer-meta">
+          <div id="last-synced" class="footer-synced">Last synced: —</div>
+          <div class="footer-note">Event titles &amp; descriptions shown in their original published language (FI / EN).</div>
+        </div>
+        <div id="footer-orgs" class="footer-orgs"></div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

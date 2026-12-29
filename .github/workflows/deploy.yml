@@ -1,0 +1,58 @@
+name: Build & Deploy Shibari Calendar
+
+on:
+  schedule:
+    # Daily at 05:00 UTC (07:00 EET / 08:00 EEST) — after Apps Script runs at 06:00 Helsinki time
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build events.json and events.ics
+        env:
+          PUBLISHED_SHEET_CSV_URL: ${{ vars.PUBLISHED_SHEET_CSV_URL }}
+        run: |
+          if [ -n "$PUBLISHED_SHEET_CSV_URL" ]; then
+            echo "Building from published Google Sheet CSV..."
+            python3 scripts/build_from_csv.py --csv-url "$PUBLISHED_SHEET_CSV_URL"
+          else
+            echo "PUBLISHED_SHEET_CSV_URL not set — running live scraper fallback..."
+            python3 scripts/scrape_local.py
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
