@@ -518,6 +518,24 @@ html[data-mode="dark"] .org-chip[data-org="club_more"][aria-pressed="true"] {
   border-radius: 2px;
 }
 
+.org-marker--hexagon {
+  width: 10px;
+  height: 10px;
+  clip-path: polygon(50% 2%, 95% 26%, 95% 74%, 50% 98%, 5% 74%, 5% 26%);
+}
+
+.org-marker--capsule {
+  width: 11px;
+  height: 7px;
+  border-radius: 9999px;
+}
+
+.org-marker--star {
+  width: 11px;
+  height: 11px;
+  clip-path: polygon(50% 2%, 63% 36%, 98% 36%, 70% 58%, 81% 94%, 50% 72%, 19% 94%, 30% 58%, 2% 36%, 37% 36%);
+}
+
 html[data-mode="dark"] .org-chip[data-org="club_more"] .org-marker,
 html[data-mode="dark"] .footer-org-link[data-org="club_more"] .org-marker {
   background-color: #94A3B8 !important;
@@ -933,6 +951,39 @@ html[data-mode="dark"] .event-card[data-org="club_more"] {
 }
 html[data-mode="dark"] .event-card[data-org="club_more"] .org-marker {
   background-color: #94A3B8 !important;
+}
+
+.event-card[data-org="rihmos"] {
+  --org-pill-bg: rgba(194, 65, 12, 0.12);
+  --org-pill-border: rgba(194, 65, 12, 0.28);
+  --org-pill-fg: #9A3412;
+}
+html[data-mode="dark"] .event-card[data-org="rihmos"] {
+  --org-pill-bg: rgba(234, 88, 12, 0.22);
+  --org-pill-border: rgba(251, 146, 60, 0.38);
+  --org-pill-fg: #FDBA74;
+}
+
+.event-card[data-org="unisex_tampere"] {
+  --org-pill-bg: rgba(3, 105, 161, 0.12);
+  --org-pill-border: rgba(3, 105, 161, 0.28);
+  --org-pill-fg: #075985;
+}
+html[data-mode="dark"] .event-card[data-org="unisex_tampere"] {
+  --org-pill-bg: rgba(14, 165, 233, 0.22);
+  --org-pill-border: rgba(56, 189, 248, 0.38);
+  --org-pill-fg: #7DD3FC;
+}
+
+.event-card[data-org="mymay_ropes"] {
+  --org-pill-bg: rgba(161, 98, 7, 0.12);
+  --org-pill-border: rgba(161, 98, 7, 0.28);
+  --org-pill-fg: #854D0E;
+}
+html[data-mode="dark"] .event-card[data-org="mymay_ropes"] {
+  --org-pill-bg: rgba(234, 179, 8, 0.20);
+  --org-pill-border: rgba(250, 204, 21, 0.36);
+  --org-pill-fg: #FDE047;
 }
 
 .event-org-name {

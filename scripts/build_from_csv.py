@@ -37,6 +37,11 @@ ALLOWED_DOMAINS = {
     "www.biletti.fi",
     "club-more.com",
     "www.club-more.com",
+    "rihmos.fi",
+    "www.rihmos.fi",
+    "unisex.fi",
+    "www.unisex.fi",
+    "mymayropes.keino.io",
 }
 
 COLUMNS = [
@@ -220,7 +225,7 @@ def build_ics(events: List[Dict[str, object]], dtstamp_utc: datetime) -> str:
         "METHOD:PUBLISH",
         "X-WR-CALNAME:Shibari Calendar",
         "X-WR-TIMEZONE:Europe/Helsinki",
-        "X-WR-CALDESC:Shibari classes, workshops and peer rope in Helsinki",
+        "X-WR-CALDESC:Shibari classes, workshops and peer rope in Finland (Helsinki, Tampere & Turku)",
     ]
 
     for ev in events:
@@ -234,7 +239,12 @@ def build_ics(events: List[Dict[str, object]], dtstamp_utc: datetime) -> str:
             prefix = "[FULL] "
 
         summary = f"{prefix}{ev['title']} ({ev['org_name']})"
-        location = str(ev["location"] or ev["city"] or "Helsinki")
+        raw_loc = str(ev["location"] or "").strip()
+        city_str = str(ev["city"] or "Helsinki").strip()
+        if raw_loc and city_str and city_str.lower() not in raw_loc.lower():
+            location = f"{raw_loc}, {city_str}"
+        else:
+            location = raw_loc or city_str or "Helsinki"
 
         desc_parts = [
             f"{ev['org_name']} · {'Class / Workshop' if ev['type'] == 'class' else 'Peer Rope / Open Play'}"

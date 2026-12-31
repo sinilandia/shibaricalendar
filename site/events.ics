@@ -5,27 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Shibari Calendar
 X-WR-TIMEZONE:Europe/Helsinki
-X-WR-CALDESC:Shibari classes, workshops and peer rope in Helsinki
-BEGIN:VEVENT
-UID:kakumeikan-2026-12-30-jam-evening-open-level@shibari-calendar.local
-DTSTAMP:20261229T190757Z
-DTSTART:20261230T160000Z
-DTEND:20261230T200000Z
-SUMMARY:Jam evening (open level) (Kakumei Kan)
-LOCATION:Hakaniemi
-DESCRIPTION:Kakumei Kan · Peer Rope / Open Play · Beginner-friendly\n\nDe
- tails & tickets: https://kakumeikan.fi/tuote/30-12-2026-jam-evening/
-URL:https://kakumeikan.fi/tuote/30-12-2026-jam-evening/
-STATUS:CONFIRMED
-END:VEVENT
+X-WR-CALDESC:Shibari classes, workshops and peer rope in Finland (Helsinki, Tampere & Turku)
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-06-shibari-alkeiskurssi-pareille@shibari-calendar.lo
  cal
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270106T090000Z
 DTEND:20270106T120000Z
 SUMMARY:[SOLD OUT] Shibari alkeiskurssi pareille (Kakumei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Class / Workshop · Beginner-friendly\nStatus: S
  OLD OUT\n\nDetails & tickets: https://kakumeikan.fi/tuote/6-1-2027-shibari
  -alkeiskurssi-pareille/
@@ -35,12 +23,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-06-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270106T160000Z
 DTEND:20270106T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
  ei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Class / Workshop\nStatus: SOLD OUT\n\nDetails & 
  tickets: https://kakumeikan.fi/tuote/6-1-2027-wednesday-workshop-and-jam-e
  vening/
@@ -50,23 +38,36 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubmore-2027-01-07@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270107T153000Z
 DTEND:20270107T190000Z
 SUMMARY:Bondage playnight (Club More)
-LOCATION:Vallila
+LOCATION:Vallila\, Helsinki
 DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nDetails & 
  tickets: https://club-more.com/bondageplaynight/
 URL:https://club-more.com/bondageplaynight/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:kakumeikan-2027-01-12-rope-jam-evening-open-level@shibari-calendar.loca
+ l
+DTSTAMP:20261231T174700Z
+DTSTART:20270112T160000Z
+DTEND:20270112T200000Z
+SUMMARY:Rope jam evening (open level) (Kakumei Kan)
+LOCATION:Hakaniemi\, Helsinki
+DESCRIPTION:Kakumei Kan · Peer Rope / Open Play · Beginner-friendly\n\nDe
+ tails & tickets: https://kakumeikan.fi/tuote/12-1-2027-jam-evening/
+URL:https://kakumeikan.fi/tuote/12-1-2027-jam-evening/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:clubx-9163@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270112T164500Z
 DTEND:20270112T200000Z
 SUMMARY:Shibari Ropeplay - Salonki (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Peer Rope / Open Play · Beginner-friendly\
  nPrice: from 10 €\n\n● OPETUS - Opetusta kahdessa ryhmässä\, perusta
  so ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.
@@ -83,12 +84,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-13-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270113T160000Z
 DTEND:20270113T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
  ei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Class / Workshop\nStatus: SOLD OUT\n\nDetails & 
  tickets: https://kakumeikan.fi/tuote/13-1-2027-wednesday-workshop-and-jam-
  evening/
@@ -98,23 +99,78 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubmore-2027-01-14@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270114T153000Z
 DTEND:20270114T190000Z
 SUMMARY:Bondage playnight (Club More)
-LOCATION:Vallila
+LOCATION:Vallila\, Helsinki
 DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nDetails & 
  tickets: https://club-more.com/bondageplaynight/
 URL:https://club-more.com/bondageplaynight/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:rihmos-2027-01-14-naisten-ja-feminiinien-jamit@shibari-calendar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270114T160000Z
+DTEND:20270114T190000Z
+SUMMARY:Naisten ja feminiinien jamit (Rihmos)
+LOCATION:Rihmos\, Näsilinnankatu 22 A\, Tampere
+DESCRIPTION:Rihmos · Peer Rope / Open Play · Beginner-friendly\nPrice: 6
+ –14 €\n\nNaisten ja feminiinien jamit — Myös jamien fasilitoija on 
+ nainen/feminiini! NAISTEN JA FEMINIINIEN JAMIT 🏄‍♀️ Myös jamien 
+ fasilitoija on nainen/feminiini! • to 17.12. • to 14.1.27 • ke 17.2.
+ 27 ★ Omien juttujen kuvaaminen sallittu! • ke 17.3.27 • ke 21.4.27 
+ ★ Omien juttujen kuvaaminen sallittu! • ke 19.5.27 Klo 18-21 (ovet auk
+ i klo 17.45-18.15) Rihmoksen tapahtumissa ei tyypillisesti tehdä mitään
+  erityisiä sukupuolijakoja mihinkään suuntaan. Tällä kertaa tila on k
+ uitenkin varattu ainoastaan…\n\nDetails & tickets: https://www.rihmos.fi
+ /#njfJ
+URL:https://www.rihmos.fi/#njfJ
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rihmos-2027-01-15-riku-goes-turku-yksityisopetusta-ja-sess@shibari-cale
+ ndar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270115T130000Z
+DTEND:20270115T150000Z
+SUMMARY:Riku goes Turku — Yksityisopetusta ja -sessioita sopimuksen mukaa
+ n (Rihmos)
+LOCATION:Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)\, Turku
+DESCRIPTION:Rihmos · Class / Workshop\n\nYksityisopetusta ja -sessioita so
+ pimuksen mukaan • Pe 15.1. klo 15 → • Ota rohkeasti yhteyttä: riku@
+ rihmos.fi\n\nDetails & tickets: https://www.rihmos.fi/#turku1
+URL:https://www.rihmos.fi/#turku1
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rihmos-2027-01-16-riku-goes-turku-matalan-kynnyksen-nostoa@shibari-cale
+ ndar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270116T080000Z
+DTEND:20270116T103000Z
+SUMMARY:Riku goes Turku — Matalan kynnyksen nostoalkeet (Rihmos)
+LOCATION:Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)\, Turku
+DESCRIPTION:Rihmos · Class / Workshop · Beginner-friendly\nPrice: 40 €\
+ n\nMatalan kynnyksen nostoalkeet • La 16.1. klo 10.00-12.30 • 40 €/o
+ sallistuja • 79 €/pari • Ilmoittautumiset tapahtumiin: jenni@rauhaja
+ lempi.fi Et tarvitse omia köysiä. Voit osallistua yksin\, parin kanssa t
+ ai triona. Työpajassa nostoja lähestytään kaikessa rauhassa ja turvall
+ isuus edellä. Osittaiset nostot (jolloin osa sidottavan painosta on edell
+ een maassa) mahdollistavat intensiivisemmän sidonnan ja sidottavan vahva 
+ kehotuntemus säilyy\, vaikka sitoja ei olisikaan iholla. Käytännössä 
+ työpaja…\n\nDetails & tickets: https://www.rihmos.fi/#turku2
+URL:https://www.rihmos.fi/#turku2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:clubx-9036@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270116T090000Z
 DTEND:20270116T140000Z
 SUMMARY:Shibari Ropeplay alkeiskurssi (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Class / Workshop · Beginner-friendly\nPric
  e: from 60 €\n\nAlkeiskurssilla opetamme köyden käsittelyn perusteita 
  ja turvallisuutta\, perussidontoja\, miten "puhua köysillä" ja miten yks
@@ -129,12 +185,72 @@ URL:https://clubx.biletti.fi/e/shibari-ropeplay-alkeiskurssi-0127-helsinki
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:rihmos-2027-01-16-riku-goes-turku-tk-teknisesti-ja-session@shibari-cale
+ ndar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270116T110000Z
+DTEND:20270116T150000Z
+SUMMARY:Riku goes Turku — TK teknisesti ja sessiona (Rihmos)
+LOCATION:Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)\, Turku
+DESCRIPTION:Rihmos · Class / Workshop\nPrice: 80 € / pari\n\nTK teknises
+ ti ja sessiona • La 16.1. klo 13-17 (sis. evästauon) • Työpaja: 80 
+ €/pari • Työpaja+ iltaohjelma : 110 €/pari • Ilmoittautumiset tap
+ ahtumiin: jenni@rauhajalempi.fi • Sirkkalankatu 10 (Terapiapalvelu Rauha
+  & Lempi) TK (takatekote) on sidontamaailman klassisimpia sidontoja. Täm
+ än työpajapäivän aikana käydään ensin läpi Rikun ykkös-TK teknise
+ sti ja toisessa työpajassa tutkitaan TK:n (tai muun ylävartalosidonnan) 
+ sitomista siten\, että kuvion sitominen ei ole osa sessioita\, vaan sessi
+ o…\n\nDetails & tickets: https://www.rihmos.fi/#turku3
+URL:https://www.rihmos.fi/#turku3
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rihmos-2027-01-16-riku-goes-turku-tk-demo-ja-jamit@shibari-calendar.loc
+ al
+DTSTAMP:20261231T174700Z
+DTSTART:20270116T160000Z
+DTEND:20270116T190000Z
+SUMMARY:Riku goes Turku — TK-demo ja jamit (Rihmos)
+LOCATION:Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)\, Turku
+DESCRIPTION:Rihmos · Peer Rope / Open Play · Beginner-friendly\nPrice: 20
+  €\n\nTK-live ja jamit • La 16.1. • Klo 18-21 • 20 €/osallistuja
+  • TK-työpajaan osallistuneille alenettu hinta: Työpaja+iltaohjelma: 1
+ 10 €/pari Työpajapäivän kruunaa yhteisöllinen sidontailta\, jonka al
+ uksi Rihmoksen Riku ja Aina näyttävät mallia näytösmuotoisella TK-ses
+ siollaan. Kuvaaminen kielletty! 😈 Demo ja mahdollinen jälkikeskustelu 
+ kestää noin puoli tuntia. Loppuillan ajan vieraat voivat toteuttaa itse
+ ään parhaaksi katsomallaan tavalla\, sitomisen\, sessioinnin tai muun he
+ ngailun merkeissä.\n\nDetails & tickets: https://www.rihmos.fi/#turku4
+URL:https://www.rihmos.fi/#turku4
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rihmos-2027-01-17-riku-goes-turku-mausteita-makuuhuonesido@shibari-cale
+ ndar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270117T100000Z
+DTEND:20270117T150000Z
+SUMMARY:Riku goes Turku — Mausteita & Makuuhuonesidontaa (Rihmos)
+LOCATION:Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)\, Turku
+DESCRIPTION:Rihmos · Class / Workshop · Beginner-friendly\nPrice: 119 €
+  / pari\n\nEarly Bird -tarjous 22.12. asti! Mausteita & Makuuhuonesidontaa
+  -työpaja • Su 17.1. • klo 12–17 (sis. lounastauon). • 119 €/pa
+ ri (myös triot tervetulleita\, jolloin parihintaan lisätään 50%). • 
+ Early bird -tarjous: 99 €/pari\, voimassa 22.12. asti! Ilmoittautumiset:
+  jenni@rauhajalempi.fi . Kerrothan ilmoittautumisen yhteydessä jotain sid
+ ontahistoriastasi\, jotta voimme räätälöidä harjoituksia osallistujil
+ le sopiviksi. SISÄLTÖ Miten kuumaa se voikaan olla? Tässä työpajassa 
+ tutkimme intiimin…\n\nDetails & tickets: https://www.rihmos.fi/#turku5
+URL:https://www.rihmos.fi/#turku5
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:clubx-9160@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270119T164500Z
 DTEND:20270119T200000Z
 SUMMARY:Shibari Ropeplay - Opetus (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Class / Workshop · Beginner-friendly\nPric
  e: from 10 €\n\n● OPETUS - Opetusta kahdessa ryhmässä\, perustaso ja
   jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropep
@@ -151,12 +267,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-20-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270120T160000Z
 DTEND:20270120T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
  ei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Class / Workshop\nStatus: SOLD OUT\n\nDetails & 
  tickets: https://kakumeikan.fi/tuote/20-1-2027-wednesday-workshop-and-jam-
  evening/
@@ -166,25 +282,44 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubmore-2027-01-21@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270121T153000Z
 DTEND:20270121T190000Z
 SUMMARY:Bondage playnight (Club More)
-LOCATION:Vallila
+LOCATION:Vallila\, Helsinki
 DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nDetails & 
  tickets: https://club-more.com/bondageplaynight/
 URL:https://club-more.com/bondageplaynight/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:rihmos-2027-01-21-livemusiikkijamit@shibari-calendar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270121T160000Z
+DTEND:20270121T190000Z
+SUMMARY:Livemusiikkijamit (Rihmos)
+LOCATION:Rihmos\, Näsilinnankatu 22 A\, Tampere
+DESCRIPTION:Rihmos · Peer Rope / Open Play · Beginner-friendly\nPrice: 6
+ –14 €\n\nOmien juttujen kuvaaminen sallittu! LIVEMUSAJAMIT 🎷 • to
+  21.1.27 • klo 18-21 (ovet auki klo 17.45-18.15) ★ Omien juttujen kuva
+ aminen sallittu! Näissä jameissa muusikko Milo Linnovaara loihtii jamien
+  taustalle tunnelmalliset musiikit improvisoimalla puhallinsoittimilla. Mi
+ lo on puupuhallinspesialisti (huilut\, klarinetit\, saksofonit)\, joka tyk
+ kää improvisoidessaan ottaa vaikutteita niin ympäristön visuaalisuudes
+ ta kuin äänistäkin ja reagoi näkemäänsä ja kuulemaansa. Mukana pien
+ i äänentoisto.…\n\nDetails & tickets: https://www.rihmos.fi/#livemusaJ
+URL:https://www.rihmos.fi/#livemusaJ
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:kakumeikan-2027-01-23-performance-evening-by-osian-kinbaku-praqu@shibar
  i-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270123T163000Z
 DTEND:20270123T183000Z
 SUMMARY:Performance evening by Osian Kinbaku (Praque) and SaaraTsuru (Kakum
  ei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Class / Workshop\n\nDetails & tickets: https://k
  akumeikan.fi/tuote/performance-by-osiankinbaku-saaratsuru/
 URL:https://kakumeikan.fi/tuote/performance-by-osiankinbaku-saaratsuru/
@@ -192,11 +327,11 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9166@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270126T164500Z
 DTEND:20270126T200000Z
 SUMMARY:Shibari Ropeplay - Labwork (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Class / Workshop · Beginner-friendly\nPric
  e: from 10 €\n\n● OPETUS - Opetusta kahdessa ryhmässä\, perustaso ja
   jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropep
@@ -213,12 +348,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-27-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270127T160000Z
 DTEND:20270127T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
  ei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Class / Workshop\nStatus: SOLD OUT\n\nDetails & 
  tickets: https://kakumeikan.fi/tuote/27-1-2027-wednesday-workshop-and-jam-
  evening/
@@ -228,38 +363,37 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubmore-2027-01-28@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270128T153000Z
 DTEND:20270128T190000Z
 SUMMARY:Bondage playnight (Club More)
-LOCATION:Vallila
+LOCATION:Vallila\, Helsinki
 DESCRIPTION:Club More · Peer Rope / Open Play\nPrice: 10 €\n\nDetails & 
  tickets: https://club-more.com/bondageplaynight/
 URL:https://club-more.com/bondageplaynight/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:kakumeikan-2027-01-28-coaching-session-open-level@shibari-calendar.loca
- l
-DTSTAMP:20261229T190757Z
+UID:kakumeikan-2027-01-28-coaching-session@shibari-calendar.local
+DTSTAMP:20261231T174700Z
 DTSTART:20270128T160000Z
 DTEND:20270128T190000Z
-SUMMARY:Coaching session (open level) (Kakumei Kan)
-LOCATION:Hakaniemi
-DESCRIPTION:Kakumei Kan · Class / Workshop · Beginner-friendly\n\nDetails
-  & tickets: https://kakumeikan.fi/tuote/coaching-session/
+SUMMARY:Coaching session (Kakumei Kan)
+LOCATION:Hakaniemi\, Helsinki
+DESCRIPTION:Kakumei Kan · Class / Workshop\n\nDetails & tickets: https://k
+ akumeikan.fi/tuote/coaching-session/
 URL:https://kakumeikan.fi/tuote/coaching-session/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-30-suspension-practice-saturday-advanced-jono@shibar
  i-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270130T090000Z
 DTEND:20270130T160000Z
 SUMMARY:[SOLD OUT] Suspension practice Saturday (advanced) JONO (Kakumei Ka
  n)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Peer Rope / Open Play\nStatus: SOLD OUT\n\nDetai
  ls & tickets: https://kakumeikan.fi/tuote/30-1-2027-suspension-practice-sa
  turday/
@@ -269,11 +403,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-01-31-hashira-workshop-intermediate-jono@shibari-calend
  ar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270131T090000Z
 DTEND:20270131T160000Z
 SUMMARY:[SOLD OUT] Hashira workshop (intermediate++) JONO (Kakumei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Class / Workshop\nStatus: SOLD OUT\n\nDetails & 
  tickets: https://kakumeikan.fi/tuote/hashira-shibari-workshop-intermediate
  /
@@ -282,11 +416,11 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9165@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270202T164500Z
 DTEND:20270202T200000Z
 SUMMARY:Shibari Ropeplay - Salonki: Styles and Stories (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Peer Rope / Open Play · Beginner-friendly\
  nPrice: from 10 €\n\n● OPETUS - Opetusta kahdessa ryhmässä\, perusta
  so ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.
@@ -304,12 +438,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-03-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270203T160000Z
 DTEND:20270203T200000Z
 SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
  ei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Class / Workshop\nStatus: SOLD OUT\n\nDetails & 
  tickets: https://kakumeikan.fi/tuote/3-2-2027-wednesday-workshop-and-jam-e
  vening/
@@ -319,11 +453,11 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9161@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270209T164500Z
 DTEND:20270209T200000Z
 SUMMARY:Shibari Ropeplay - Opetus (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Class / Workshop · Beginner-friendly\nPric
  e: from 10 €\n\n● OPETUS - Opetusta kahdessa ryhmässä\, perustaso ja
   jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropep
@@ -340,13 +474,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-10-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270210T160000Z
 DTEND:20270210T200000Z
-SUMMARY:Wednesday workshop and evening jam (intermediate) (Kakumei Kan)
-LOCATION:Hakaniemi
-DESCRIPTION:Kakumei Kan · Class / Workshop\n\nDetails & tickets: https://k
- akumeikan.fi/tuote/20-2-2027-wednesday-workshop-and-jam-evening/
+SUMMARY:[SOLD OUT] Wednesday workshop and evening jam (intermediate) (Kakum
+ ei Kan)
+LOCATION:Hakaniemi\, Helsinki
+DESCRIPTION:Kakumei Kan · Class / Workshop\nStatus: SOLD OUT\n\nDetails & 
+ tickets: https://kakumeikan.fi/tuote/20-2-2027-wednesday-workshop-and-jam-
+ evening/
 URL:https://kakumeikan.fi/tuote/20-2-2027-wednesday-workshop-and-jam-evenin
  g/
 STATUS:CONFIRMED
@@ -354,11 +490,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-11-suspension-practice-advanced@shibari-calendar.loc
  al
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270211T160000Z
 DTEND:20270211T190000Z
 SUMMARY:Suspension practice (advanced) (Kakumei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Peer Rope / Open Play\n\nDetails & tickets: http
  s://kakumeikan.fi/tuote/11-2-2027-suspension-practice/
 URL:https://kakumeikan.fi/tuote/11-2-2027-suspension-practice/
@@ -366,11 +502,11 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9167@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270216T164500Z
 DTEND:20270216T200000Z
 SUMMARY:Shibari Ropeplay - Labwork (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Class / Workshop · Beginner-friendly\nPric
  e: from 10 €\n\n● OPETUS - Opetusta kahdessa ryhmässä\, perustaso ja
   jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropep
@@ -387,11 +523,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-17-beginners-jam-evening-beginners@shibari-calendar.
  local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270217T160000Z
 DTEND:20270217T190000Z
 SUMMARY:Beginners jam evening (beginners ) (Kakumei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Peer Rope / Open Play · Beginner-friendly\n\nDe
  tails & tickets: https://kakumeikan.fi/tuote/17-2-2027-beginners-jam-eveni
  ng/
@@ -399,12 +535,32 @@ URL:https://kakumeikan.fi/tuote/17-2-2027-beginners-jam-evening/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:rihmos-2027-02-17-naisten-ja-feminiinien-jamit@shibari-calendar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270217T160000Z
+DTEND:20270217T190000Z
+SUMMARY:Naisten ja feminiinien jamit (Rihmos)
+LOCATION:Rihmos\, Näsilinnankatu 22 A\, Tampere
+DESCRIPTION:Rihmos · Peer Rope / Open Play · Beginner-friendly\nPrice: 6
+ –14 €\n\nNaisten ja feminiinien jamit — Myös jamien fasilitoija on 
+ nainen/feminiini! Omien juttujen kuvaaminen sallittu! NAISTEN JA FEMINIINI
+ EN JAMIT 🏄‍♀️ Myös jamien fasilitoija on nainen/feminiini! • t
+ o 17.12. • to 14.1.27 • ke 17.2.27 ★ Omien juttujen kuvaaminen salli
+ ttu! • ke 17.3.27 • ke 21.4.27 ★ Omien juttujen kuvaaminen sallittu!
+  • ke 19.5.27 Klo 18-21 (ovet auki klo 17.45-18.15) Rihmoksen tapahtumis
+ sa ei tyypillisesti tehdä mitään erityisiä sukupuolijakoja mihinkään
+  suuntaan. Tällä kertaa tila…\n\nDetails & tickets: https://www.rihmos
+ .fi/#njfJ
+URL:https://www.rihmos.fi/#njfJ
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:clubx-9164@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270223T164500Z
 DTEND:20270223T200000Z
 SUMMARY:Shibari Ropeplay - Salonki (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Peer Rope / Open Play · Beginner-friendly\
  nPrice: from 10 €\n\n● OPETUS - Opetusta kahdessa ryhmässä\, perusta
  so ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.
@@ -421,11 +577,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kakumeikan-2027-02-24-wednesday-workshop-and-evening-jam-interme@shibar
  i-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270224T160000Z
 DTEND:20270224T200000Z
 SUMMARY:Wednesday workshop and evening jam (intermediate) (Kakumei Kan)
-LOCATION:Hakaniemi
+LOCATION:Hakaniemi\, Helsinki
 DESCRIPTION:Kakumei Kan · Class / Workshop\n\nDetails & tickets: https://k
  akumeikan.fi/tuote/24-2-2027-wednesday-workshop-and-jam-evening/
 URL:https://kakumeikan.fi/tuote/24-2-2027-wednesday-workshop-and-jam-evenin
@@ -434,11 +590,11 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9162@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270302T164500Z
 DTEND:20270302T200000Z
 SUMMARY:Shibari Ropeplay - Opetus (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Class / Workshop · Beginner-friendly\nPric
  e: from 10 €\n\n● OPETUS - Opetusta kahdessa ryhmässä\, perustaso ja
   jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropep
@@ -454,11 +610,11 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:clubx-9168@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270309T164500Z
 DTEND:20270309T200000Z
 SUMMARY:Shibari Ropeplay - Labwork (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Class / Workshop · Beginner-friendly\nPric
  e: from 10 €\n\n● OPETUS - Opetusta kahdessa ryhmässä\, perustaso ja
   jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropep
@@ -473,12 +629,32 @@ URL:https://clubx.biletti.fi/e/shibari-ropeplay-labwork-0327-helsinki
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:rihmos-2027-03-17-naisten-ja-feminiinien-jamit@shibari-calendar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270317T160000Z
+DTEND:20270317T190000Z
+SUMMARY:Naisten ja feminiinien jamit (Rihmos)
+LOCATION:Rihmos\, Näsilinnankatu 22 A\, Tampere
+DESCRIPTION:Rihmos · Peer Rope / Open Play · Beginner-friendly\nPrice: 6
+ –14 €\n\nNaisten ja feminiinien jamit — Myös jamien fasilitoija on 
+ nainen/feminiini! NAISTEN JA FEMINIINIEN JAMIT 🏄‍♀️ Myös jamien 
+ fasilitoija on nainen/feminiini! • to 17.12. • to 14.1.27 • ke 17.2.
+ 27 ★ Omien juttujen kuvaaminen sallittu! • ke 17.3.27 • ke 21.4.27 
+ ★ Omien juttujen kuvaaminen sallittu! • ke 19.5.27 Klo 18-21 (ovet auk
+ i klo 17.45-18.15) Rihmoksen tapahtumissa ei tyypillisesti tehdä mitään
+  erityisiä sukupuolijakoja mihinkään suuntaan. Tällä kertaa tila on k
+ uitenkin varattu ainoastaan…\n\nDetails & tickets: https://www.rihmos.fi
+ /#njfJ
+URL:https://www.rihmos.fi/#njfJ
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:clubx-9037@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270320T090000Z
 DTEND:20270320T140000Z
 SUMMARY:Shibari Ropeplay alkeiskurssi (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Class / Workshop · Beginner-friendly\nPric
  e: from 60 €\n\nAlkeiskurssilla opetamme köyden käsittelyn perusteita 
  ja turvallisuutta\, perussidontoja\, miten "puhua köysillä" ja miten yks
@@ -493,12 +669,52 @@ URL:https://clubx.biletti.fi/e/shibari-ropeplay-alkeiskurssi-0327-helsinki
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:rihmos-2027-04-21-naisten-ja-feminiinien-jamit@shibari-calendar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270421T150000Z
+DTEND:20270421T180000Z
+SUMMARY:Naisten ja feminiinien jamit (Rihmos)
+LOCATION:Rihmos\, Näsilinnankatu 22 A\, Tampere
+DESCRIPTION:Rihmos · Peer Rope / Open Play · Beginner-friendly\nPrice: 6
+ –14 €\n\nNaisten ja feminiinien jamit — Myös jamien fasilitoija on 
+ nainen/feminiini! Omien juttujen kuvaaminen sallittu! NAISTEN JA FEMINIINI
+ EN JAMIT 🏄‍♀️ Myös jamien fasilitoija on nainen/feminiini! • t
+ o 17.12. • to 14.1.27 • ke 17.2.27 ★ Omien juttujen kuvaaminen salli
+ ttu! • ke 17.3.27 • ke 21.4.27 ★ Omien juttujen kuvaaminen sallittu!
+  • ke 19.5.27 Klo 18-21 (ovet auki klo 17.45-18.15) Rihmoksen tapahtumis
+ sa ei tyypillisesti tehdä mitään erityisiä sukupuolijakoja mihinkään
+  suuntaan. Tällä kertaa tila…\n\nDetails & tickets: https://www.rihmos
+ .fi/#njfJ
+URL:https://www.rihmos.fi/#njfJ
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rihmos-2027-05-19-naisten-ja-feminiinien-jamit@shibari-calendar.local
+DTSTAMP:20261231T174700Z
+DTSTART:20270519T150000Z
+DTEND:20270519T180000Z
+SUMMARY:Naisten ja feminiinien jamit (Rihmos)
+LOCATION:Rihmos\, Näsilinnankatu 22 A\, Tampere
+DESCRIPTION:Rihmos · Peer Rope / Open Play · Beginner-friendly\nPrice: 6
+ –14 €\n\nNaisten ja feminiinien jamit — Myös jamien fasilitoija on 
+ nainen/feminiini! NAISTEN JA FEMINIINIEN JAMIT 🏄‍♀️ Myös jamien 
+ fasilitoija on nainen/feminiini! • to 17.12. • to 14.1.27 • ke 17.2.
+ 27 ★ Omien juttujen kuvaaminen sallittu! • ke 17.3.27 • ke 21.4.27 
+ ★ Omien juttujen kuvaaminen sallittu! • ke 19.5.27 Klo 18-21 (ovet auk
+ i klo 17.45-18.15) Rihmoksen tapahtumissa ei tyypillisesti tehdä mitään
+  erityisiä sukupuolijakoja mihinkään suuntaan. Tällä kertaa tila on k
+ uitenkin varattu ainoastaan…\n\nDetails & tickets: https://www.rihmos.fi
+ /#njfJ
+URL:https://www.rihmos.fi/#njfJ
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:clubx-9038@shibari-calendar.local
-DTSTAMP:20261229T190757Z
+DTSTAMP:20261231T174700Z
 DTSTART:20270529T080000Z
 DTEND:20270529T130000Z
 SUMMARY:Shibari Ropeplay alkeiskurssi (Shibari Ropeplay)
-LOCATION:ClubX\, Vallila
+LOCATION:ClubX\, Vallila\, Helsinki
 DESCRIPTION:Shibari Ropeplay · Class / Workshop · Beginner-friendly\nPric
  e: from 60 €\n\nAlkeiskurssilla opetamme köyden käsittelyn perusteita 
  ja turvallisuutta\, perussidontoja\, miten "puhua köysillä" ja miten yks

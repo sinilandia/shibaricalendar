@@ -5,7 +5,7 @@
  *   Extensions -> Apps Script -> Code.gs
  *
  * What it does:
- *   1. Scrapes all 5 public Helsinki shibari schedule pages (plain HTTP, no external API keys).
+ *   1. Scrapes public Helsinki, Tampere & Turku shibari schedule pages (plain HTTP, no external API keys).
  *   2. Writes sanitized, formula-safe plain text to the `Scraped` tab.
  *   3. Merges `Scraped` + `Overrides` + `Manual` into the `Published` tab (sorted by date & time).
  *   4. Diff-syncs upcoming events into your public secondary Google Calendar.
@@ -43,6 +43,11 @@ const CONFIG = {
     'www.biletti.fi',
     'club-more.com',
     'www.club-more.com',
+    'rihmos.fi',
+    'www.rihmos.fi',
+    'unisex.fi',
+    'www.unisex.fi',
+    'mymayropes.keino.io',
   ],
 
   SOURCES: {
@@ -54,6 +59,10 @@ const CONFIG = {
     CLUB_MORE_API: 'https://club-more.com/wp-json/wp/v2/pages/229',
     CLUB_MORE_PAGE: 'https://club-more.com/bondageplaynight/',
     CLUB_MORE_CALENDAR: 'https://club-more.com/kalenteri/',
+    RIHMOS: 'https://www.rihmos.fi/',
+    RIHMOS_CALENDAR: 'https://www.rihmos.fi/#kalenteri',
+    UNISEX_API: 'https://www.unisex.fi/wp-json/tribe/events/v1/events',
+    UNISEX_PAGE: 'https://www.unisex.fi/tapahtumakalenteri/',
   },
 };
 
@@ -172,6 +181,8 @@ function runFullScrapeAndSync() {
     { key: 'hs_workshops', label: 'Helsinki Shibari Workshops', matchOrg: 'helsinki_shibari', matchPrefix: 'hs-ws-', fn: () => scrapeHelsinkiShibariWorkshops_(today) },
     { key: 'hs_peer_rope', label: 'Helsinki Shibari Peer Rope', matchOrg: 'helsinki_shibari', matchPrefix: 'hs-pr-', fn: () => scrapeHelsinkiShibariPeerRope_(today) },
     { key: 'club_more', label: 'Club More', matchOrg: 'club_more', fn: () => scrapeClubMore_(today) },
+    { key: 'rihmos', label: 'Rihmos', matchOrg: 'rihmos', fn: () => scrapeRihmos_(today) },
+    { key: 'unisex_tampere', label: 'Unisex Tampere', matchOrg: 'unisex_tampere', fn: () => scrapeUnisexTampere_(today) },
   ];
 
   const collected = [];
@@ -1206,6 +1217,538 @@ function scrapeClubMore_(today) {
   } catch (e) {
     Logger.log('Club More /kalenteri/ skipped: ' + e);
   }
+
+  return results;
+}
+
+// ============================================================================
+// 6. Unisex Tampere (The Events Calendar REST API)
+// ============================================================================
+
+function htmlToLinesText_(html) {
+  const s = decodeEntities_(
+    String(html || '')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<br\s*\/?>|<\/(?:p|h[1-6]|li|div)>/gi, '\n')
+      .replace(/<[^>]+>/g, ' ')
+  );
+  return s
+    .split('\n')
+    .map((ln) => cleanText_(ln))
+    .filter((ln) => ln)
+    .join('\n');
+}
+
+function formatUnisexPrice_(rawCost) {
+  const c = cleanText_(rawCost);
+  if (!c) return '';
+  const mRange = c.match(/^(\d+(?:[.,]\d{1,2})?)\s*€?\s*[-–—]\s*(\d+(?:[.,]\d{1,2})?)\s*€$/);
+  if (mRange) return `${mRange[1]}–${mRange[2]} €`;
+  const mSingle = c.match(/^(\d+(?:[.,]\d{1,2})?)\s*€$/);
+  if (mSingle) return `${mSingle[1]} €`;
+  return c;
+}
+
+function extractUnisexTheme_(descLinesText) {
+  const m1 = descLinesText.match(/Opetusteemana:?\s*([^.\n]+?)(?:\.|\s+Sidontakellarissa|$)/i);
+  if (m1) {
+    let theme = m1[1].replace(/^[\s:\-–—]+|[\s:\-–—]+$/g, '');
+    if (theme.length > 70) {
+      const short = theme.split(/\s*[–—:]\s*|\s+-\s+/)[0].trim();
+      if (short.length >= 4 && short.length <= 70) theme = short;
+    }
+    return theme;
+  }
+
+  let m2 = descLinesText.match(
+    /Sidonnan\s+workshop[^\n]{0,60}?klo\.?\s*\d{1,2}[:.]\d{2}\s*[-–—]\s*\d{1,2}[:.]\d{2}\s*[–—-]\s*([^\n]+)/i
+  );
+  if (!m2) {
+    m2 = descLinesText.match(/Sidonnan\s+workshop[^\n]{0,40}?\s+[–—-]\s+([^\n]+)/i);
+  }
+  if (m2) {
+    let theme = m2[1].replace(/^[\s:\-–—]+|[\s:\-–—]+$/g, '');
+    if (theme.length > 80) {
+      theme = theme.split(/(?<=[.!?])\s+/)[0].trim();
+    }
+    return theme;
+  }
+  return '';
+}
+
+function scrapeUnisexTampere_(today) {
+  const monthStart = today.slice(0, 7) + '-01';
+  const ropeKwRe = /shibari|kinbaku|kinkabu|k[oö]ysi|sidon|sitomis|bondage|rope/i;
+  const titleFallbackRe = /shibari|kinbaku|sidontakellari|sidonnan\s+workshop|k[oö]ysisidon|k[oö]ysikellari|k[oö]ysity[oö]paja|k[oö]ysiworkshop|k[oö]ysipikadeitit|k[oö]ysitreffit/i;
+
+  const rawEvents = [];
+  let page = 1;
+  const maxPages = 10;
+  while (page <= maxPages) {
+    const url = `${CONFIG.SOURCES.UNISEX_API}?per_page=50&start_date=${encodeURIComponent(monthStart)}&page=${page}`;
+    const resp = UrlFetchApp.fetch(url, {
+      muteHttpExceptions: true,
+      headers: { 'User-Agent': CONFIG.USER_AGENT },
+    });
+    const code = resp.getResponseCode();
+    if (code === 404) break;
+    if (code < 200 || code >= 300) {
+      throw new Error(`Unisex API HTTP ${code} on page ${page}`);
+    }
+    const data = JSON.parse(resp.getContentText());
+    if (!data || !Array.isArray(data.events) || !data.events.length) break;
+    data.events.forEach((ev) => rawEvents.push(ev));
+    const totalPages = Number(data.total_pages || 1);
+    if (page >= totalPages) break;
+    page++;
+  }
+
+  const results = [];
+  rawEvents.forEach((ev) => {
+    if (!ev || typeof ev !== 'object') return;
+    const rawTitle = cleanText_(decodeEntities_(String(ev.title || '')));
+    if (!rawTitle) return;
+
+    const catSlugs = (Array.isArray(ev.categories) ? ev.categories : [])
+      .filter((c) => c && typeof c === 'object')
+      .map((c) => String(c.slug || '').toLowerCase());
+    const tagSlugs = (Array.isArray(ev.tags) ? ev.tags : [])
+      .filter((t) => t && typeof t === 'object')
+      .map((t) => String(t.slug || '').toLowerCase());
+
+    const descLinesText = htmlToLinesText_(String(ev.description || ''));
+    const descPlain = cleanText_(descLinesText);
+    const haystack = `${rawTitle} ${tagSlugs.join(' ')} ${descPlain}`;
+
+    const inRopeCat = catSlugs.indexOf('koysisidontaa') !== -1 && ropeKwRe.test(haystack);
+    const inTitleFallback = titleFallbackRe.test(rawTitle);
+    if (!inRopeCat && !inTitleFallback) return;
+
+    let title = rawTitle;
+    if (/^(?:Sidontakellari|Sidonnan\s+workshop)$/i.test(rawTitle)) {
+      const theme = extractUnisexTheme_(descLinesText);
+      if (theme && rawTitle.toLowerCase().indexOf(theme.toLowerCase()) === -1) {
+        title = `${rawTitle} — ${theme}`;
+      }
+    }
+
+    const sdRaw = String(ev.start_date || '');
+    if (sdRaw.length < 10) return;
+    const edRaw = String(ev.end_date || sdRaw);
+    const startDate = sdRaw.slice(0, 10);
+    const endDate = edRaw.length >= 10 ? edRaw.slice(0, 10) : startDate;
+    const allDay = ev.all_day === true;
+    const startTime = !allDay && sdRaw.length >= 16 ? sdRaw.slice(11, 16) : '';
+    const endTime = !allDay && edRaw.length >= 16 ? edRaw.slice(11, 16) : '';
+
+    const isOpenPlay = /pikadeitit|treffit|\bjam\b|jamit|vapaa\s+sidonta|rope\s+friday|open\s+play/i.test(title);
+    const beginner =
+      /alkeet|alkeiskurssi|minialkeet|aloittelija|beginner|perusteet|matalan\s+kynnyksen|bedroom\s+bondage|intiimin\s+sidonnan/i.test(`${title} ${descPlain}`) &&
+      !/jatko|semenawa|vain\s+kokeneille|advanced/i.test(title);
+
+    const evStatusRaw = String(ev.event_status || '').toLowerCase();
+    let status = 'open';
+    if (evStatusRaw === 'canceled' || /\b(?:cancelled|canceled|peruttu)\b/i.test(title)) {
+      status = 'cancelled';
+    } else if (/sold\s*out|loppuunmyyty/i.test(title)) {
+      status = 'sold_out';
+    } else if (/\bfull\b|täynnä/i.test(title)) {
+      status = 'full';
+    }
+
+    const venue = ev.venue && typeof ev.venue === 'object' ? ev.venue : {};
+    const city = cleanText_(String(venue.city || '')) || 'Tampere';
+    const locParts = [cleanText_(String(venue.venue || '')), cleanText_(String(venue.address || ''))].filter(Boolean);
+    const location = locParts.length ? locParts.join(', ') : 'Unisex, Rautatienkatu 22';
+
+    results.push({
+      event_id: `unisex-${ev.id || slugify_(`${startDate}-${title}`)}`,
+      city: city,
+      org: 'unisex_tampere',
+      org_name: 'Unisex Tampere',
+      title: title,
+      type: isOpenPlay ? 'open_play' : 'class',
+      beginner_friendly: beginner ? 'TRUE' : 'FALSE',
+      start_date: startDate,
+      end_date: endDate,
+      start_time: startTime,
+      end_time: endTime,
+      location: location,
+      status: status,
+      price: formatUnisexPrice_(String(ev.cost || '')),
+      notes: truncate_(descPlain, 500),
+      url: sanitizeUrl_(String(ev.url || '')) || CONFIG.SOURCES.UNISEX_PAGE,
+      source_url: CONFIG.SOURCES.UNISEX_PAGE,
+      last_seen: today,
+    });
+  });
+
+  return results;
+}
+
+// ============================================================================
+// 7. Rihmos (Tampere + visiting-city blocks like "RIKU GOES TURKU")
+// ============================================================================
+
+const FI_WEEKDAYS_ = { ma: 1, ti: 2, ke: 3, to: 4, pe: 5, la: 6, su: 0 };
+
+function rihmosNormYear_(yrStr) {
+  const y = Number(yrStr);
+  return y < 100 ? 2000 + y : y;
+}
+
+function rihmosExtractTime_(text) {
+  const cleaned = String(text || '').replace(/\([^)]*ovet\s+auki[^)]*\)/gi, ' ');
+  const mRange = cleaned.match(/(?:klo\.?\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*[-–—]\s*(\d{1,2})(?:[:.](\d{2}))?/i);
+  if (mRange) {
+    const sh = Number(mRange[1]);
+    const sm = Number(mRange[2] || 0);
+    const eh = Number(mRange[3]);
+    const em = Number(mRange[4] || 0);
+    if (sh >= 0 && sh <= 23 && sm >= 0 && sm <= 59 && eh >= 0 && eh <= 23 && em >= 0 && em <= 59) {
+      return [pad2_(sh) + ':' + pad2_(sm), pad2_(eh) + ':' + pad2_(em)];
+    }
+  }
+  const mOpen = cleaned.match(/klo\.?\s*(\d{1,2})(?:[:.](\d{2}))?\s*→/i);
+  if (mOpen) {
+    const sh = Number(mOpen[1]);
+    const sm = Number(mOpen[2] || 0);
+    if (sh >= 0 && sh <= 23 && sm >= 0 && sm <= 59) {
+      return [pad2_(sh) + ':' + pad2_(sm), ''];
+    }
+  }
+  return ['', ''];
+}
+
+function rihmosExtractPrice_(anchorText) {
+  if (!anchorText) return '';
+  const sliding = [];
+  const slRe = /→\s*(\d+(?:[.,]\d{1,2})?)\s*€/g;
+  let sm;
+  while ((sm = slRe.exec(anchorText)) !== null) {
+    sliding.push(Number(sm[1].replace(',', '.')));
+  }
+  if (sliding.length >= 2) {
+    sliding.sort((a, b) => a - b);
+    const lo = sliding[0];
+    const hi = sliding[sliding.length - 1];
+    const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','));
+    return lo !== hi ? `${fmt(lo)}–${fmt(hi)} €` : `${fmt(lo)} €`;
+  }
+
+  const mPair = anchorText.match(/(\d+(?:[.,]\d{1,2})?)\s*€\s*\/\s*(?:osallistuja|hlö)[^•|\n]{0,30}?(\d+(?:[.,]\d{1,2})?)\s*€\s*\/\s*pari/i);
+  if (mPair) return `${mPair[1]} € / ${mPair[2]} € (pari)`;
+
+  const mUnit = anchorText.match(/(\d+(?:[.,]\d{1,2})?)\s*€\s*\/\s*(pari|osallistuja|hlö)/i);
+  if (mUnit) {
+    return mUnit[2].toLowerCase() === 'pari' ? `${mUnit[1]} € / pari` : `${mUnit[1]} €`;
+  }
+
+  const mAny = anchorText.match(/(\d+(?:[.,]\d{1,2})?)\s*€/);
+  return mAny ? `${mAny[1]} €` : '';
+}
+
+function rihmosInferYearAndHealDate_(wdStr, day, month, explicitYear, currentYear, currentMonth, anchorText) {
+  let year;
+  if (explicitYear) {
+    year = rihmosNormYear_(explicitYear);
+  } else {
+    const ayRe = new RegExp(`\\b${day}\\.${month}\\.(\\d{2,4})\\b`);
+    const mAy = anchorText ? anchorText.match(ayRe) : null;
+    if (mAy) {
+      year = rihmosNormYear_(mAy[1]);
+    } else {
+      year = currentMonth && month < currentMonth ? currentYear + 1 : currentYear;
+    }
+  }
+
+  const targetWd = FI_WEEKDAYS_[String(wdStr || '').toLowerCase()];
+  if (targetWd !== undefined) {
+    const dt = new Date(Date.UTC(year, month - 1, day));
+    if (dt.getUTCMonth() + 1 !== month || dt.getUTCDate() !== day || dt.getUTCDay() !== targetWd) {
+      if (anchorText) {
+        const candRe = new RegExp(`\\b${wdStr}\\s+(\\d{1,2})\\.(\\d{1,2})\\.(?:(\\d{2,4}))?`, 'gi');
+        let cm;
+        while ((cm = candRe.exec(anchorText)) !== null) {
+          const cd = Number(cm[1]);
+          const cmo = Number(cm[2]);
+          const cy = cm[3] ? rihmosNormYear_(cm[3]) : year;
+          const cdt = new Date(Date.UTC(cy, cmo - 1, cd));
+          if (cdt.getUTCMonth() + 1 === cmo && cdt.getUTCDate() === cd && cdt.getUTCDay() === targetWd) {
+            return [cy, cmo, cd];
+          }
+        }
+      }
+    }
+  }
+  return [year, month, day];
+}
+
+function rihmosStatus_(text) {
+  if (/peruttu|cancel(?:led|ed)?/i.test(text)) return 'cancelled';
+  if (/loppuunmyyty|sold\s*out/i.test(text)) return 'sold_out';
+  if (/\btäynnä\b|\bfull\b/i.test(text)) return 'full';
+  return 'open';
+}
+
+function rihmosBuildEvent_(opts) {
+  const isOpenPlay = /\bjam\b|jamit|bileet/i.test(opts.rawTitle);
+  const beginner =
+    /alkeis|alkeet|matalan\s+kynnyksen|jamit|\bjam\b|makuuhuone/i.test(opts.rawTitle) &&
+    !/vain\s+kokeneille|advanced/i.test(opts.rawTitle);
+  const notesParts = opts.inlineNotes.map((n) => cleanText_(n)).filter(Boolean);
+  if (opts.anchorText) {
+    notesParts.push(cleanText_(opts.anchorText.replace(/\s*\|{1,2}\s*/g, ' ')));
+  }
+  const url = opts.anchorId ? `${CONFIG.SOURCES.RIHMOS}#${opts.anchorId}` : CONFIG.SOURCES.RIHMOS_CALENDAR;
+
+  return {
+    event_id: `rihmos-${opts.startDate}-${slugify_(opts.title).slice(0, 40)}`,
+    city: opts.city,
+    org: 'rihmos',
+    org_name: 'Rihmos',
+    title: cleanText_(opts.title),
+    type: isOpenPlay ? 'open_play' : 'class',
+    beginner_friendly: beginner ? 'TRUE' : 'FALSE',
+    start_date: opts.startDate,
+    end_date: opts.startDate,
+    start_time: opts.startTime,
+    end_time: opts.endTime,
+    location: opts.location,
+    status: rihmosStatus_(opts.statusText),
+    price: rihmosExtractPrice_(opts.anchorText),
+    notes: truncate_(notesParts.join(' '), 500),
+    url: sanitizeUrl_(url) || CONFIG.SOURCES.RIHMOS_CALENDAR,
+    source_url: CONFIG.SOURCES.RIHMOS_CALENDAR,
+    last_seen: opts.today,
+  };
+}
+
+function scrapeRihmos_(today) {
+  const html = UrlFetchApp.fetch(CONFIG.SOURCES.RIHMOS, {
+    headers: { 'User-Agent': CONFIG.USER_AGENT },
+  }).getContentText();
+
+  // Pre-index in-page anchor sections (lowercased keys)
+  const anchors = {};
+  const anchorRe = /<div[^>]+data-scroll-id="([^"]+)"[^>]*>([\s\S]*?)(?=<div[^>]+data-scroll-id=|<hr\b)/gi;
+  let am;
+  while ((am = anchorRe.exec(html)) !== null) {
+    const aid = am[1].trim().toLowerCase();
+    const bodyText = cleanText_(
+      stripHtml_(am[2].replace(/<br\s*\/?>/gi, ' | ').replace(/<\/p>/gi, ' || '))
+    );
+    if (aid && bodyText) anchors[aid] = bodyText;
+  }
+
+  const calMatch = html.match(/<div[^>]+data-scroll-id="kalenteri"[\s\S]*?(?=<div[^>]+data-scroll-id="ilmo")/i);
+  if (!calMatch) throw new Error('Could not locate #kalenteri section on rihmos.fi');
+
+  const calHtml = calMatch[0];
+  const todayY = Number(today.slice(0, 4));
+  const todayM = Number(today.slice(5, 7));
+  let currentMonth = null;
+  let currentYear = null;
+  let visitCity = null;
+  let visitPrefix = '';
+  let visitLocation = '';
+  const visitPendingLocIndices = [];
+
+  const results = [];
+  const containers = calHtml.split(/(?=<div[^>]+class="container-component[^"]*")/i);
+
+  containers.forEach((chunk) => {
+    const cm = chunk.match(/^<div[^>]+class="([^"]*container-component[^"]*)"/i);
+    if (!cm) return;
+    if (cm[1].indexOf('style-7') === -1) {
+      visitCity = null;
+      visitPrefix = '';
+      visitLocation = '';
+      visitPendingLocIndices.length = 0;
+    }
+
+    const pRe = /<p[^>]*class="([^"]*)"[^>]*>([\s\S]*?)<\/p>/gi;
+    let pm;
+    while ((pm = pRe.exec(chunk)) !== null) {
+      const pCls = pm[1];
+      const pInner = pm[2];
+
+      if (pCls.indexOf('style-16') !== -1) {
+        const plainP = cleanText_(stripHtml_(pInner));
+        const gm = plainP.match(/RIKU\s+GOES\s+([A-ZÄÖÅa-zäöå]+)/i);
+        if (gm) {
+          visitCity = gm[1].charAt(0).toUpperCase() + gm[1].slice(1).toLowerCase();
+          visitPrefix = `Riku goes ${visitCity}`;
+          visitLocation = '';
+          visitPendingLocIndices.length = 0;
+        }
+        continue;
+      }
+
+      if (pCls.indexOf('style-2') !== -1) {
+        const plainP = cleanText_(stripHtml_(pInner));
+        const firstWord = plainP ? plainP.split(/\s+/)[0].toLowerCase().replace(/[^a-zäö]/g, '') : '';
+        if (MONTHS[firstWord]) {
+          const newM = MONTHS[firstWord];
+          if (currentYear === null) {
+            if (newM < todayM - 2) currentYear = todayY + 1;
+            else if (newM > todayM + 9) currentYear = todayY - 1;
+            else currentYear = todayY;
+          } else if (currentMonth !== null && newM < currentMonth) {
+            currentYear++;
+          }
+          currentMonth = newM;
+          visitCity = null;
+          visitPrefix = '';
+          visitLocation = '';
+          visitPendingLocIndices.length = 0;
+        }
+        continue;
+      }
+
+      if (pCls.indexOf('style-4') === -1) continue;
+
+      // Split by <span class="p"> so nested <span> tags (e.g. colored ◆/★) never truncate a block
+      const pParts = pInner.split(/<span[^>]*class="p"[^>]*>/i);
+      const spans = pParts.length > 1 ? pParts.slice(1).filter((x) => cleanText_(stripHtml_(x))) : [pInner];
+
+      spans.forEach((sp) => {
+        if (visitCity) {
+          const spNorm = sp.replace(/(\d{1,2}\.\d{2}|→)\s*(?=<strong><a|<a)/gi, '$1<SPLIT>');
+          spNorm.split('<SPLIT>').forEach((sub) => {
+            if (!cleanText_(stripHtml_(sub))) return;
+            const linkM = sub.match(/<a[^>]+href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+            if (!linkM) return;
+            const anchorId = linkM[1].trim();
+            const rawTitle = cleanText_(stripHtml_(linkM[2])).replace(/:+$/, '').trim();
+            const subPlain = cleanText_(stripHtml_(sub.replace(/<br\s*\/?>/gi, ' ')));
+            const dm = subPlain.match(/\b(Ma|Ti|Ke|To|Pe|La|Su)\s+(\d{1,2})\.(\d{1,2})\.(?:(\d{2,4}))?/i);
+            if (!dm) return;
+
+            const anchorText = anchors[anchorId.toLowerCase()] || '';
+            const [y, mNum, dNum] = rihmosInferYearAndHealDate_(
+              dm[1], Number(dm[2]), Number(dm[3]), dm[4], currentYear || todayY, currentMonth, anchorText
+            );
+            const startDate = formatYmd_(y, mNum, dNum);
+            const [st, et] = rihmosExtractTime_(subPlain);
+
+            if (!visitLocation && anchorText) {
+              const lm = anchorText.match(/([A-ZÄÖÅ][a-zäöå]+(?:katu|tie)\s+\d+(?:\s*\([^)]+\))?)/);
+              if (lm) {
+                visitLocation = cleanText_(lm[1]);
+                visitPendingLocIndices.forEach((idx) => {
+                  results[idx].location = visitLocation;
+                });
+                visitPendingLocIndices.length = 0;
+              }
+            }
+            const loc = visitLocation || visitCity;
+            const inlineNotes = [];
+            const emM = sub.match(/<mark[^>]*>([\s\S]*?)<\/mark>/i);
+            if (emM) inlineNotes.push(stripHtml_(emM[1]));
+
+            const fullTitle = rawTitle ? `${visitPrefix} — ${rawTitle}` : visitPrefix;
+            if (!visitLocation) visitPendingLocIndices.push(results.length);
+            results.push(rihmosBuildEvent_({
+              today: today,
+              startDate: startDate,
+              startTime: st,
+              endTime: et,
+              title: fullTitle,
+              rawTitle: rawTitle,
+              city: visitCity,
+              location: loc,
+              anchorId: anchorId,
+              anchorText: anchorText,
+              inlineNotes: inlineNotes,
+              statusText: subPlain,
+            }));
+          });
+        } else {
+          const lines = sp
+            .split(/<br\s*\/?>/i)
+            .map((ln) => cleanText_(stripHtml_(ln)))
+            .filter(Boolean);
+          if (!lines.length) return;
+          const dm = lines[0].match(/^(MA|TI|KE|TO|PE|LA|SU)\s+(\d{1,2})\.(\d{1,2})\.(?:(\d{2,4}))?(?:\s|$)/i);
+          if (!dm) return;
+
+          const linkM = sp.match(/<a[^>]+href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+          const anchorId = linkM ? linkM[1].trim() : '';
+          let mainTitle = linkM ? cleanText_(stripHtml_(linkM[2])) : '';
+          if (!mainTitle && lines.length >= 2) {
+            mainTitle = lines[1].replace(/^[◆◉★•\s]+/, '').trim();
+          }
+          if (!mainTitle) return;
+
+          const anchorText = anchors[anchorId.toLowerCase()] || '';
+          const [y, mNum, dNum] = rihmosInferYearAndHealDate_(
+            dm[1], Number(dm[2]), Number(dm[3]), dm[4], currentYear || todayY, currentMonth, anchorText
+          );
+          const startDate = formatYmd_(y, mNum, dNum);
+          const blockPlain = lines.join(' ');
+
+          const subItems = [];
+          lines.slice(1).forEach((ln) => {
+            if (ln.indexOf('◆') !== -1) {
+              const [stSub, etSub] = rihmosExtractTime_(ln);
+              if (stSub && etSub) {
+                const subName = ln
+                  .replace(/^[◆◉★•\s]+/, '')
+                  .replace(/\s*klo\.?\s*\d{1,2}(?:[:.]\d{2})?\s*[-–—]\s*\d{1,2}(?:[:.]\d{2})?.*$/i, '')
+                  .trim();
+                if (subName) subItems.push([subName, stSub, etSub]);
+              }
+            }
+          });
+
+          const inlineNotes = [];
+          lines.slice(1).forEach((ln) => {
+            if (/kuvaaminen|fasilitoija|early\s+bird/i.test(ln)) {
+              inlineNotes.push(ln.replace(/^[◆◉★•\s]+/, ''));
+            }
+          });
+
+          if (subItems.length >= 2) {
+            subItems.forEach(([subName, stSub, etSub]) => {
+              const evTitle = `${mainTitle}: ${subName}`;
+              results.push(rihmosBuildEvent_({
+                today: today,
+                startDate: startDate,
+                startTime: stSub,
+                endTime: etSub,
+                title: evTitle,
+                rawTitle: evTitle,
+                city: 'Tampere',
+                location: 'Rihmos, Näsilinnankatu 22 A',
+                anchorId: anchorId,
+                anchorText: anchorText,
+                inlineNotes: inlineNotes,
+                statusText: blockPlain,
+              }));
+            });
+          } else {
+            const [st, et] = rihmosExtractTime_(blockPlain);
+            results.push(rihmosBuildEvent_({
+              today: today,
+              startDate: startDate,
+              startTime: st,
+              endTime: et,
+              title: mainTitle,
+              rawTitle: mainTitle,
+              city: 'Tampere',
+              location: 'Rihmos, Näsilinnankatu 22 A',
+              anchorId: anchorId,
+              anchorText: anchorText,
+              inlineNotes: inlineNotes,
+              statusText: blockPlain,
+            }));
+          }
+        }
+      });
+    }
+  });
 
   return results;
 }

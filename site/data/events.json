@@ -1,29 +1,9 @@
 {
   "site_title": "Shibari Calendar",
   "timezone": "Europe/Helsinki",
-  "synced_at": "2026-12-29T19:07:57.610790Z",
-  "count": 47,
+  "synced_at": "2026-12-31T17:47:00.219917Z",
+  "count": 54,
   "events": [
-    {
-      "event_id": "kakumeikan-2026-12-02-wednesday-workshop-and-jam-evening-interme",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Wednesday workshop and jam evening (intermediate)",
-      "type": "class",
-      "beginner_friendly": false,
-      "start_date": "2026-12-02",
-      "end_date": "2026-12-02",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
-      "status": "sold_out",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/4-12-2026-wednesday-workshop-and-jam-evening/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
-    },
     {
       "event_id": "clubmore-2026-12-03",
       "city": "Helsinki",
@@ -42,7 +22,27 @@
       "notes": "Omatoimiseen sidontaan on mahdollisuus. Sisäänpääsymaksu 10 € / henkilö. Mahdollisuus yksityisopetukseen – hinnat löytyvät sivulta: https://club-more.com/korppi/ Ilmoittaudu iltoihin aina etukäteen sähköpostitse osoitteeseen moreclubhki@gmail.com . Ilmoita viestissä päivämäärä jolloin olet osallistumassa sekä nimesi/nimimerkkisi.",
       "url": "https://club-more.com/bondageplaynight/",
       "source_url": "https://club-more.com/bondageplaynight/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2026-12-04-alkeiskurssi",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Alkeiskurssi",
+      "type": "class",
+      "beginner_friendly": true,
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "start_time": "18:00",
+      "end_time": "20:30",
+      "location": "Rihmos, Näsilinnankatu 22 A",
+      "status": "open",
+      "price": "29 €",
+      "notes": "alkeistyöpajat Seuraavat alkeistyöpajat: • la 14.11. klo 11.00-13.30 • pe 4.12. klo 18.00-20.30 Hinta: 29 €/osallistuja Jos osallistut samana päivänä alkeisiin ja nostoalkeisiin, hinta vain 59 €/osallistuja! Alkeistyöpajan aikana opit hyvät perustaidot sidontaan. Näillä taidoilla voit jatkaa harjoittelua kotioloissa tai osallistua sidontatapahtumiin. Käymme läpi sidonnan motivaatiota, turvallisuusasioita ja perustekniikkaa. Et tarvitse omia köysiä. Voit osallistua yksin tai parin kanssa.…",
+      "url": "https://www.rihmos.fi/#alkeet",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "hs-pr-2026-12-04-season-end",
@@ -62,47 +62,67 @@
       "notes": "Let's celebrate the season together! Enjoy an evening of rope, socializing and treats. Feel free to bring something to share! No separate program is planned for the evening, but you are always welcome to suggest your own ideas.",
       "url": "https://www.helsinkishibari.com/peer-rope#program",
       "source_url": "https://www.helsinkishibari.com/peer-rope",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
-      "event_id": "kakumeikan-2026-12-04-jam-evening-open-level",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Jam evening (open level)",
-      "type": "open_play",
-      "beginner_friendly": true,
-      "start_date": "2026-12-04",
-      "end_date": "2026-12-04",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
-      "status": "open",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/4-12-2026-jam-evening/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
-    },
-    {
-      "event_id": "kakumeikan-2026-12-09-wednesday-workshop-and-jam-evening-interme",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Wednesday workshop and jam evening (intermediate)",
+      "event_id": "rihmos-2026-12-05-tk-syvasukellus-tk-teknisesti",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "TK-syväsukellus: TK teknisesti",
       "type": "class",
       "beginner_friendly": false,
-      "start_date": "2026-12-09",
-      "end_date": "2026-12-09",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
+      "start_date": "2026-12-05",
+      "end_date": "2026-12-05",
+      "start_time": "11:00",
+      "end_time": "13:00",
+      "location": "Rihmos, Näsilinnankatu 22 A",
       "status": "open",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/9-12-2026-wednesday-workshop-and-jam-evening/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "price": "40 € / pari",
+      "notes": "TK-syväsukellus (2 työpajaa) TK (takatekote) on sidontamaailman klassisimpia sidontoja. Tämän työpajapäivän aikana käydään ensin läpi Rikun ykkös-TK teknisesti ja toisessa työpajassa tutkitaan TK:n (tai muun ylävartalosidonnan) sitomista siten, että kuvion sitominen ei ole osa sessioita, vaan sessio itsessään! AIKATAULU LA 5.12. • TK teknisesti klo 11-13 • Tauko (30 min) • TK sessiona klo 13.30-15.30 SISÄLLÖT TK teknisesti -työpajassa käydään läpi vaihe vaiheelta: • käsien asettelu selän taa •…",
+      "url": "https://www.rihmos.fi/#tkx2",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2026-12-05-tk-syvasukellus-tk-sessiona",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "TK-syväsukellus: TK sessiona",
+      "type": "class",
+      "beginner_friendly": false,
+      "start_date": "2026-12-05",
+      "end_date": "2026-12-05",
+      "start_time": "13:30",
+      "end_time": "15:30",
+      "location": "Rihmos, Näsilinnankatu 22 A",
+      "status": "open",
+      "price": "40 € / pari",
+      "notes": "TK-syväsukellus (2 työpajaa) TK (takatekote) on sidontamaailman klassisimpia sidontoja. Tämän työpajapäivän aikana käydään ensin läpi Rikun ykkös-TK teknisesti ja toisessa työpajassa tutkitaan TK:n (tai muun ylävartalosidonnan) sitomista siten, että kuvion sitominen ei ole osa sessioita, vaan sessio itsessään! AIKATAULU LA 5.12. • TK teknisesti klo 11-13 • Tauko (30 min) • TK sessiona klo 13.30-15.30 SISÄLLÖT TK teknisesti -työpajassa käydään läpi vaihe vaiheelta: • käsien asettelu selän taa •…",
+      "url": "https://www.rihmos.fi/#tkx2",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "unisex-14012",
+      "city": "Tampere",
+      "org": "unisex_tampere",
+      "org_name": "Unisex Tampere",
+      "title": "Sidontakellari — Pyllykori",
+      "type": "class",
+      "beginner_friendly": false,
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-07",
+      "start_time": "17:00",
+      "end_time": "20:30",
+      "location": "Unisex, Rautatienkatu 22",
+      "status": "open",
+      "price": "15 €",
+      "notes": "Unisex Tampere Sidontakellari 7.12.2026 klo 17:00-20:30. Opetusteemana Pyllykori. Sidontakellarissa on sallittua köysitellä ja sitoa juuri sinulle sopivalla ja miellyttävällä tavalla. Jokaisessa tapahtumassa on mukana myös sidonnan opetusta eri teemoista ja näkökulmista. Opetuksen toteuttaa Vehka Vänni , jolla on vuosien kokemus köysisidonnasta sekä sitojana että sidottavana. Vehkan lähestymistavassa köysiin korostuvat vuorovaikutus, yksilöllisyys sekä fyysinen ja psyykkinen turvallisuus.…",
+      "url": "https://www.unisex.fi/tapahtumakalenteri/sidontakellari-33/",
+      "source_url": "https://www.unisex.fi/tapahtumakalenteri/",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubmore-2026-12-10",
@@ -122,127 +142,27 @@
       "notes": "Heille, jotka haluavat päästä alkuun sidonnassa. Käydään läpi turvallisuusseikkoja, single column -sidonta (merimiessolmulla) sekä käsitekniikkaa ja jännitteen ylläpitoa. Ei taitovaatimuksia. Sopii pareille ja itsesitojille. Opetuksen hinta: 25 € / henkilö (Sisäänpääsy Club Moreen 10 € / henkilö + opetus 15 € / henkilö) Ilmoittaudu iltoihin aina etukäteen sähköpostitse osoitteeseen moreclubhki@gmail.com . Ilmoita viestissä päivämäärä jolloin olet osallistumassa sekä nimesi/nimimerkkisi.",
       "url": "https://club-more.com/bondageplaynight/",
       "source_url": "https://club-more.com/bondageplaynight/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
-      "event_id": "kakumeikan-2026-12-12-pikkujoulujamit",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
+      "event_id": "rihmos-2026-12-10-pikkujoulujamit",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
       "title": "Pikkujoulujamit",
       "type": "open_play",
-      "beginner_friendly": false,
-      "start_date": "2026-12-12",
-      "end_date": "2026-12-12",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
-      "status": "open",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/12-12-2026-pikkujoulujamit/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
-    },
-    {
-      "event_id": "kakumeikan-2026-12-12-sidontavaatekirppis",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Sidontavaatekirppis",
-      "type": "open_play",
-      "beginner_friendly": false,
-      "start_date": "2026-12-12",
-      "end_date": "2026-12-12",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
-      "status": "open",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/sidontavaatekirppis/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
-    },
-    {
-      "event_id": "kakumeikan-2026-12-13-selftie-workshop-intermediate",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Selftie workshop (intermediate)",
-      "type": "class",
-      "beginner_friendly": false,
-      "start_date": "2026-12-13",
-      "end_date": "2026-12-13",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
-      "status": "open",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/selftie-workshop-intermediate/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
-    },
-    {
-      "event_id": "kakumeikan-2026-12-13-sunday-morning-practice-mobility-training",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Sunday morning practice, mobility training",
-      "type": "open_play",
-      "beginner_friendly": false,
-      "start_date": "2026-12-13",
-      "end_date": "2026-12-13",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
-      "status": "open",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/sunday-morning-practice/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
-    },
-    {
-      "event_id": "kakumeikan-2026-12-15-beginners-jam-evening-beginners",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Beginners jam evening (beginners)",
-      "type": "open_play",
       "beginner_friendly": true,
-      "start_date": "2026-12-15",
-      "end_date": "2026-12-15",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-10",
+      "start_time": "18:00",
+      "end_time": "21:00",
+      "location": "Rihmos, Näsilinnankatu 22 A",
       "status": "open",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/15-12-2026-beginners-jam-evening/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
-    },
-    {
-      "event_id": "kakumeikan-2026-12-16-evening-for-the-bottoms-part-4",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Evening for the bottoms part 4",
-      "type": "class",
-      "beginner_friendly": false,
-      "start_date": "2026-12-16",
-      "end_date": "2026-12-16",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
-      "status": "open",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/16-12-2026-workshop-for-the-bottoms-part-4/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "price": "6–14 €",
+      "notes": "PIKKUJOULUJAMIT 🎄 • to 10.12. • klo 18-21 (ovet auki klo 17.45-18.15) Kauden viimeiset jamit. Nyt on aika ottaa iisisti, lupa on keskittyä vaikka vain lattiasidontaan! Talon puolesta tarjolla glögiä, pipareita — ja mistelinoksa. 😘 Hinta/osallistuja: → 6 € (alennettu hinta) → 10€ (perushinta) → 14€ (kannatushinta)",
+      "url": "https://www.rihmos.fi/#pikkujouluJ",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubmore-2026-12-17",
@@ -262,47 +182,47 @@
       "notes": "Omatoimiseen sidontaan on mahdollisuus. Sisäänpääsymaksu 10 € / henkilö. Mahdollisuus yksityisopetukseen – hinnat löytyvät sivulta: https://club-more.com/korppi/ Ilmoittaudu iltoihin aina etukäteen sähköpostitse osoitteeseen moreclubhki@gmail.com . Ilmoita viestissä päivämäärä jolloin olet osallistumassa sekä nimesi/nimimerkkisi.",
       "url": "https://club-more.com/bondageplaynight/",
       "source_url": "https://club-more.com/bondageplaynight/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
-      "event_id": "kakumeikan-2026-12-17-suspension-practice",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Suspension practice",
+      "event_id": "rihmos-2026-12-17-naisten-ja-feminiinien-jamit",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Naisten ja feminiinien jamit",
       "type": "open_play",
-      "beginner_friendly": false,
+      "beginner_friendly": true,
       "start_date": "2026-12-17",
       "end_date": "2026-12-17",
-      "start_time": "",
-      "end_time": "",
-      "location": "Hakaniemi",
-      "status": "sold_out",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/17-12-2026-suspension-practice/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "start_time": "18:00",
+      "end_time": "21:00",
+      "location": "Rihmos, Näsilinnankatu 22 A",
+      "status": "open",
+      "price": "6–14 €",
+      "notes": "Myös jamien fasilitoija on nainen/feminiini! NAISTEN JA FEMINIINIEN JAMIT 🏄‍♀️ Myös jamien fasilitoija on nainen/feminiini! • to 17.12. • to 14.1.27 • ke 17.2.27 ★ Omien juttujen kuvaaminen sallittu! • ke 17.3.27 • ke 21.4.27 ★ Omien juttujen kuvaaminen sallittu! • ke 19.5.27 Klo 18-21 (ovet auki klo 17.45-18.15) Rihmoksen tapahtumissa ei tyypillisesti tehdä mitään erityisiä sukupuolijakoja mihinkään suuntaan. Tällä kertaa tila on kuitenkin varattu ainoastaan naisille ja feminiineille, siltä…",
+      "url": "https://www.rihmos.fi/#njfj",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
     },
     {
-      "event_id": "kakumeikan-2026-12-26-kinkun-sulatus-kertaus-maraton",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Kinkun sulatus – kertaus maraton",
+      "event_id": "unisex-14014",
+      "city": "Tampere",
+      "org": "unisex_tampere",
+      "org_name": "Unisex Tampere",
+      "title": "Sidontakellari — Willowtie + Valokuvaus",
       "type": "class",
       "beginner_friendly": false,
-      "start_date": "2026-12-26",
-      "end_date": "2026-12-26",
-      "start_time": "16:00",
-      "end_time": "20:00",
-      "location": "Hakaniemi",
-      "status": "sold_out",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/kinkun-sulatus-kertaus-maraton/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "start_date": "2026-12-21",
+      "end_date": "2026-12-21",
+      "start_time": "17:00",
+      "end_time": "20:30",
+      "location": "Unisex, Rautatienkatu 22",
+      "status": "open",
+      "price": "15 €",
+      "notes": "Unisex Tampere Sidontakellari 21.12.2026 klo 17:00-20:30. Opetusteemana Willowtie + Valokuvaus . Sidontakellarissa on sallittua köysitellä ja sitoa juuri sinulle sopivalla ja miellyttävällä tavalla. Jokaisessa tapahtumassa on mukana myös sidonnan opetusta eri teemoista ja näkökulmista. Opetuksen toteuttaa Vehka Vänni , jolla on vuosien kokemus köysisidonnasta sekä sitojana että sidottavana. Vehkan lähestymistavassa köysiin korostuvat vuorovaikutus, yksilöllisyys sekä fyysinen ja psyykkinen…",
+      "url": "https://www.unisex.fi/tapahtumakalenteri/sidontakellari-34/",
+      "source_url": "https://www.unisex.fi/tapahtumakalenteri/",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubmore-2026-12-27",
@@ -322,27 +242,7 @@
       "notes": "Heille, jotka haluavat päästä alkuun sidonnassa. Käydään läpi turvallisuusseikkoja, single column -sidonta (merimiessolmulla) sekä käsitekniikkaa ja jännitteen ylläpitoa. Ei taitovaatimuksia. Sopii pareille ja itsesitojille. Opetuksen hinta: 25 € / henkilö (Sisäänpääsy Club Moreen 10 € / henkilö + opetus 15 € / henkilö) Ilmoittaudu iltoihin aina etukäteen sähköpostitse osoitteeseen moreclubhki@gmail.com . Ilmoita viestissä päivämäärä jolloin olet osallistumassa sekä nimesi/nimimerkkisi.…",
       "url": "https://club-more.com/bondageplaynight/",
       "source_url": "https://club-more.com/bondageplaynight/",
-      "last_seen": "2026-12-29"
-    },
-    {
-      "event_id": "kakumeikan-2026-12-30-jam-evening-open-level",
-      "city": "Helsinki",
-      "org": "kakumei_kan",
-      "org_name": "Kakumei Kan",
-      "title": "Jam evening (open level)",
-      "type": "open_play",
-      "beginner_friendly": true,
-      "start_date": "2026-12-30",
-      "end_date": "2026-12-30",
-      "start_time": "18:00",
-      "end_time": "22:00",
-      "location": "Hakaniemi",
-      "status": "open",
-      "price": "",
-      "notes": "",
-      "url": "https://kakumeikan.fi/tuote/30-12-2026-jam-evening/",
-      "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-01-06-shibari-alkeiskurssi-pareille",
@@ -362,7 +262,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/6-1-2027-shibari-alkeiskurssi-pareille/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-01-06-wednesday-workshop-and-evening-jam-interme",
@@ -382,7 +282,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/6-1-2027-wednesday-workshop-and-jam-evening/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubmore-2027-01-07",
@@ -402,7 +302,27 @@
       "notes": "",
       "url": "https://club-more.com/bondageplaynight/",
       "source_url": "https://club-more.com/kalenteri/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "kakumeikan-2027-01-12-rope-jam-evening-open-level",
+      "city": "Helsinki",
+      "org": "kakumei_kan",
+      "org_name": "Kakumei Kan",
+      "title": "Rope jam evening (open level)",
+      "type": "open_play",
+      "beginner_friendly": true,
+      "start_date": "2027-01-12",
+      "end_date": "2027-01-12",
+      "start_time": "18:00",
+      "end_time": "22:00",
+      "location": "Hakaniemi",
+      "status": "open",
+      "price": "",
+      "notes": "",
+      "url": "https://kakumeikan.fi/tuote/12-1-2027-jam-evening/",
+      "source_url": "https://kakumeikan.fi/workshops/",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9163",
@@ -422,7 +342,7 @@
       "notes": "● OPETUS - Opetusta kahdessa ryhmässä, perustaso ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropeplay ● LABWORK - Ohjattua harjoittelua kaikille taitotasoille. Henkilökohtaisia opetusta ja vinkkejä omaan tekemiseen. ● SALONKI - Aikaa omille sessioille, köysillä tai ilman. Ohjelma järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Saavu ennen klo 19, ovet suljetaan sen jälkeen. Ostamalla lipun sitoudut noudattamaan ClubX:n ja Shibari Ropeplayn…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-salonki-0127-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-01-13-wednesday-workshop-and-evening-jam-interme",
@@ -442,7 +362,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/13-1-2027-wednesday-workshop-and-jam-evening/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubmore-2027-01-14",
@@ -462,7 +382,67 @@
       "notes": "",
       "url": "https://club-more.com/bondageplaynight/",
       "source_url": "https://club-more.com/kalenteri/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-01-14-naisten-ja-feminiinien-jamit",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Naisten ja feminiinien jamit",
+      "type": "open_play",
+      "beginner_friendly": true,
+      "start_date": "2027-01-14",
+      "end_date": "2027-01-14",
+      "start_time": "18:00",
+      "end_time": "21:00",
+      "location": "Rihmos, Näsilinnankatu 22 A",
+      "status": "open",
+      "price": "6–14 €",
+      "notes": "Naisten ja feminiinien jamit — Myös jamien fasilitoija on nainen/feminiini! NAISTEN JA FEMINIINIEN JAMIT 🏄‍♀️ Myös jamien fasilitoija on nainen/feminiini! • to 17.12. • to 14.1.27 • ke 17.2.27 ★ Omien juttujen kuvaaminen sallittu! • ke 17.3.27 • ke 21.4.27 ★ Omien juttujen kuvaaminen sallittu! • ke 19.5.27 Klo 18-21 (ovet auki klo 17.45-18.15) Rihmoksen tapahtumissa ei tyypillisesti tehdä mitään erityisiä sukupuolijakoja mihinkään suuntaan. Tällä kertaa tila on kuitenkin varattu ainoastaan…",
+      "url": "https://www.rihmos.fi/#njfJ",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-01-15-riku-goes-turku-yksityisopetusta-ja-sess",
+      "city": "Turku",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Riku goes Turku — Yksityisopetusta ja -sessioita sopimuksen mukaan",
+      "type": "class",
+      "beginner_friendly": false,
+      "start_date": "2027-01-15",
+      "end_date": "2027-01-15",
+      "start_time": "15:00",
+      "end_time": "",
+      "location": "Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)",
+      "status": "open",
+      "price": "",
+      "notes": "Yksityisopetusta ja -sessioita sopimuksen mukaan • Pe 15.1. klo 15 → • Ota rohkeasti yhteyttä: riku@rihmos.fi",
+      "url": "https://www.rihmos.fi/#turku1",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-01-16-riku-goes-turku-matalan-kynnyksen-nostoa",
+      "city": "Turku",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Riku goes Turku — Matalan kynnyksen nostoalkeet",
+      "type": "class",
+      "beginner_friendly": true,
+      "start_date": "2027-01-16",
+      "end_date": "2027-01-16",
+      "start_time": "10:00",
+      "end_time": "12:30",
+      "location": "Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)",
+      "status": "open",
+      "price": "40 €",
+      "notes": "Matalan kynnyksen nostoalkeet • La 16.1. klo 10.00-12.30 • 40 €/osallistuja • 79 €/pari • Ilmoittautumiset tapahtumiin: jenni@rauhajalempi.fi Et tarvitse omia köysiä. Voit osallistua yksin, parin kanssa tai triona. Työpajassa nostoja lähestytään kaikessa rauhassa ja turvallisuus edellä. Osittaiset nostot (jolloin osa sidottavan painosta on edelleen maassa) mahdollistavat intensiivisemmän sidonnan ja sidottavan vahva kehotuntemus säilyy, vaikka sitoja ei olisikaan iholla. Käytännössä työpaja…",
+      "url": "https://www.rihmos.fi/#turku2",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9036",
@@ -482,7 +462,67 @@
       "notes": "Alkeiskurssilla opetamme köyden käsittelyn perusteita ja turvallisuutta, perussidontoja, miten \"puhua köysillä\" ja miten yksinkertaisilla solmuilla voi saada paljon aikaan. Opetus järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Suurin osa tekniikoista voidaan tehdä yksin, joten voit osallistua kumppanin kanssa tai ilman. Alkeiskurssilta saatujen tietojen ja taitojen avulla voit osallistua tiistaisin järjestettäville perustason tunneille. Ostamalla lipun sitoudut…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-alkeiskurssi-0127-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-01-16-riku-goes-turku-tk-teknisesti-ja-session",
+      "city": "Turku",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Riku goes Turku — TK teknisesti ja sessiona",
+      "type": "class",
+      "beginner_friendly": false,
+      "start_date": "2027-01-16",
+      "end_date": "2027-01-16",
+      "start_time": "13:00",
+      "end_time": "17:00",
+      "location": "Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)",
+      "status": "open",
+      "price": "80 € / pari",
+      "notes": "TK teknisesti ja sessiona • La 16.1. klo 13-17 (sis. evästauon) • Työpaja: 80 €/pari • Työpaja+ iltaohjelma : 110 €/pari • Ilmoittautumiset tapahtumiin: jenni@rauhajalempi.fi • Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi) TK (takatekote) on sidontamaailman klassisimpia sidontoja. Tämän työpajapäivän aikana käydään ensin läpi Rikun ykkös-TK teknisesti ja toisessa työpajassa tutkitaan TK:n (tai muun ylävartalosidonnan) sitomista siten, että kuvion sitominen ei ole osa sessioita, vaan sessio…",
+      "url": "https://www.rihmos.fi/#turku3",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-01-16-riku-goes-turku-tk-demo-ja-jamit",
+      "city": "Turku",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Riku goes Turku — TK-demo ja jamit",
+      "type": "open_play",
+      "beginner_friendly": true,
+      "start_date": "2027-01-16",
+      "end_date": "2027-01-16",
+      "start_time": "18:00",
+      "end_time": "21:00",
+      "location": "Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)",
+      "status": "open",
+      "price": "20 €",
+      "notes": "TK-live ja jamit • La 16.1. • Klo 18-21 • 20 €/osallistuja • TK-työpajaan osallistuneille alenettu hinta: Työpaja+iltaohjelma: 110 €/pari Työpajapäivän kruunaa yhteisöllinen sidontailta, jonka aluksi Rihmoksen Riku ja Aina näyttävät mallia näytösmuotoisella TK-sessiollaan. Kuvaaminen kielletty! 😈 Demo ja mahdollinen jälkikeskustelu kestää noin puoli tuntia. Loppuillan ajan vieraat voivat toteuttaa itseään parhaaksi katsomallaan tavalla, sitomisen, sessioinnin tai muun hengailun merkeissä.",
+      "url": "https://www.rihmos.fi/#turku4",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-01-17-riku-goes-turku-mausteita-makuuhuonesido",
+      "city": "Turku",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Riku goes Turku — Mausteita & Makuuhuonesidontaa",
+      "type": "class",
+      "beginner_friendly": true,
+      "start_date": "2027-01-17",
+      "end_date": "2027-01-17",
+      "start_time": "12:00",
+      "end_time": "17:00",
+      "location": "Sirkkalankatu 10 (Terapiapalvelu Rauha & Lempi)",
+      "status": "open",
+      "price": "119 € / pari",
+      "notes": "Early Bird -tarjous 22.12. asti! Mausteita & Makuuhuonesidontaa -työpaja • Su 17.1. • klo 12–17 (sis. lounastauon). • 119 €/pari (myös triot tervetulleita, jolloin parihintaan lisätään 50%). • Early bird -tarjous: 99 €/pari, voimassa 22.12. asti! Ilmoittautumiset: jenni@rauhajalempi.fi . Kerrothan ilmoittautumisen yhteydessä jotain sidontahistoriastasi, jotta voimme räätälöidä harjoituksia osallistujille sopiviksi. SISÄLTÖ Miten kuumaa se voikaan olla? Tässä työpajassa tutkimme intiimin…",
+      "url": "https://www.rihmos.fi/#turku5",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9160",
@@ -502,7 +542,7 @@
       "notes": "● OPETUS - Opetusta kahdessa ryhmässä, perustaso ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropeplay ● LABWORK - Ohjattua harjoittelua kaikille taitotasoille. Henkilökohtaisia opetusta ja vinkkejä omaan tekemiseen. ● SALONKI - Aikaa omille sessioille, köysillä tai ilman. Ohjelma järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Saavu ennen klo 19, ovet suljetaan sen jälkeen. Ostamalla lipun sitoudut noudattamaan ClubX:n ja Shibari Ropeplayn…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-opetus-0127-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-01-20-wednesday-workshop-and-evening-jam-interme",
@@ -522,7 +562,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/20-1-2027-wednesday-workshop-and-jam-evening/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubmore-2027-01-21",
@@ -542,7 +582,27 @@
       "notes": "",
       "url": "https://club-more.com/bondageplaynight/",
       "source_url": "https://club-more.com/kalenteri/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-01-21-livemusiikkijamit",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Livemusiikkijamit",
+      "type": "open_play",
+      "beginner_friendly": true,
+      "start_date": "2027-01-21",
+      "end_date": "2027-01-21",
+      "start_time": "18:00",
+      "end_time": "21:00",
+      "location": "Rihmos, Näsilinnankatu 22 A",
+      "status": "open",
+      "price": "6–14 €",
+      "notes": "Omien juttujen kuvaaminen sallittu! LIVEMUSAJAMIT 🎷 • to 21.1.27 • klo 18-21 (ovet auki klo 17.45-18.15) ★ Omien juttujen kuvaaminen sallittu! Näissä jameissa muusikko Milo Linnovaara loihtii jamien taustalle tunnelmalliset musiikit improvisoimalla puhallinsoittimilla. Milo on puupuhallinspesialisti (huilut, klarinetit, saksofonit), joka tykkää improvisoidessaan ottaa vaikutteita niin ympäristön visuaalisuudesta kuin äänistäkin ja reagoi näkemäänsä ja kuulemaansa. Mukana pieni äänentoisto.…",
+      "url": "https://www.rihmos.fi/#livemusaJ",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-01-23-performance-evening-by-osian-kinbaku-praqu",
@@ -562,7 +622,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/performance-by-osiankinbaku-saaratsuru/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9166",
@@ -582,7 +642,7 @@
       "notes": "● OPETUS - Opetusta kahdessa ryhmässä, perustaso ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropeplay ● LABWORK - Ohjattua harjoittelua kaikille taitotasoille. Henkilökohtaisia opetusta ja vinkkejä omaan tekemiseen. ● SALONKI - Aikaa omille sessioille, köysillä tai ilman. Ohjelma järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Saavu ennen klo 19, ovet suljetaan sen jälkeen. Ostamalla lipun sitoudut noudattamaan ClubX:n ja Shibari Ropeplayn…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-labwork-0127-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-01-27-wednesday-workshop-and-evening-jam-interme",
@@ -602,7 +662,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/27-1-2027-wednesday-workshop-and-jam-evening/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubmore-2027-01-28",
@@ -622,16 +682,16 @@
       "notes": "",
       "url": "https://club-more.com/bondageplaynight/",
       "source_url": "https://club-more.com/kalenteri/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
-      "event_id": "kakumeikan-2027-01-28-coaching-session-open-level",
+      "event_id": "kakumeikan-2027-01-28-coaching-session",
       "city": "Helsinki",
       "org": "kakumei_kan",
       "org_name": "Kakumei Kan",
-      "title": "Coaching session (open level)",
+      "title": "Coaching session",
       "type": "class",
-      "beginner_friendly": true,
+      "beginner_friendly": false,
       "start_date": "2027-01-28",
       "end_date": "2027-01-28",
       "start_time": "18:00",
@@ -642,7 +702,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/coaching-session/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-01-30-suspension-practice-saturday-advanced-jono",
@@ -662,7 +722,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/30-1-2027-suspension-practice-saturday/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-01-31-hashira-workshop-intermediate-jono",
@@ -682,7 +742,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/hashira-shibari-workshop-intermediate/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9165",
@@ -702,7 +762,7 @@
       "notes": "● OPETUS - Opetusta kahdessa ryhmässä, perustaso ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropeplay ● LABWORK - Ohjattua harjoittelua kaikille taitotasoille. Henkilökohtaisia opetusta ja vinkkejä omaan tekemiseen. ● SALONKI - Aikaa omille sessioille, köysillä tai ilman. Erikoisohjelmana Styles & Stories esitys, kesto noin 1 h. Ohjelma järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Saavu ennen klo 19, ovet suljetaan sen jälkeen. Ostamalla lipun…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-salonki-styles-and-stories-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-02-03-wednesday-workshop-and-evening-jam-interme",
@@ -722,7 +782,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/3-2-2027-wednesday-workshop-and-jam-evening/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9161",
@@ -742,7 +802,7 @@
       "notes": "● OPETUS - Opetusta kahdessa ryhmässä, perustaso ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropeplay ● LABWORK - Ohjattua harjoittelua kaikille taitotasoille. Henkilökohtaisia opetusta ja vinkkejä omaan tekemiseen. ● SALONKI - Aikaa omille sessioille, köysillä tai ilman. Ohjelma järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Saavu ennen klo 19, ovet suljetaan sen jälkeen. Ostamalla lipun sitoudut noudattamaan ClubX:n ja Shibari Ropeplayn…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-opetus-0227-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-02-10-wednesday-workshop-and-evening-jam-interme",
@@ -757,12 +817,12 @@
       "start_time": "18:00",
       "end_time": "22:00",
       "location": "Hakaniemi",
-      "status": "open",
+      "status": "sold_out",
       "price": "",
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/20-2-2027-wednesday-workshop-and-jam-evening/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-02-11-suspension-practice-advanced",
@@ -782,7 +842,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/11-2-2027-suspension-practice/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9167",
@@ -802,7 +862,7 @@
       "notes": "● OPETUS - Opetusta kahdessa ryhmässä, perustaso ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropeplay ● LABWORK - Ohjattua harjoittelua kaikille taitotasoille. Henkilökohtaisia opetusta ja vinkkejä omaan tekemiseen. ● SALONKI - Aikaa omille sessioille, köysillä tai ilman. Ohjelma järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Saavu ennen klo 19, ovet suljetaan sen jälkeen. Ostamalla lipun sitoudut noudattamaan ClubX:n ja Shibari Ropeplayn…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-labwork-0227-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-02-17-beginners-jam-evening-beginners",
@@ -822,7 +882,27 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/17-2-2027-beginners-jam-evening/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-02-17-naisten-ja-feminiinien-jamit",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Naisten ja feminiinien jamit",
+      "type": "open_play",
+      "beginner_friendly": true,
+      "start_date": "2027-02-17",
+      "end_date": "2027-02-17",
+      "start_time": "18:00",
+      "end_time": "21:00",
+      "location": "Rihmos, Näsilinnankatu 22 A",
+      "status": "open",
+      "price": "6–14 €",
+      "notes": "Naisten ja feminiinien jamit — Myös jamien fasilitoija on nainen/feminiini! Omien juttujen kuvaaminen sallittu! NAISTEN JA FEMINIINIEN JAMIT 🏄‍♀️ Myös jamien fasilitoija on nainen/feminiini! • to 17.12. • to 14.1.27 • ke 17.2.27 ★ Omien juttujen kuvaaminen sallittu! • ke 17.3.27 • ke 21.4.27 ★ Omien juttujen kuvaaminen sallittu! • ke 19.5.27 Klo 18-21 (ovet auki klo 17.45-18.15) Rihmoksen tapahtumissa ei tyypillisesti tehdä mitään erityisiä sukupuolijakoja mihinkään suuntaan. Tällä kertaa tila…",
+      "url": "https://www.rihmos.fi/#njfJ",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9164",
@@ -842,7 +922,7 @@
       "notes": "● OPETUS - Opetusta kahdessa ryhmässä, perustaso ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropeplay ● LABWORK - Ohjattua harjoittelua kaikille taitotasoille. Henkilökohtaisia opetusta ja vinkkejä omaan tekemiseen. ● SALONKI - Aikaa omille sessioille, köysillä tai ilman. Ohjelma järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Saavu ennen klo 19, ovet suljetaan sen jälkeen. Ostamalla lipun sitoudut noudattamaan ClubX:n ja Shibari Ropeplayn…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-salonki-0227-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "kakumeikan-2027-02-24-wednesday-workshop-and-evening-jam-interme",
@@ -862,7 +942,7 @@
       "notes": "",
       "url": "https://kakumeikan.fi/tuote/24-2-2027-wednesday-workshop-and-jam-evening/",
       "source_url": "https://kakumeikan.fi/workshops/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9162",
@@ -882,7 +962,7 @@
       "notes": "● OPETUS - Opetusta kahdessa ryhmässä, perustaso ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropeplay ● LABWORK - Ohjattua harjoittelua kaikille taitotasoille. Henkilökohtaisia opetusta ja vinkkejä omaan tekemiseen. ● SALONKI - Aikaa omille sessioille, köysillä tai ilman. Ohjelma järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Saavu ennen klo 19, ovet suljetaan sen jälkeen. Ostamalla lipun sitoudut noudattamaan ClubX:n ja Shibari Ropeplayn…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-opetus-0327-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9168",
@@ -902,7 +982,27 @@
       "notes": "● OPETUS - Opetusta kahdessa ryhmässä, perustaso ja jatkotaso. Lisätiedot täältä: https://www.instagram.com/shibari.ropeplay ● LABWORK - Ohjattua harjoittelua kaikille taitotasoille. Henkilökohtaisia opetusta ja vinkkejä omaan tekemiseen. ● SALONKI - Aikaa omille sessioille, köysillä tai ilman. Ohjelma järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Saavu ennen klo 19, ovet suljetaan sen jälkeen. Ostamalla lipun sitoudut noudattamaan ClubX:n ja Shibari Ropeplayn…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-labwork-0327-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-03-17-naisten-ja-feminiinien-jamit",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Naisten ja feminiinien jamit",
+      "type": "open_play",
+      "beginner_friendly": true,
+      "start_date": "2027-03-17",
+      "end_date": "2027-03-17",
+      "start_time": "18:00",
+      "end_time": "21:00",
+      "location": "Rihmos, Näsilinnankatu 22 A",
+      "status": "open",
+      "price": "6–14 €",
+      "notes": "Naisten ja feminiinien jamit — Myös jamien fasilitoija on nainen/feminiini! NAISTEN JA FEMINIINIEN JAMIT 🏄‍♀️ Myös jamien fasilitoija on nainen/feminiini! • to 17.12. • to 14.1.27 • ke 17.2.27 ★ Omien juttujen kuvaaminen sallittu! • ke 17.3.27 • ke 21.4.27 ★ Omien juttujen kuvaaminen sallittu! • ke 19.5.27 Klo 18-21 (ovet auki klo 17.45-18.15) Rihmoksen tapahtumissa ei tyypillisesti tehdä mitään erityisiä sukupuolijakoja mihinkään suuntaan. Tällä kertaa tila on kuitenkin varattu ainoastaan…",
+      "url": "https://www.rihmos.fi/#njfJ",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9037",
@@ -922,7 +1022,47 @@
       "notes": "Alkeiskurssilla opetamme köyden käsittelyn perusteita ja turvallisuutta, perussidontoja, miten \"puhua köysillä\" ja miten yksinkertaisilla solmuilla voi saada paljon aikaan. Opetus järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Suurin osa tekniikoista voidaan tehdä yksin, joten voit osallistua kumppanin kanssa tai ilman. Alkeiskurssilta saatujen tietojen ja taitojen avulla voit osallistua tiistaisin järjestettäville perustason tunneille. Ostamalla lipun sitoudut…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-alkeiskurssi-0327-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-04-21-naisten-ja-feminiinien-jamit",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Naisten ja feminiinien jamit",
+      "type": "open_play",
+      "beginner_friendly": true,
+      "start_date": "2027-04-21",
+      "end_date": "2027-04-21",
+      "start_time": "18:00",
+      "end_time": "21:00",
+      "location": "Rihmos, Näsilinnankatu 22 A",
+      "status": "open",
+      "price": "6–14 €",
+      "notes": "Naisten ja feminiinien jamit — Myös jamien fasilitoija on nainen/feminiini! Omien juttujen kuvaaminen sallittu! NAISTEN JA FEMINIINIEN JAMIT 🏄‍♀️ Myös jamien fasilitoija on nainen/feminiini! • to 17.12. • to 14.1.27 • ke 17.2.27 ★ Omien juttujen kuvaaminen sallittu! • ke 17.3.27 • ke 21.4.27 ★ Omien juttujen kuvaaminen sallittu! • ke 19.5.27 Klo 18-21 (ovet auki klo 17.45-18.15) Rihmoksen tapahtumissa ei tyypillisesti tehdä mitään erityisiä sukupuolijakoja mihinkään suuntaan. Tällä kertaa tila…",
+      "url": "https://www.rihmos.fi/#njfJ",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
+    },
+    {
+      "event_id": "rihmos-2027-05-19-naisten-ja-feminiinien-jamit",
+      "city": "Tampere",
+      "org": "rihmos",
+      "org_name": "Rihmos",
+      "title": "Naisten ja feminiinien jamit",
+      "type": "open_play",
+      "beginner_friendly": true,
+      "start_date": "2027-05-19",
+      "end_date": "2027-05-19",
+      "start_time": "18:00",
+      "end_time": "21:00",
+      "location": "Rihmos, Näsilinnankatu 22 A",
+      "status": "open",
+      "price": "6–14 €",
+      "notes": "Naisten ja feminiinien jamit — Myös jamien fasilitoija on nainen/feminiini! NAISTEN JA FEMINIINIEN JAMIT 🏄‍♀️ Myös jamien fasilitoija on nainen/feminiini! • to 17.12. • to 14.1.27 • ke 17.2.27 ★ Omien juttujen kuvaaminen sallittu! • ke 17.3.27 • ke 21.4.27 ★ Omien juttujen kuvaaminen sallittu! • ke 19.5.27 Klo 18-21 (ovet auki klo 17.45-18.15) Rihmoksen tapahtumissa ei tyypillisesti tehdä mitään erityisiä sukupuolijakoja mihinkään suuntaan. Tällä kertaa tila on kuitenkin varattu ainoastaan…",
+      "url": "https://www.rihmos.fi/#njfJ",
+      "source_url": "https://www.rihmos.fi/#kalenteri",
+      "last_seen": "2026-12-31"
     },
     {
       "event_id": "clubx-9038",
@@ -942,7 +1082,7 @@
       "notes": "Alkeiskurssilla opetamme köyden käsittelyn perusteita ja turvallisuutta, perussidontoja, miten \"puhua köysillä\" ja miten yksinkertaisilla solmuilla voi saada paljon aikaan. Opetus järjestetään suomeksi ja/tai englanniksi osallistujien tarpeiden mukaan. Suurin osa tekniikoista voidaan tehdä yksin, joten voit osallistua kumppanin kanssa tai ilman. Alkeiskurssilta saatujen tietojen ja taitojen avulla voit osallistua tiistaisin järjestettäville perustason tunneille. Ostamalla lipun sitoudut…",
       "url": "https://clubx.biletti.fi/e/shibari-ropeplay-alkeiskurssi-0527-helsinki",
       "source_url": "https://clubx.biletti.fi/",
-      "last_seen": "2026-12-29"
+      "last_seen": "2026-12-31"
     }
   ]
 }

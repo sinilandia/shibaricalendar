@@ -1,6 +1,6 @@
 # Shibari Calendar
 
-A calendar aggregating shibari classes and jams in Helsinki.
+A calendar aggregating shibari classes and jams in Helsinki, Tampere, and Turku.
 
 **Live site:** https://sinilandia.github.io/shibaricalendar/
 
@@ -10,13 +10,16 @@ A calendar aggregating shibari classes and jams in Helsinki.
 
 ## Event Sources
 
-Automatically synced **twice daily** (`06:00` & `18:00` `Europe/Helsinki`) from 5 public pages across 4 Helsinki organizers:
+Automatically synced **twice daily** (`06:00` & `18:00` `Europe/Helsinki`) from 7 public pages across 6 organizers (Helsinki, Tampere & Turku), plus manual-tab support for MyMay Ropes:
 
-1. **Helsinki Shibari Workshops** — https://www.helsinkishibari.com/workshops
-2. **Helsinki Shibari Peer Rope & Play Night** — https://www.helsinkishibari.com/peer-rope *(published dates & themes only)*
-3. **Kakumei Kan** — https://kakumeikan.fi/workshops/ + WooCommerce Store API *(extracts event times and live `sold_out` status, auto-heals year typos, and skips redirected/stale listings)*
-4. **Shibari Ropeplay** — https://clubx.biletti.fi/ *(filtered for shibari/rope, converted from UTC to `Europe/Helsinki`)*
-5. **Club More** — https://club-more.com/bondageplaynight/ + https://club-more.com/kalenteri/
+1. **Helsinki Shibari Workshops** *(Helsinki)* — https://www.helsinkishibari.com/workshops
+2. **Helsinki Shibari Peer Rope & Play Night** *(Helsinki)* — https://www.helsinkishibari.com/peer-rope *(published dates & themes only)*
+3. **Kakumei Kan** *(Helsinki)* — https://kakumeikan.fi/workshops/ + WooCommerce Store API *(extracts event times and live `sold_out` status, auto-heals year typos, and skips redirected/stale listings)*
+4. **Shibari Ropeplay** *(Helsinki)* — https://clubx.biletti.fi/ *(filtered for shibari/rope, converted from UTC to `Europe/Helsinki`)*
+5. **Club More** *(Helsinki)* — https://club-more.com/bondageplaynight/ + https://club-more.com/kalenteri/
+6. **Rihmos** *(Tampere & Turku visits)* — https://www.rihmos.fi/#kalenteri *(parses calendar entries and linked in-page details, prefixes visiting-city events like `Riku goes Turku — ...`, and heals weekday typos against detail sections)*
+7. **Unisex Tampere** *(Tampere)* — https://www.unisex.fi/tapahtumakalenteri/ *(via The Events Calendar REST API; two-tier shibari/rope filter to exclude non-rope events, enriches generic titles with themes, classifies `Sidontakellari` as `class`)*
+8. **MyMay Ropes** *(Tampere, manual-tab only)* — https://mymayropes.keino.io/events *(hosted on a Keino Firebase SPA protected by anonymous auth + reCAPTCHA v3 App Check, so events are added manually via the Google Sheet `Manual` tab rather than scraped)*
 
 Event titles and descriptions are displayed in their original published language (FI / EN).
 

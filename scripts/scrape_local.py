@@ -3,7 +3,7 @@
 Local / fallback Python scraper mirroring apps-script/Code.gs rules exactly.
 Zero third-party dependencies — stdlib only.
 
-Fetches all 5 live Helsinki shibari pages, writes data/published_snapshot.csv,
+Fetches live Helsinki, Tampere, and Turku shibari pages, writes data/published_snapshot.csv,
 and calls build_from_csv.write_outputs() to generate site/data/events.json and site/events.ics.
 """
 
@@ -13,6 +13,8 @@ import csv
 import html as html_lib
 import json
 import re
+import ssl
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -42,6 +44,10 @@ SOURCES = {
     "CLUB_MORE_API": "https://club-more.com/wp-json/wp/v2/pages/229",
     "CLUB_MORE_PAGE": "https://club-more.com/bondageplaynight/",
     "CLUB_MORE_CALENDAR": "https://club-more.com/kalenteri/",
+    "RIHMOS": "https://www.rihmos.fi/",
+    "RIHMOS_CALENDAR": "https://www.rihmos.fi/#kalenteri",
+    "UNISEX_API": "https://www.unisex.fi/wp-json/tribe/events/v1/events",
+    "UNISEX_PAGE": "https://www.unisex.fi/tapahtumakalenteri/",
 }
 
 MONTHS = {
@@ -62,8 +68,19 @@ MONTHS = {
 
 def fetch_text(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            return resp.read().decode("utf-8", errors="replace")
+    except urllib.error.URLError as exc:
+        # macOS system Python 3.9 links LibreSSL 2.8.3 (no TLS 1.3); fall back to curl if needed.
+        if isinstance(exc.reason, ssl.SSLError) and "TLSV1_ALERT_PROTOCOL_VERSION" in str(exc.reason):
+            proc = subprocess.run(
+                ["curl", "-sSL", "--fail", "--max-time", "25", "-A", USER_AGENT, url],
+                capture_output=True,
+                check=True,
+            )
+            return proc.stdout.decode("utf-8", errors="replace")
+        raise
 
 
 def strip_html(raw: str) -> str:
@@ -790,6 +807,577 @@ def scrape_club_more(today: str) -> List[Dict[str, str]]:
     return results
 
 
+# 6. Unisex Tampere (The Events Calendar REST API)
+def _html_to_lines_text(raw: str) -> str:
+    s = re.sub(r"<script[\s\S]*?</script>", " ", raw or "", flags=re.I)
+    s = re.sub(r"<style[\s\S]*?</style>", " ", s, flags=re.I)
+    s = re.sub(r"<br\s*/?>|</(?:p|h[1-6]|li|div)>", "\n", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html_lib.unescape(s)
+    lines = [clean_text(ln) for ln in s.splitlines()]
+    return "\n".join(ln for ln in lines if ln)
+
+
+def _format_unisex_price(raw_cost: str) -> str:
+    c = clean_text(raw_cost)
+    if not c:
+        return ""
+    m_range = re.match(r"^(\d+(?:[.,]\d{1,2})?)\s*€?\s*[-–—]\s*(\d+(?:[.,]\d{1,2})?)\s*€$", c)
+    if m_range:
+        return f"{m_range.group(1)}–{m_range.group(2)} €"
+    m_single = re.match(r"^(\d+(?:[.,]\d{1,2})?)\s*€$", c)
+    if m_single:
+        return f"{m_single.group(1)} €"
+    return c
+
+
+def _extract_unisex_theme(raw_title: str, desc_lines_text: str) -> str:
+    # Pattern 1: "Opetusteemana: X." or "Opetusteemana X."
+    m = re.search(r"Opetusteemana:?\s*([^.\n]+?)(?:\.|\s+Sidontakellarissa|$)", desc_lines_text, re.I)
+    if m:
+        theme = m.group(1).strip(" :-–—")
+        if len(theme) > 70:
+            short = re.split(r"\s*[–—:]\s*|\s*-\s+", theme, maxsplit=1)[0].strip()
+            if 4 <= len(short) <= 70:
+                theme = short
+        return theme
+
+    # Pattern 2: "Sidonnan workshop 25.1. klo 10:00–13:00 – Suspension perusteet"
+    m = re.search(
+        r"Sidonnan\s+workshop[^\n]{0,60}?klo\.?\s*\d{1,2}[:.]\d{2}\s*[-–—]\s*\d{1,2}[:.]\d{2}\s*[–—-]\s*([^\n]+)",
+        desc_lines_text,
+        re.I,
+    )
+    if not m:
+        m = re.search(r"Sidonnan\s+workshop[^\n]{0,40}?\s+[–—-]\s+([^\n]+)", desc_lines_text, re.I)
+    if m:
+        theme = m.group(1).strip(" :-–—")
+        if len(theme) > 80:
+            theme = re.split(r"(?<=[.!?])\s+", theme, maxsplit=1)[0].strip()
+        return theme
+    return ""
+
+
+def scrape_unisex_tampere(today: str) -> List[Dict[str, str]]:
+    month_start = f"{today[:7]}-01"
+    rope_kw_re = re.compile(r"shibari|kinbaku|kinkabu|k[oö]ysi|sidon|sitomis|bondage|rope", re.I)
+    title_fallback_re = re.compile(
+        r"shibari|kinbaku|sidontakellari|sidonnan\s+workshop|k[oö]ysisidon|k[oö]ysikellari|"
+        r"k[oö]ysity[oö]paja|k[oö]ysiworkshop|k[oö]ysipikadeitit|k[oö]ysitreffit",
+        re.I,
+    )
+
+    raw_events: List[dict] = []
+    page = 1
+    max_pages = 10
+    while page <= max_pages:
+        url = f"{SOURCES['UNISEX_API']}?per_page=50&start_date={month_start}&page={page}"
+        try:
+            data = json.loads(fetch_text(url))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                break
+            raise
+        if not isinstance(data, dict):
+            break
+        evs = data.get("events") or []
+        if not evs:
+            break
+        raw_events.extend(evs)
+        total_pages = int(data.get("total_pages") or 1)
+        if page >= total_pages:
+            break
+        page += 1
+
+    results: List[Dict[str, str]] = []
+    for ev in raw_events:
+        if not isinstance(ev, dict):
+            continue
+        raw_title = clean_text(html_lib.unescape(str(ev.get("title") or "")))
+        if not raw_title:
+            continue
+
+        cat_slugs = {
+            str(c.get("slug") or "").lower()
+            for c in (ev.get("categories") or [])
+            if isinstance(c, dict)
+        }
+        tag_slugs = [
+            str(t.get("slug") or "").lower()
+            for t in (ev.get("tags") or [])
+            if isinstance(t, dict)
+        ]
+
+        desc_lines_text = _html_to_lines_text(str(ev.get("description") or ""))
+        desc_plain = clean_text(desc_lines_text)
+
+        haystack = f"{raw_title} {' '.join(tag_slugs)} {desc_plain}"
+        in_rope_cat = "koysisidontaa" in cat_slugs and bool(rope_kw_re.search(haystack))
+        in_title_fallback = bool(title_fallback_re.search(raw_title))
+        if not (in_rope_cat or in_title_fallback):
+            continue
+
+        title = raw_title
+        if re.match(r"^(?:Sidontakellari|Sidonnan\s+workshop)$", raw_title, re.I):
+            theme = _extract_unisex_theme(raw_title, desc_lines_text)
+            if theme and theme.lower() not in raw_title.lower():
+                title = f"{raw_title} — {theme}"
+
+        sd_raw = str(ev.get("start_date") or "")
+        if len(sd_raw) < 10:
+            continue
+        ed_raw = str(ev.get("end_date") or sd_raw)
+        start_date = sd_raw[:10]
+        end_date = ed_raw[:10] if len(ed_raw) >= 10 else start_date
+
+        all_day = bool(ev.get("all_day"))
+        start_time = sd_raw[11:16] if (not all_day and len(sd_raw) >= 16) else ""
+        end_time = ed_raw[11:16] if (not all_day and len(ed_raw) >= 16) else ""
+
+        is_open_play = bool(
+            re.search(r"pikadeitit|treffit|\bjam\b|jamit|vapaa\s+sidonta|rope\s+friday|open\s+play", title, re.I)
+        )
+        ev_type = "open_play" if is_open_play else "class"
+
+        beginner = bool(
+            re.search(
+                r"alkeet|alkeiskurssi|minialkeet|aloittelija|beginner|perusteet|"
+                r"matalan\s+kynnyksen|bedroom\s+bondage|intiimin\s+sidonnan",
+                f"{title} {desc_plain}",
+                re.I,
+            )
+            and not re.search(r"jatko|semenawa|vain\s+kokeneille|advanced", title, re.I)
+        )
+
+        ev_status_raw = str(ev.get("event_status") or "").lower()
+        if ev_status_raw == "canceled" or re.search(r"\b(?:cancelled|canceled|peruttu)\b", title, re.I):
+            status = "cancelled"
+        elif re.search(r"sold\s*out|loppuunmyyty", title, re.I):
+            status = "sold_out"
+        elif re.search(r"\bfull\b|täynnä", title, re.I):
+            status = "full"
+        else:
+            status = "open"
+
+        venue = ev.get("venue") if isinstance(ev.get("venue"), dict) else {}
+        city = clean_text(str(venue.get("city") or "")) or "Tampere"
+        loc_parts = [clean_text(str(venue.get("venue") or "")), clean_text(str(venue.get("address") or ""))]
+        location = ", ".join(p for p in loc_parts if p) or "Unisex, Rautatienkatu 22"
+
+        results.append({
+            "event_id": f"unisex-{ev.get('id') or slugify(f'{start_date}-{title}')}",
+            "city": city,
+            "org": "unisex_tampere",
+            "org_name": "Unisex Tampere",
+            "title": title,
+            "type": ev_type,
+            "beginner_friendly": "TRUE" if beginner else "FALSE",
+            "start_date": start_date,
+            "end_date": end_date,
+            "start_time": start_time,
+            "end_time": end_time,
+            "location": location,
+            "status": status,
+            "price": _format_unisex_price(str(ev.get("cost") or "")),
+            "notes": truncate(desc_plain, 500),
+            "url": sanitize_url(str(ev.get("url") or "")) or SOURCES["UNISEX_PAGE"],
+            "source_url": SOURCES["UNISEX_PAGE"],
+            "last_seen": today,
+        })
+
+    return results
+
+
+# 7. Rihmos (Tampere + visiting-city blocks like "RIKU GOES TURKU")
+FI_WEEKDAYS = {"ma": 0, "ti": 1, "ke": 2, "to": 3, "pe": 4, "la": 5, "su": 6}
+
+
+def _rihmos_norm_year(yr_str: str) -> int:
+    y = int(yr_str)
+    return 2000 + y if y < 100 else y
+
+
+def _rihmos_extract_time(text: str) -> tuple[str, str]:
+    # Strip "(ovet auki ...)" parentheticals so door-open times never override start/end
+    cleaned = re.sub(r"\([^)]*ovet\s+auki[^)]*\)", " ", text, flags=re.I)
+    m_range = re.search(
+        r"(?:klo\.?\s*)?(\d{1,2})(?:[:.](\d{2}))?\s*[-–—]\s*(\d{1,2})(?:[:.](\d{2}))?",
+        cleaned,
+        re.I,
+    )
+    if m_range:
+        sh, sm = int(m_range.group(1)), int(m_range.group(2) or 0)
+        eh, em = int(m_range.group(3)), int(m_range.group(4) or 0)
+        if 0 <= sh <= 23 and 0 <= sm <= 59 and 0 <= eh <= 23 and 0 <= em <= 59:
+            return (f"{sh:02d}:{sm:02d}", f"{eh:02d}:{em:02d}")
+    m_open = re.search(r"klo\.?\s*(\d{1,2})(?:[:.](\d{2}))?\s*→", cleaned, re.I)
+    if m_open:
+        sh, sm = int(m_open.group(1)), int(m_open.group(2) or 0)
+        if 0 <= sh <= 23 and 0 <= sm <= 59:
+            return (f"{sh:02d}:{sm:02d}", "")
+    return ("", "")
+
+
+def _rihmos_extract_price(anchor_text: str) -> str:
+    if not anchor_text:
+        return ""
+    sliding = re.findall(r"→\s*(\d+(?:[.,]\d{1,2})?)\s*€", anchor_text)
+    if len(sliding) >= 2:
+        nums = sorted({float(x.replace(",", ".")) for x in sliding})
+        lo = str(int(nums[0])) if nums[0].is_integer() else f"{nums[0]:.2f}".replace(".", ",")
+        hi = str(int(nums[-1])) if nums[-1].is_integer() else f"{nums[-1]:.2f}".replace(".", ",")
+        return f"{lo}–{hi} €" if lo != hi else f"{lo} €"
+
+    # Match pair/participant pricing cleanly
+    m_pair = re.search(r"(\d+(?:[.,]\d{1,2})?)\s*€\s*/\s*(?:osallistuja|hlö)[^•|\n]{0,30}?(\d+(?:[.,]\d{1,2})?)\s*€\s*/\s*pari", anchor_text, re.I)
+    if m_pair:
+        return f"{m_pair.group(1)} € / {m_pair.group(2)} € (pari)"
+
+    m_unit = re.search(r"(\d+(?:[.,]\d{1,2})?)\s*€\s*/\s*(pari|osallistuja|hlö)", anchor_text, re.I)
+    if m_unit:
+        val, unit = m_unit.group(1), m_unit.group(2).lower()
+        return f"{val} € / pari" if unit == "pari" else f"{val} €"
+
+    m_any = re.search(r"(\d+(?:[.,]\d{1,2})?)\s*€", anchor_text)
+    return f"{m_any.group(1)} €" if m_any else ""
+
+
+def _rihmos_infer_year_and_heal_date(
+    wd_str: str,
+    day: int,
+    month: int,
+    explicit_year: Optional[str],
+    current_year: int,
+    current_month: Optional[int],
+    anchor_text: str,
+) -> tuple[int, int, int]:
+    if explicit_year:
+        year = _rihmos_norm_year(explicit_year)
+    else:
+        m_ay = re.search(rf"\b{day}\.{month}\.(\d{{2,4}})\b", anchor_text)
+        if m_ay:
+            year = _rihmos_norm_year(m_ay.group(1))
+        else:
+            year = current_year + 1 if (current_month and month < current_month) else current_year
+
+    target_wd = FI_WEEKDAYS.get(wd_str.lower())
+    if target_wd is not None:
+        try:
+            actual_wd = date(year, month, day).weekday()
+        except ValueError:
+            actual_wd = -1
+        if actual_wd != target_wd and anchor_text:
+            for am in re.finditer(rf"\b{re.escape(wd_str)}\s+(\d{{1,2}})\.(\d{{1,2}})\.(?:(\d{{2,4}}))?", anchor_text, re.I):
+                cd, cm = int(am.group(1)), int(am.group(2))
+                cy = _rihmos_norm_year(am.group(3)) if am.group(3) else year
+                try:
+                    if date(cy, cm, cd).weekday() == target_wd:
+                        return (cy, cm, cd)
+                except ValueError:
+                    continue
+    return (year, month, day)
+
+
+def _rihmos_status(text: str) -> str:
+    if re.search(r"peruttu|cancel(?:led|ed)?", text, re.I):
+        return "cancelled"
+    if re.search(r"loppuunmyyty|sold\s*out", text, re.I):
+        return "sold_out"
+    if re.search(r"\btäynnä\b|\bfull\b", text, re.I):
+        return "full"
+    return "open"
+
+
+def _rihmos_build_event(
+    today: str,
+    start_date: str,
+    start_time: str,
+    end_time: str,
+    title: str,
+    raw_title: str,
+    city: str,
+    location: str,
+    anchor_id: str,
+    anchor_text: str,
+    inline_notes: List[str],
+    status_text: str,
+) -> Dict[str, str]:
+    is_open_play = bool(re.search(r"\bjam\b|jamit|bileet", raw_title, re.I))
+    beginner = bool(
+        re.search(r"alkeis|alkeet|matalan\s+kynnyksen|jamit|\bjam\b|makuuhuone", raw_title, re.I)
+        and not re.search(r"vain\s+kokeneille|advanced", raw_title, re.I)
+    )
+    notes_parts = [clean_text(n) for n in inline_notes if clean_text(n)]
+    if anchor_text:
+        cleaned_anchor = clean_text(re.sub(r"\s*\|{1,2}\s*", " ", anchor_text))
+        notes_parts.append(cleaned_anchor)
+    url = f"{SOURCES['RIHMOS']}#{anchor_id}" if anchor_id else SOURCES["RIHMOS_CALENDAR"]
+
+    return {
+        "event_id": f"rihmos-{start_date}-{slugify(title)[:40]}",
+        "city": city,
+        "org": "rihmos",
+        "org_name": "Rihmos",
+        "title": clean_text(title),
+        "type": "open_play" if is_open_play else "class",
+        "beginner_friendly": "TRUE" if beginner else "FALSE",
+        "start_date": start_date,
+        "end_date": start_date,
+        "start_time": start_time,
+        "end_time": end_time,
+        "location": location,
+        "status": _rihmos_status(status_text),
+        "price": _rihmos_extract_price(anchor_text),
+        "notes": truncate(" ".join(notes_parts), 500),
+        "url": sanitize_url(url) or SOURCES["RIHMOS_CALENDAR"],
+        "source_url": SOURCES["RIHMOS_CALENDAR"],
+        "last_seen": today,
+    }
+
+
+def scrape_rihmos(today: str) -> List[Dict[str, str]]:
+    html_src = fetch_text(SOURCES["RIHMOS"])
+
+    # Pre-index in-page anchor sections (lowercased keys)
+    anchors: Dict[str, str] = {}
+    for am in re.finditer(
+        r'<div[^>]+data-scroll-id="([^"]+)"[^>]*>([\s\S]*?)(?=<div[^>]+data-scroll-id=|<hr\b)',
+        html_src,
+        re.I,
+    ):
+        aid = am.group(1).strip().lower()
+        body_text = re.sub(r"<br\s*/?>", " | ", am.group(2), flags=re.I)
+        body_text = re.sub(r"</p>", " || ", body_text, flags=re.I)
+        body_text = clean_text(strip_html(body_text))
+        if aid and body_text:
+            anchors[aid] = body_text
+
+    cal_m = re.search(
+        r'<div[^>]+data-scroll-id="kalenteri"[\s\S]*?(?=<div[^>]+data-scroll-id="ilmo")',
+        html_src,
+        re.I,
+    )
+    if not cal_m:
+        raise RuntimeError("Could not locate #kalenteri section on rihmos.fi")
+
+    cal_html = cal_m.group(0)
+    today_y, today_m = int(today[:4]), int(today[5:7])
+    current_month: Optional[int] = None
+    current_year: Optional[int] = None
+    visit_city: Optional[str] = None
+    visit_prefix = ""
+    visit_location = ""
+    visit_pending_loc_indices: List[int] = []
+
+    results: List[Dict[str, str]] = []
+    container_parts = re.split(r'(?=<div[^>]+class="container-component[^"]*")', cal_html, flags=re.I)
+
+    for chunk in container_parts:
+        cm = re.match(r'^<div[^>]+class="([^"]*container-component[^"]*)"', chunk, re.I)
+        if not cm:
+            continue
+        cls = cm.group(1)
+        if "style-7" not in cls:
+            visit_city = None
+            visit_prefix = ""
+            visit_location = ""
+            visit_pending_loc_indices.clear()
+
+        for pm in re.finditer(r'<p[^>]*class="([^"]*)"[^>]*>([\s\S]*?)</p>', chunk, re.I):
+            p_cls, p_inner = pm.group(1), pm.group(2)
+
+            if "style-16" in p_cls:
+                plain_p = clean_text(strip_html(p_inner))
+                gm = re.search(r"RIKU\s+GOES\s+([A-ZÄÖÅa-zäöå]+)", plain_p, re.I)
+                if gm:
+                    visit_city = gm.group(1).capitalize()
+                    visit_prefix = f"Riku goes {visit_city}"
+                    visit_location = ""
+                    visit_pending_loc_indices.clear()
+                continue
+
+            if "style-2" in p_cls:
+                plain_p = clean_text(strip_html(p_inner))
+                first_word = re.sub(r"[^a-zäö]", "", plain_p.split()[0].lower()) if plain_p else ""
+                if first_word in MONTHS:
+                    new_m = MONTHS[first_word]
+                    if current_year is None:
+                        if new_m < today_m - 2:
+                            current_year = today_y + 1
+                        elif new_m > today_m + 9:
+                            current_year = today_y - 1
+                        else:
+                            current_year = today_y
+                    elif current_month is not None and new_m < current_month:
+                        current_year += 1
+                    current_month = new_m
+                    visit_city = None
+                    visit_prefix = ""
+                    visit_location = ""
+                    visit_pending_loc_indices.clear()
+                continue
+
+            if "style-4" not in p_cls:
+                continue
+
+            # Split by <span class="p"> so nested <span> tags (e.g. colored ◆/★) never truncate a block
+            p_parts = re.split(r'<span[^>]*class="p"[^>]*>', p_inner, flags=re.I)
+            spans = [x for x in p_parts[1:] if clean_text(strip_html(x))] if len(p_parts) > 1 else [p_inner]
+
+            for sp in spans:
+                if visit_city:
+                    # Handle visiting-city blocks where multiple items can be glued together without <span class="p">
+                    sp_norm = re.sub(r"(\d{1,2}\.\d{2}|→)\s*(?=<strong><a|<a)", r"\1<SPLIT>", sp, flags=re.I)
+                    sub_chunks = [x for x in sp_norm.split("<SPLIT>") if clean_text(strip_html(x))]
+                    for sub in sub_chunks:
+                        am = re.search(r'<a[^>]+href="#([^"]+)"[^>]*>([\s\S]*?)</a>', sub, re.I)
+                        if not am:
+                            continue
+                        anchor_id = am.group(1).strip()
+                        raw_title = clean_text(strip_html(am.group(2))).rstrip(":").strip()
+                        sub_plain = clean_text(strip_html(sub.replace("<br />", " ").replace("<br>", " ")))
+                        dm = re.search(r"\b(Ma|Ti|Ke|To|Pe|La|Su)\s+(\d{1,2})\.(\d{1,2})\.(?:(\d{2,4}))?", sub_plain, re.I)
+                        if not dm:
+                            continue
+                        anchor_text = anchors.get(anchor_id.lower(), "")
+                        y, m_num, d_num = _rihmos_infer_year_and_heal_date(
+                            dm.group(1),
+                            int(dm.group(2)),
+                            int(dm.group(3)),
+                            dm.group(4),
+                            current_year or today_y,
+                            current_month,
+                            anchor_text,
+                        )
+                        start_date = fmt_ymd(y, m_num, d_num)
+                        st, et = _rihmos_extract_time(sub_plain)
+
+                        # Capture venue location once found in any sibling anchor for this visit
+                        if not visit_location and anchor_text:
+                            lm = re.search(r"([A-ZÄÖÅ][a-zäöå]+(?:katu|tie)\s+\d+(?:\s*\([^)]+\))?)", anchor_text)
+                            if lm:
+                                visit_location = clean_text(lm.group(1))
+                                for pending_idx in visit_pending_loc_indices:
+                                    results[pending_idx]["location"] = visit_location
+                                visit_pending_loc_indices.clear()
+                        loc = visit_location or visit_city
+
+                        inline_notes: List[str] = []
+                        em_m = re.search(r"<mark[^>]*>([\s\S]*?)</mark>", sub, re.I)
+                        if em_m:
+                            inline_notes.append(strip_html(em_m.group(1)))
+
+                        full_title = f"{visit_prefix} — {raw_title}" if raw_title else visit_prefix
+                        if not visit_location:
+                            visit_pending_loc_indices.append(len(results))
+                        results.append(
+                            _rihmos_build_event(
+                                today=today,
+                                start_date=start_date,
+                                start_time=st,
+                                end_time=et,
+                                title=full_title,
+                                raw_title=raw_title,
+                                city=visit_city,
+                                location=loc,
+                                anchor_id=anchor_id,
+                                anchor_text=anchor_text,
+                                inline_notes=inline_notes,
+                                status_text=sub_plain,
+                            )
+                        )
+                else:
+                    lines = [
+                        clean_text(strip_html(ln))
+                        for ln in re.split(r"<br\s*/?>", sp, flags=re.I)
+                    ]
+                    lines = [ln for ln in lines if ln]
+                    if not lines:
+                        continue
+                    dm = re.match(r"^(MA|TI|KE|TO|PE|LA|SU)\s+(\d{1,2})\.(\d{1,2})\.(?:(\d{2,4}))?(?:\s|$)", lines[0], re.I)
+                    if not dm:
+                        continue
+
+                    am = re.search(r'<a[^>]+href="#([^"]+)"[^>]*>([\s\S]*?)</a>', sp, re.I)
+                    anchor_id = am.group(1).strip() if am else ""
+                    main_title = clean_text(strip_html(am.group(2))) if am else ""
+                    if not main_title:
+                        # Fallback to line after date without symbols
+                        if len(lines) >= 2:
+                            main_title = re.sub(r"^[◆◉★•\s]+", "", lines[1]).strip()
+                    if not main_title:
+                        continue
+
+                    anchor_text = anchors.get(anchor_id.lower(), "")
+                    y, m_num, d_num = _rihmos_infer_year_and_heal_date(
+                        dm.group(1),
+                        int(dm.group(2)),
+                        int(dm.group(3)),
+                        dm.group(4),
+                        current_year or today_y,
+                        current_month,
+                        anchor_text,
+                    )
+                    start_date = fmt_ymd(y, m_num, d_num)
+                    block_plain = " ".join(lines)
+
+                    # Detect multi-workshop day (≥2 lines with ◆ and a time range)
+                    sub_items: List[tuple[str, str, str]] = []
+                    for ln in lines[1:]:
+                        if "◆" in ln:
+                            st_sub, et_sub = _rihmos_extract_time(ln)
+                            if st_sub and et_sub:
+                                sub_name = re.sub(r"^[◆◉★•\s]+", "", ln)
+                                sub_name = re.sub(r"\s*klo\.?\s*\d{1,2}(?:[:.]\d{2})?\s*[-–—]\s*\d{1,2}(?:[:.]\d{2})?.*$", "", sub_name, flags=re.I).strip()
+                                if sub_name:
+                                    sub_items.append((sub_name, st_sub, et_sub))
+
+                    inline_notes = []
+                    for ln in lines[1:]:
+                        if re.search(r"kuvaaminen|fasilitoija|early\s+bird", ln, re.I):
+                            inline_notes.append(re.sub(r"^[◆◉★•\s]+", "", ln))
+
+                    if len(sub_items) >= 2:
+                        for sub_name, st_sub, et_sub in sub_items:
+                            ev_title = f"{main_title}: {sub_name}"
+                            results.append(
+                                _rihmos_build_event(
+                                    today=today,
+                                    start_date=start_date,
+                                    start_time=st_sub,
+                                    end_time=et_sub,
+                                    title=ev_title,
+                                    raw_title=ev_title,
+                                    city="Tampere",
+                                    location="Rihmos, Näsilinnankatu 22 A",
+                                    anchor_id=anchor_id,
+                                    anchor_text=anchor_text,
+                                    inline_notes=inline_notes,
+                                    status_text=block_plain,
+                                )
+                            )
+                    else:
+                        st, et = _rihmos_extract_time(block_plain)
+                        results.append(
+                            _rihmos_build_event(
+                                today=today,
+                                start_date=start_date,
+                                start_time=st,
+                                end_time=et,
+                                title=main_title,
+                                raw_title=main_title,
+                                city="Tampere",
+                                location="Rihmos, Näsilinnankatu 22 A",
+                                anchor_id=anchor_id,
+                                anchor_text=anchor_text,
+                                inline_notes=inline_notes,
+                                status_text=block_plain,
+                            )
+                        )
+
+    return results
+
+
 def main() -> int:
     today = datetime.now(timezone.utc).astimezone(TZ_HELSINKI).strftime("%Y-%m-%d")
     scrapers = [
@@ -798,6 +1386,8 @@ def main() -> int:
         ("Helsinki Shibari Workshops", scrape_hs_workshops),
         ("Helsinki Shibari Peer Rope", scrape_hs_peer_rope),
         ("Club More", scrape_club_more),
+        ("Rihmos", scrape_rihmos),
+        ("Unisex Tampere", scrape_unisex_tampere),
     ]
 
     all_rows: List[Dict[str, str]] = []

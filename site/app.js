@@ -210,26 +210,56 @@
     var container = document.getElementById('city-filters');
     container.textContent = '';
 
+    var preferred = (cfg && Array.isArray(cfg.cities)) ? cfg.cities : [];
     var citySet = {};
+    preferred.forEach(function (c) { if (c) citySet[c] = true; });
     state.events.forEach(function (ev) {
       citySet[ev.city || 'Helsinki'] = true;
     });
-    var cities = Object.keys(citySet).sort();
+
+    var cities = [];
+    preferred.forEach(function (c) {
+      if (citySet[c] && cities.indexOf(c) === -1) cities.push(c);
+    });
+    Object.keys(citySet).sort().forEach(function (c) {
+      if (cities.indexOf(c) === -1) cities.push(c);
+    });
 
     if (cities.length <= 1) {
       container.classList.add('hidden');
       return;
     }
 
+    var pool = state.events.filter(function (ev) {
+      return matchesPast(ev) && matchesTime(ev) && matchesType(ev, state.typeFilter) && matchesAvailability(ev) && matchesSearch(ev);
+    });
+
     container.classList.remove('hidden');
     ['all'].concat(cities).forEach(function (cityKey) {
+      var count = cityKey === 'all'
+        ? pool.length
+        : pool.filter(function (ev) { return (ev.city || 'Helsinki') === cityKey; }).length;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip';
       btn.setAttribute('aria-pressed', state.city === cityKey ? 'true' : 'false');
-      btn.textContent = cityKey === 'all' ? 'All cities' : cityKey;
+
+      var labelSpan = document.createElement('span');
+      labelSpan.textContent = cityKey === 'all' ? 'All cities' : cityKey;
+      var countSpan = document.createElement('span');
+      countSpan.className = 'chip-count';
+      countSpan.textContent = '(' + count + ')';
+
+      btn.appendChild(labelSpan);
+      btn.appendChild(countSpan);
       btn.addEventListener('click', function () {
         state.city = cityKey;
+        if (cityKey !== 'all' && state.selectedOrgs.length > 0) {
+          state.selectedOrgs = state.selectedOrgs.filter(function (orgId) {
+            var meta = ORG_MAP[orgId];
+            return !meta || !Array.isArray(meta.cities) || meta.cities.indexOf(cityKey) !== -1;
+          });
+        }
         renderAll();
       });
       container.appendChild(btn);
@@ -303,6 +333,9 @@
 
     ORGS.forEach(function (org) {
       var count = pool.filter(function (ev) { return ev.org === org.id; }).length;
+      if (state.city !== 'all' && Array.isArray(org.cities) && org.cities.indexOf(state.city) === -1 && count === 0) {
+        return;
+      }
       var active = state.selectedOrgs.indexOf(org.id) !== -1;
 
       var btn = document.createElement('button');
@@ -482,7 +515,11 @@
         orgPill.appendChild(orgName);
         meta.appendChild(orgPill);
 
-        var place = ev.location || orgMeta.area;
+        var place = ev.location || orgMeta.area || '';
+        var evCity = ev.city || 'Helsinki';
+        if (evCity && place.toLowerCase().indexOf(evCity.toLowerCase()) === -1) {
+          place = place ? (place + ', ' + evCity) : evCity;
+        }
         if (place) {
           var area = document.createElement('span');
           area.className = 'event-area';
