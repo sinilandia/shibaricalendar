@@ -1497,9 +1497,29 @@ function rihmosBuildEvent_(opts) {
   const beginner =
     /alkeis|alkeet|matalan\s+kynnyksen|jamit|\bjam\b|makuuhuone/i.test(opts.rawTitle) &&
     !/vain\s+kokeneille|advanced/i.test(opts.rawTitle);
-  const notesParts = opts.inlineNotes.map((n) => cleanText_(n)).filter(Boolean);
-  if (opts.anchorText) {
-    notesParts.push(cleanText_(opts.anchorText.replace(/\s*\|{1,2}\s*/g, ' ')));
+  const cleanedAnchor = opts.anchorText
+    ? cleanText_(opts.anchorText.replace(/\s*\|{1,2}\s*/g, ' '))
+    : '';
+  const anchorLower = cleanedAnchor.toLowerCase();
+  const rawTitleClean = cleanText_(opts.rawTitle);
+  const titlePrefixRe = rawTitleClean
+    ? new RegExp(`^${rawTitleClean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[—–:\\-]?\\s*`, 'i')
+    : null;
+  const notesParts = [];
+  const seenNotes = {};
+  opts.inlineNotes.forEach((n) => {
+    let cleanedN = cleanText_(n);
+    if (titlePrefixRe) {
+      cleanedN = cleanText_(cleanedN.replace(titlePrefixRe, ''));
+    }
+    if (!cleanedN) return;
+    const key = cleanedN.toLowerCase();
+    if (anchorLower.indexOf(key) !== -1 || seenNotes[key]) return;
+    seenNotes[key] = true;
+    notesParts.push(cleanedN);
+  });
+  if (cleanedAnchor) {
+    notesParts.push(cleanedAnchor);
   }
   const url = opts.anchorId ? `${CONFIG.SOURCES.RIHMOS}#${opts.anchorId}` : CONFIG.SOURCES.RIHMOS_CALENDAR;
 

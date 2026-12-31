@@ -1107,9 +1107,25 @@ def _rihmos_build_event(
         re.search(r"alkeis|alkeet|matalan\s+kynnyksen|jamit|\bjam\b|makuuhuone", raw_title, re.I)
         and not re.search(r"vain\s+kokeneille|advanced", raw_title, re.I)
     )
-    notes_parts = [clean_text(n) for n in inline_notes if clean_text(n)]
-    if anchor_text:
-        cleaned_anchor = clean_text(re.sub(r"\s*\|{1,2}\s*", " ", anchor_text))
+    cleaned_anchor = clean_text(re.sub(r"\s*\|{1,2}\s*", " ", anchor_text)) if anchor_text else ""
+    anchor_lower = cleaned_anchor.lower()
+    raw_title_clean = clean_text(raw_title)
+    notes_parts: List[str] = []
+    seen_notes: set[str] = set()
+    for n in inline_notes:
+        cleaned_n = clean_text(n)
+        if raw_title_clean:
+            cleaned_n = clean_text(
+                re.sub(rf"^{re.escape(raw_title_clean)}\s*[—–:\-]?\s*", "", cleaned_n, flags=re.I)
+            )
+        if not cleaned_n:
+            continue
+        key = cleaned_n.lower()
+        if key in anchor_lower or key in seen_notes:
+            continue
+        seen_notes.add(key)
+        notes_parts.append(cleaned_n)
+    if cleaned_anchor:
         notes_parts.append(cleaned_anchor)
     url = f"{SOURCES['RIHMOS']}#{anchor_id}" if anchor_id else SOURCES["RIHMOS_CALENDAR"]
 
