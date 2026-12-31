@@ -41,7 +41,6 @@ ALLOWED_DOMAINS = {
     "www.rihmos.fi",
     "unisex.fi",
     "www.unisex.fi",
-    "mymayropes.keino.io",
 }
 
 COLUMNS = [
@@ -225,7 +224,7 @@ def build_ics(events: List[Dict[str, object]], dtstamp_utc: datetime) -> str:
         "METHOD:PUBLISH",
         "X-WR-CALNAME:Shibari Calendar",
         "X-WR-TIMEZONE:Europe/Helsinki",
-        "X-WR-CALDESC:Shibari classes, workshops and peer rope in Finland (Helsinki, Tampere & Turku)",
+        "X-WR-CALDESC:Shibari classes, workshops and peer rope in Helsinki",
     ]
 
     for ev in events:
@@ -238,7 +237,10 @@ def build_ics(events: List[Dict[str, object]], dtstamp_utc: datetime) -> str:
         elif status == "full":
             prefix = "[FULL] "
 
-        summary = f"{prefix}{ev['title']} ({ev['org_name']})"
+        org_name = str(ev.get("org_name") or "").strip()
+        title_str = str(ev.get("title") or "").strip()
+        title_has_org = bool(org_name) and org_name.lower() in title_str.lower()
+        summary = f"{prefix}{title_str}" if title_has_org else f"{prefix}{title_str} ({org_name})"
         raw_loc = str(ev["location"] or "").strip()
         city_str = str(ev["city"] or "Helsinki").strip()
         if raw_loc and city_str and city_str.lower() not in raw_loc.lower():
@@ -246,20 +248,19 @@ def build_ics(events: List[Dict[str, object]], dtstamp_utc: datetime) -> str:
         else:
             location = raw_loc or city_str or "Helsinki"
 
-        desc_parts = [
-            f"{ev['org_name']} · {'Class / Workshop' if ev['type'] == 'class' else 'Peer Rope / Open Play'}"
-            + (" · Beginner-friendly" if ev["beginner_friendly"] else "")
-        ]
+        desc_parts: List[str] = []
         if status != "open":
             desc_parts.append(f"Status: {status.replace('_', ' ').upper()}")
         if ev["price"]:
             desc_parts.append(f"Price: {ev['price']}")
         if ev["notes"]:
-            desc_parts.append("")
+            if desc_parts:
+                desc_parts.append("")
             desc_parts.append(str(ev["notes"]))
         if ev["url"]:
-            desc_parts.append("")
-            desc_parts.append(f"Details & tickets: {ev['url']}")
+            if desc_parts:
+                desc_parts.append("")
+            desc_parts.append(f"Tickets: {ev['url']}")
         description = "\n".join(desc_parts)
 
         uid = f"{ev['event_id']}@shibari-calendar.local"
@@ -319,11 +320,13 @@ def write_outputs(raw_rows: List[Dict[str, str]], keep_past: bool = False) -> Di
         deduped[str(ev["event_id"])] = ev
 
     events = sort_events(list(deduped.values()))
-    ics_events = (
-        events
-        if keep_past
-        else [ev for ev in events if date.fromisoformat(str(ev["end_date"])) >= cutoff]
-    )
+    # Keep site/events.ics strictly Helsinki-only so existing subscribers never receive other cities
+    ics_events = [
+        ev
+        for ev in events
+        if (str(ev.get("city") or "Helsinki") == "Helsinki")
+        and (keep_past or date.fromisoformat(str(ev["end_date"])) >= cutoff)
+    ]
 
     payload = {
         "site_title": "Shibari Calendar",

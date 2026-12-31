@@ -10,7 +10,7 @@ A calendar aggregating shibari classes and jams in Helsinki, Tampere, and Turku.
 
 ## Event Sources
 
-Automatically synced **twice daily** (`06:00` & `18:00` `Europe/Helsinki`) from 7 public pages across 6 organizers (Helsinki, Tampere & Turku), plus manual-tab support for MyMay Ropes:
+Automatically synced **twice daily** (`06:00` & `18:00` `Europe/Helsinki`) from 7 public pages across 6 organizers (Helsinki, Tampere & Turku):
 
 1. **Helsinki Shibari Workshops** *(Helsinki)* — https://www.helsinkishibari.com/workshops
 2. **Helsinki Shibari Peer Rope & Play Night** *(Helsinki)* — https://www.helsinkishibari.com/peer-rope *(published dates & themes only)*
@@ -19,7 +19,6 @@ Automatically synced **twice daily** (`06:00` & `18:00` `Europe/Helsinki`) from 
 5. **Club More** *(Helsinki)* — https://club-more.com/bondageplaynight/ + https://club-more.com/kalenteri/
 6. **Rihmos** *(Tampere & Turku visits)* — https://www.rihmos.fi/#kalenteri *(parses calendar entries and linked in-page details, prefixes visiting-city events like `Riku goes Turku — ...`, and heals weekday typos against detail sections)*
 7. **Unisex Tampere** *(Tampere)* — https://www.unisex.fi/tapahtumakalenteri/ *(via The Events Calendar REST API; two-tier shibari/rope filter to exclude non-rope events, enriches generic titles with themes, classifies `Sidontakellari` as `class`)*
-8. **MyMay Ropes** *(Tampere, manual-tab only)* — https://mymayropes.keino.io/events *(hosted on a Keino Firebase SPA protected by anonymous auth + reCAPTCHA v3 App Check, so events are added manually via the Google Sheet `Manual` tab rather than scraped)*
 
 Event titles and descriptions are displayed in their original published language (FI / EN).
 
@@ -29,8 +28,8 @@ Missing your shibari event or something tied up wrong? [Open a GitHub issue](htt
 
 ## How It Works
 
-- **Google Apps Script** ([apps-script/Code.gs](apps-script/Code.gs)): Runs twice daily (`06:00` & `18:00` `Europe/Helsinki`), scrapes the sources above into the Google Sheet (`Scraped` + `Overrides` + `Manual` → `Published`), and diff-syncs upcoming events to Google Calendar.
-- **GitHub Actions** ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)): Runs twice daily (`05:00` & `17:00 UTC`) and on every push to `main`. Builds `site/data/events.json` and `site/events.ics` from the published `Published` tab CSV via [scripts/build_from_csv.py](scripts/build_from_csv.py) (falling back to [scripts/scrape_local.py](scripts/scrape_local.py) if `PUBLISHED_SHEET_CSV_URL` isn't set), then deploys `site/` to GitHub Pages.
+- **Google Apps Script** ([apps-script/Code.gs](apps-script/Code.gs)): Runs twice daily (`06:00` & `18:00` `Europe/Helsinki`), scrapes the sources above into the Google Sheet (`Scraped` + `Overrides` + `Manual` → `Published`), and diff-syncs upcoming events to separate public Google Calendars for **Helsinki** and **Tampere** (Tampere also includes Rihmos's Turku visits). Event sync IDs are stored in hidden `CalendarEvent` metadata tags (`setTag`/`getTag`), keeping public calendar descriptions clean.
+- **GitHub Actions** ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)): Runs twice daily (`05:00` & `17:00 UTC`) and on every push to `main`. Builds `site/data/events.json` (all cities) and `site/events.ics` (kept **Helsinki-only** for backwards compatibility with existing `.ics` subscribers) from the published `Published` tab CSV via [scripts/build_from_csv.py](scripts/build_from_csv.py) (falling back to [scripts/scrape_local.py](scripts/scrape_local.py) if `PUBLISHED_SHEET_CSV_URL` isn't set), then deploys `site/` to GitHub Pages. The **Calendar View** tab embeds both city calendars separately in alphabetical order with per-calendar Google Calendar / `basic.ics` links.
 
 ## Managing Events & Updating Scripts
 

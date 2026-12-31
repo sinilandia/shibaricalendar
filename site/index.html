@@ -47,17 +47,16 @@
             <p id="site-subtitle" class="site-subtitle">Shibari classes and jams in Helsinki, Tampere &amp; Turku</p>
           </div>
           <div class="header-actions">
-            <a id="btn-add-gcal" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
-              <span aria-hidden="true">+</span>
-              <span>Google Calendar</span>
-            </a>
-            <button id="btn-ics" class="btn btn-secondary" type="button">
-              <span>Subscribe (.ics)</span>
-            </button>
-            <button id="btn-theme-toggle" class="btn btn-secondary btn-icon" type="button" aria-label="Toggle light or dark mode">
-              <span id="theme-icon" aria-hidden="true">☾</span>
-              <span id="theme-label">Dark</span>
-            </button>
+            <div class="theme-toggle" role="group" aria-label="Color theme">
+              <button id="btn-theme-light" class="theme-toggle-btn" type="button" data-theme-mode="light" aria-pressed="false">
+                <span aria-hidden="true">☀</span>
+                <span>Light</span>
+              </button>
+              <button id="btn-theme-dark" class="theme-toggle-btn" type="button" data-theme-mode="dark" aria-pressed="false">
+                <span aria-hidden="true">☾</span>
+                <span>Dark</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -130,19 +129,7 @@
 
       <!-- Calendar View Panel -->
       <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" class="panel-calendar hidden">
-        <div class="calendar-note">
-          <span>Google Calendar view (Europe/Helsinki). Filters apply in List View.</span>
-          <a id="link-direct-ical" class="inline-link" href="./events.ics" download="shibari-calendar.ics">Download .ics file</a>
-        </div>
-        <div class="glass-card calendar-bezel">
-          <iframe
-            id="gcal-iframe"
-            class="gcal-iframe"
-            title="Shibari Calendar Google Calendar embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
+        <div id="calendar-list" class="calendar-list"></div>
       </section>
 
       <!-- Footer -->

@@ -96,7 +96,15 @@ def clean_text(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
-def truncate(s: str, max_len: int = 500) -> str:
+def clean_multiline(s: str) -> str:
+    text = (s or "").replace("\r\n", "\n").replace("\r", "\n")
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.split("\n")]
+    joined = "\n".join(lines)
+    joined = re.sub(r"\n{3,}", "\n\n", joined)
+    return joined.strip()
+
+
+def truncate(s: str, max_len: int = 1500) -> str:
     c = clean_text(s)
     if len(c) <= max_len:
         return c
@@ -104,6 +112,28 @@ def truncate(s: str, max_len: int = 500) -> str:
     if " " in cut:
         cut = cut.rsplit(" ", 1)[0]
     return cut + "…"
+
+
+def truncate_multiline(s: str, max_len: int = 1500) -> str:
+    c = clean_multiline(s)
+    if len(c) <= max_len:
+        return c
+    cut = c[: max_len - 1]
+    cut = re.sub(r"\s+\S*$", "", cut).rstrip()
+    return cut + "…"
+
+
+def html_to_readable_text(raw: str) -> str:
+    s = re.sub(r"<script[\s\S]*?</script>", " ", raw or "", flags=re.I)
+    s = re.sub(r"<style[\s\S]*?</style>", " ", s, flags=re.I)
+    s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)
+    s = re.sub(r'<span[^>]*class="p"[^>]*>', "\n\n", s, flags=re.I)
+    s = re.sub(r"</(?:p|div|h[1-6]|blockquote)>", "\n\n", s, flags=re.I)
+    s = re.sub(r"</li>", "\n", s, flags=re.I)
+    s = re.sub(r"<li[^>]*>", "\n", s, flags=re.I)
+    s = re.sub(r"</(?:td|th)>", " ", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", "", s)
+    return clean_multiline(html_lib.unescape(s))
 
 
 def slugify(s: str) -> str:
@@ -180,7 +210,9 @@ def scrape_clubx(today: str) -> List[Dict[str, str]]:
         nm_obj = ev.get("name")
         title = (nm_obj.get("fi") or nm_obj.get("en") or "") if isinstance(nm_obj, dict) else str(nm_obj or "")
         info_obj = ev.get("info") if isinstance(ev.get("info"), dict) else {}
-        plain_info = clean_text(strip_html(str(info_obj.get("fi") or info_obj.get("en") or "")))
+        raw_info = str(info_obj.get("fi") or info_obj.get("en") or "")
+        plain_info = clean_text(strip_html(raw_info))
+        readable_info = html_to_readable_text(raw_info)
         haystack = f"{title} {plain_info}"
         if not re.search(r"shibari|ropeplay|sidonta", haystack, re.I):
             continue
@@ -218,6 +250,13 @@ def scrape_clubx(today: str) -> List[Dict[str, str]]:
         )
         url = sanitize_url(str(ev.get("url") or "")) or SOURCES["CLUBX"]
         event_id = f"clubx-{ev.get('id') or slugify(f'{start_date}-{title}')}"
+        zip_city = " ".join(p for p in (clean_text(str(ev.get("venue_zip") or "")), clean_text(str(ev.get("venue_city") or ""))) if p)
+        venue_parts = [
+            clean_text(str(ev.get("venue_name") or "")),
+            clean_text(str(ev.get("venue_address") or "")),
+            zip_city,
+        ]
+        venue_location = ", ".join(p for p in venue_parts if p) or "ClubX, Mäkelänkatu 54A 203, 00510 Helsinki"
 
         results.append({
             "event_id": event_id,
@@ -231,10 +270,10 @@ def scrape_clubx(today: str) -> List[Dict[str, str]]:
             "end_date": end_date,
             "start_time": start_time,
             "end_time": end_time,
-            "location": "ClubX, Vallila",
+            "location": venue_location,
             "status": "sold_out" if ev.get("soldOut") is True else "open",
             "price": price,
-            "notes": truncate(plain_info, 500),
+            "notes": truncate_multiline(readable_info, 1500),
             "url": url,
             "source_url": SOURCES["CLUBX"],
             "last_seen": today,
@@ -330,6 +369,53 @@ def extract_kakumei_kan_times(product: Optional[dict]) -> tuple[str, str]:
             return (f"{sh:02d}:{sm:02d}", f"{eh:02d}:{em:02d}")
 
     return ("", "")
+
+
+def _format_minor_price(raw_amount: object, minor_unit: int) -> str:
+    try:
+        num = float(str(raw_amount))
+    except (TypeError, ValueError):
+        return ""
+    if num <= 0:
+        return ""
+    val = num / (10 ** minor_unit)
+    return str(int(round(val))) if val.is_integer() else f"{val:.2f}".replace(".", ",")
+
+
+def extract_kakumei_kan_price(product: Optional[dict]) -> str:
+    if not product or not isinstance(product.get("prices"), dict):
+        return ""
+    prices = product["prices"]
+    raw_minor = prices.get("currency_minor_unit")
+    minor = int(raw_minor) if raw_minor is not None else 2
+    pr = prices.get("price_range")
+    if isinstance(pr, dict) and pr.get("min_amount") is not None and pr.get("max_amount") is not None:
+        lo = _format_minor_price(pr["min_amount"], minor)
+        hi = _format_minor_price(pr["max_amount"], minor)
+        if lo and hi and lo != hi:
+            return f"{lo}–{hi} €"
+        if lo:
+            return f"{lo} €"
+    single = _format_minor_price(prices.get("price"), minor)
+    return f"{single} €" if single else ""
+
+
+def extract_kakumei_kan_notes(product: Optional[dict]) -> str:
+    if not product:
+        return ""
+    raw = str(product.get("description") or product.get("short_description") or "")
+    if not raw:
+        return ""
+    return truncate_multiline(html_to_readable_text(raw), 1500)
+
+
+def extract_kakumei_kan_location(product: Optional[dict]) -> str:
+    if product:
+        text = clean_text(strip_html(str(product.get("description") or product.get("short_description") or "")))
+        m = re.search(r"\b([A-ZÄÖÅ][a-zäöå]+(?:katu|tie|kuja|ranta|polku|linja)\s+\d+[A-Za-z0-9/]*)", text)
+        if m:
+            return clean_text(m.group(1))
+    return "Saariniemenkatu 3"
 
 
 def scrape_kakumei_kan(today: str) -> List[Dict[str, str]]:
@@ -489,10 +575,10 @@ def scrape_kakumei_kan(today: str) -> List[Dict[str, str]]:
             "end_date": end_date,
             "start_time": start_time,
             "end_time": end_time,
-            "location": "Hakaniemi",
+            "location": extract_kakumei_kan_location(product),
             "status": status,
-            "price": "",
-            "notes": "",
+            "price": extract_kakumei_kan_price(product),
+            "notes": extract_kakumei_kan_notes(product),
             "url": sanitize_url(effective_href) or SOURCES["KAKUMEI_KAN"],
             "source_url": SOURCES["KAKUMEI_KAN"],
             "last_seen": today,
@@ -591,7 +677,7 @@ def scrape_hs_workshops(today: str) -> List[Dict[str, str]]:
             "end_date": end_date,
             "start_time": "",
             "end_time": "",
-            "location": "Eskus, Suvilahti",
+            "location": "Eskus, Kaasutehtaankatu 1/33",
             "status": status,
             "price": "",
             "notes": " ".join(notes),
@@ -629,7 +715,7 @@ def scrape_hs_peer_rope(today: str) -> List[Dict[str, str]]:
         nonlocal pending
         if not pending:
             return
-        full_notes = clean_text(" ".join(pending["notes"]))  # type: ignore[arg-type]
+        full_notes = clean_multiline("\n\n".join(pending["notes"]))  # type: ignore[arg-type]
         raw_title = str(pending["title"])
         combined = f"{raw_title} {full_notes}"
         is_play_night = bool(re.search(r"play\s*night|not recommended for.*beginner", combined, re.I))
@@ -648,10 +734,10 @@ def scrape_hs_peer_rope(today: str) -> List[Dict[str, str]]:
             "end_date": s_date,
             "start_time": "19:00",
             "end_time": "23:00",
-            "location": "Eskus, Suvilahti",
+            "location": "Eskus, Kaasutehtaankatu 1/33",
             "status": "cancelled" if re.search(r"cancel|peruttu", combined, re.I) else "open",
             "price": "7 €",
-            "notes": truncate(full_notes, 500),
+            "notes": truncate_multiline(full_notes, 1500),
             "url": f"{SOURCES['HS_PEER_ROPE']}#program",
             "source_url": SOURCES["HS_PEER_ROPE"],
             "last_seen": today,
@@ -729,7 +815,7 @@ def scrape_club_more(today: str) -> List[Dict[str, str]]:
         after_h2 = rest_html[h2_m.end():] if h2_m else rest_html
 
         note_parts = [clean_text(strip_html(x)) for x in re.findall(r"<(?:li|p)[^>]*>([\s\S]*?)</(?:li|p)>", after_h2, re.I)]
-        notes_text = truncate(" ".join(p for p in note_parts if p), 500)
+        notes_text = truncate_multiline("\n\n".join(p for p in note_parts if p), 1500)
         price_m = re.search(r"(\d+(?:[.,]\d{1,2})?\s*€)", notes_text)
         price = clean_text(price_m.group(1)) if price_m else ""
 
@@ -908,8 +994,10 @@ def scrape_unisex_tampere(today: str) -> List[Dict[str, str]]:
             if isinstance(t, dict)
         ]
 
-        desc_lines_text = _html_to_lines_text(str(ev.get("description") or ""))
+        raw_desc = str(ev.get("description") or "")
+        desc_lines_text = _html_to_lines_text(raw_desc)
         desc_plain = clean_text(desc_lines_text)
+        desc_readable = html_to_readable_text(raw_desc)
 
         haystack = f"{raw_title} {' '.join(tag_slugs)} {desc_plain}"
         in_rope_cat = "koysisidontaa" in cat_slugs and bool(rope_kw_re.search(haystack))
@@ -979,7 +1067,7 @@ def scrape_unisex_tampere(today: str) -> List[Dict[str, str]]:
             "location": location,
             "status": status,
             "price": _format_unisex_price(str(ev.get("cost") or "")),
-            "notes": truncate(desc_plain, 500),
+            "notes": truncate_multiline(desc_readable, 1500),
             "url": sanitize_url(str(ev.get("url") or "")) or SOURCES["UNISEX_PAGE"],
             "source_url": SOURCES["UNISEX_PAGE"],
             "last_seen": today,
@@ -1107,8 +1195,8 @@ def _rihmos_build_event(
         re.search(r"alkeis|alkeet|matalan\s+kynnyksen|jamit|\bjam\b|makuuhuone", raw_title, re.I)
         and not re.search(r"vain\s+kokeneille|advanced", raw_title, re.I)
     )
-    cleaned_anchor = clean_text(re.sub(r"\s*\|{1,2}\s*", " ", anchor_text)) if anchor_text else ""
-    anchor_lower = cleaned_anchor.lower()
+    cleaned_anchor = clean_multiline(anchor_text) if anchor_text else ""
+    anchor_lower = clean_text(cleaned_anchor).lower()
     raw_title_clean = clean_text(raw_title)
     notes_parts: List[str] = []
     seen_notes: set[str] = set()
@@ -1144,7 +1232,7 @@ def _rihmos_build_event(
         "location": location,
         "status": _rihmos_status(status_text),
         "price": _rihmos_extract_price(anchor_text),
-        "notes": truncate(" ".join(notes_parts), 500),
+        "notes": truncate_multiline("\n\n".join(notes_parts), 1500),
         "url": sanitize_url(url) or SOURCES["RIHMOS_CALENDAR"],
         "source_url": SOURCES["RIHMOS_CALENDAR"],
         "last_seen": today,
@@ -1162,9 +1250,7 @@ def scrape_rihmos(today: str) -> List[Dict[str, str]]:
         re.I,
     ):
         aid = am.group(1).strip().lower()
-        body_text = re.sub(r"<br\s*/?>", " | ", am.group(2), flags=re.I)
-        body_text = re.sub(r"</p>", " || ", body_text, flags=re.I)
-        body_text = clean_text(strip_html(body_text))
+        body_text = html_to_readable_text(am.group(2))
         if aid and body_text:
             anchors[aid] = body_text
 

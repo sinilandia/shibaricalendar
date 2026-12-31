@@ -20,7 +20,21 @@
 const CONFIG = {
   TIMEZONE: 'Europe/Helsinki',
   DEFAULT_CITY: 'Helsinki',
-  CALENDAR_ID: 'b579be8068a80e2f48439a1de102cda39e149030d98c197326657fe9507ae1f6@group.calendar.google.com',
+  CALENDAR_TAG_KEY: 'shibari_cal_id',
+  CALENDARS: [
+    {
+      id: 'helsinki',
+      label: 'Helsinki',
+      calendarId: 'b579be8068a80e2f48439a1de102cda39e149030d98c197326657fe9507ae1f6@group.calendar.google.com',
+      matches: (ev) => (ev.city || CONFIG.DEFAULT_CITY) === 'Helsinki',
+    },
+    {
+      id: 'tampere',
+      label: 'Tampere',
+      calendarId: 'ce59c80b645162f023c329705c69460b37a14f97a951a8e046f79f470d24ca30@group.calendar.google.com',
+      matches: (ev) => (ev.city || '') === 'Tampere' || ev.org === 'rihmos',
+    },
+  ],
   SYNC_DAYS_BACK: 1,
   SYNC_DAYS_AHEAD: 365,
   CALENDAR_WRITE_SLEEP_MS: 250,
@@ -47,7 +61,6 @@ const CONFIG = {
     'www.rihmos.fi',
     'unisex.fi',
     'www.unisex.fi',
-    'mymayropes.keino.io',
   ],
 
   SOURCES: {
@@ -289,9 +302,23 @@ function mergePublished_() {
 // ============================================================================
 
 function syncGoogleCalendar_(publishedEvents) {
-  const cal = CalendarApp.getCalendarById(CONFIG.CALENDAR_ID);
+  const results = {};
+  CONFIG.CALENDARS.forEach((calCfg) => {
+    try {
+      const matching = publishedEvents.filter((ev) => calCfg.matches(ev));
+      results[calCfg.label] = syncSingleCalendar_(calCfg, matching);
+    } catch (err) {
+      results[calCfg.label] = { error: String(err && err.message ? err.message : err) };
+      Logger.log(`[ERROR] Calendar sync (${calCfg.label}): ${err && err.stack ? err.stack : err}`);
+    }
+  });
+  return results;
+}
+
+function syncSingleCalendar_(calCfg, cityEvents) {
+  const cal = CalendarApp.getCalendarById(calCfg.calendarId);
   if (!cal) {
-    throw new Error('Could not open Calendar ID: ' + CONFIG.CALENDAR_ID);
+    throw new Error(`Could not open ${calCfg.label} Calendar ID: ${calCfg.calendarId}`);
   }
 
   const now = new Date();
@@ -306,15 +333,20 @@ function syncGoogleCalendar_(publishedEvents) {
   const idRegex = /\[shibari-cal-id:([^\]]+)\]/;
 
   existingEvents.forEach((calEv) => {
-    const desc = calEv.getDescription() || '';
-    const m = desc.match(idRegex);
-    if (m) {
-      existingById[m[1].trim()] = calEv;
+    let managedId = calEv.getTag(CONFIG.CALENDAR_TAG_KEY);
+    if (!managedId) {
+      // One-time migration fallback for events previously synced with visible footer tag
+      const desc = calEv.getDescription() || '';
+      const m = desc.match(idRegex);
+      if (m) managedId = m[1].trim();
+    }
+    if (managedId) {
+      existingById[String(managedId).trim()] = calEv;
     }
   });
 
   const desiredById = {};
-  publishedEvents.forEach((ev) => {
+  cityEvents.forEach((ev) => {
     if (!ev.event_id || !isValidIsoDate_(ev.start_date)) return;
     if (ev.start_date < minDateStr || ev.start_date > maxDateStr) return;
     desiredById[ev.event_id] = ev;
@@ -332,17 +364,16 @@ function syncGoogleCalendar_(publishedEvents) {
     const existing = existingById[id];
 
     if (!existing) {
-      if (spec.isAllDay) {
-        cal.createAllDayEvent(spec.title, spec.start, spec.end, {
-          description: spec.description,
-          location: spec.location,
-        });
-      } else {
-        cal.createEvent(spec.title, spec.start, spec.end, {
-          description: spec.description,
-          location: spec.location,
-        });
-      }
+      const createdEv = spec.isAllDay
+        ? cal.createAllDayEvent(spec.title, spec.start, spec.end, {
+            description: spec.description,
+            location: spec.location,
+          })
+        : cal.createEvent(spec.title, spec.start, spec.end, {
+            description: spec.description,
+            location: spec.location,
+          });
+      createdEv.setTag(CONFIG.CALENDAR_TAG_KEY, id);
       created++;
       Utilities.sleep(CONFIG.CALENDAR_WRITE_SLEEP_MS);
       return;
@@ -354,39 +385,44 @@ function syncGoogleCalendar_(publishedEvents) {
     const sameAllDay = existing.isAllDayEvent() === spec.isAllDay;
     const sameStart = Math.abs(existing.getStartTime().getTime() - spec.start.getTime()) < 60000;
     const sameEnd = Math.abs(existing.getEndTime().getTime() - spec.end.getTime()) < 60000;
+    const hasTag = existing.getTag(CONFIG.CALENDAR_TAG_KEY) === id;
 
-    if (sameTitle && sameLoc && sameDesc && sameAllDay && sameStart && sameEnd) {
+    if (sameTitle && sameLoc && sameDesc && sameAllDay && sameStart && sameEnd && hasTag) {
       unchanged++;
       return;
     }
 
-    existing.setTitle(spec.title);
-    existing.setLocation(spec.location);
-    existing.setDescription(spec.description);
     if (spec.isAllDay && existing.isAllDayEvent()) {
+      existing.setTitle(spec.title);
+      existing.setLocation(spec.location);
+      existing.setDescription(spec.description);
       existing.setAllDayDates(spec.start, spec.end);
+      existing.setTag(CONFIG.CALENDAR_TAG_KEY, id);
     } else if (!spec.isAllDay && !existing.isAllDayEvent()) {
+      existing.setTitle(spec.title);
+      existing.setLocation(spec.location);
+      existing.setDescription(spec.description);
       existing.setTime(spec.start, spec.end);
+      existing.setTag(CONFIG.CALENDAR_TAG_KEY, id);
     } else {
       // Switching between all-day and timed event requires recreate
       existing.deleteEvent();
-      if (spec.isAllDay) {
-        cal.createAllDayEvent(spec.title, spec.start, spec.end, {
-          description: spec.description,
-          location: spec.location,
-        });
-      } else {
-        cal.createEvent(spec.title, spec.start, spec.end, {
-          description: spec.description,
-          location: spec.location,
-        });
-      }
+      const recreatedEv = spec.isAllDay
+        ? cal.createAllDayEvent(spec.title, spec.start, spec.end, {
+            description: spec.description,
+            location: spec.location,
+          })
+        : cal.createEvent(spec.title, spec.start, spec.end, {
+            description: spec.description,
+            location: spec.location,
+          });
+      recreatedEv.setTag(CONFIG.CALENDAR_TAG_KEY, id);
     }
     updated++;
     Utilities.sleep(CONFIG.CALENDAR_WRITE_SLEEP_MS);
   });
 
-  // Delete events no longer present in Published (within window)
+  // Delete events no longer present in this calendar's desired list (within window)
   Object.keys(existingById).forEach((id) => {
     if (!desiredById[id]) {
       existingById[id].deleteEvent();
@@ -404,24 +440,27 @@ function buildCalendarEventSpec_(ev) {
   else if (ev.status === 'sold_out') prefix = '[SOLD OUT] ';
   else if (ev.status === 'full') prefix = '[FULL] ';
 
-  const title = `${prefix}${ev.title} (${ev.org_name})`;
-  const location = ev.location || ev.city || CONFIG.DEFAULT_CITY;
+  const titleHasOrg = ev.org_name && String(ev.title || '').toLowerCase().indexOf(String(ev.org_name).toLowerCase()) !== -1;
+  const title = titleHasOrg ? `${prefix}${ev.title}` : `${prefix}${ev.title} (${ev.org_name})`;
+  const rawLoc = String(ev.location || '').trim();
+  const cityStr = String(ev.city || CONFIG.DEFAULT_CITY).trim();
+  let location = rawLoc || cityStr || CONFIG.DEFAULT_CITY;
+  if (rawLoc && cityStr && rawLoc.toLowerCase().indexOf(cityStr.toLowerCase()) === -1) {
+    location = `${rawLoc}, ${cityStr}`;
+  }
 
   const lines = [];
-  lines.push(`${ev.org_name} · ${ev.type === 'class' ? 'Class / Workshop' : 'Peer Rope / Open Play'}${isTruthy_(ev.beginner_friendly) ? ' · Beginner-friendly' : ''}`);
   if (ev.status !== 'open') lines.push(`Status: ${ev.status.replace('_', ' ').toUpperCase()}`);
   if (ev.price) lines.push(`Price: ${ev.price}`);
   if (ev.notes) {
-    lines.push('');
+    if (lines.length) lines.push('');
     lines.push(ev.notes);
   }
   const safeUrl = sanitizeUrl_(ev.url) || sanitizeUrl_(ev.source_url);
   if (safeUrl) {
-    lines.push('');
-    lines.push(`Details & tickets: ${safeUrl}`);
+    if (lines.length) lines.push('');
+    lines.push(`Tickets: ${safeUrl}`);
   }
-  lines.push('');
-  lines.push(`[shibari-cal-id:${ev.event_id}]`);
 
   const hasTime = isValidTime_(ev.start_time);
   if (hasTime) {
@@ -521,6 +560,7 @@ function scrapeClubX_(today) {
     const infoObj = ev.info && typeof ev.info === 'object' ? ev.info : {};
     const rawInfo = String(infoObj.fi || infoObj.en || '');
     const plainInfo = stripHtml_(rawInfo);
+    const readableInfo = htmlToReadableText_(rawInfo);
     const haystack = `${nm} ${plainInfo}`;
 
     if (!/shibari|ropeplay|sidonta/i.test(haystack)) return;
@@ -557,8 +597,11 @@ function scrapeClubX_(today) {
                      !/vain jatkotaso/i.test(`${nm} ${plainInfo}`);
 
     const url = sanitizeUrl_(ev.url) || CONFIG.SOURCES.CLUBX;
-    const notes = truncate_(plainInfo, 500);
+    const notes = truncateMultiline_(readableInfo, 1500);
     const eventId = `clubx-${ev.id || slugify_(`${startDate}-${nm}`)}`;
+    const venueZipCity = [cleanText_(ev.venue_zip), cleanText_(ev.venue_city)].filter(Boolean).join(' ');
+    const venueParts = [cleanText_(ev.venue_name), cleanText_(ev.venue_address), venueZipCity].filter(Boolean);
+    const venueLocation = venueParts.length ? venueParts.join(', ') : 'ClubX, Mäkelänkatu 54A 203, 00510 Helsinki';
 
     results.push({
       event_id: eventId,
@@ -572,7 +615,7 @@ function scrapeClubX_(today) {
       end_date: endDate,
       start_time: startTime,
       end_time: endTime,
-      location: 'ClubX, Vallila',
+      location: venueLocation,
       status: ev.soldOut === true ? 'sold_out' : 'open',
       price,
       notes,
@@ -683,6 +726,46 @@ function extractKakumeiKanTimes_(product) {
   }
 
   return { start_time: '', end_time: '' };
+}
+
+function formatMinorPrice_(rawAmount, minorUnit) {
+  const num = Number(rawAmount);
+  if (!isFinite(num) || num <= 0) return '';
+  const val = num / Math.pow(10, minorUnit);
+  return val % 1 === 0 ? String(Math.round(val)) : val.toFixed(2).replace('.', ',');
+}
+
+function extractKakumeiKanPrice_(product) {
+  if (!product || !product.prices || typeof product.prices !== 'object') return '';
+  const prices = product.prices;
+  const minor = prices.currency_minor_unit !== undefined && prices.currency_minor_unit !== null
+    ? Number(prices.currency_minor_unit)
+    : 2;
+  const pr = prices.price_range;
+  if (pr && pr.min_amount !== undefined && pr.max_amount !== undefined) {
+    const lo = formatMinorPrice_(pr.min_amount, minor);
+    const hi = formatMinorPrice_(pr.max_amount, minor);
+    if (lo && hi && lo !== hi) return `${lo}–${hi} €`;
+    if (lo) return `${lo} €`;
+  }
+  const single = formatMinorPrice_(prices.price, minor);
+  return single ? `${single} €` : '';
+}
+
+function extractKakumeiKanNotes_(product) {
+  if (!product) return '';
+  const raw = product.description || product.short_description || '';
+  if (!raw) return '';
+  return truncateMultiline_(htmlToReadableText_(String(raw)), 1500);
+}
+
+function extractKakumeiKanLocation_(product) {
+  if (product) {
+    const text = cleanText_(stripHtml_(String(product.description || product.short_description || '')));
+    const m = text.match(/\b([A-ZÄÖÅ][a-zäöå]+(?:katu|tie|kuja|ranta|polku|linja)\s+\d+[A-Za-z0-9/]*)/);
+    if (m) return cleanText_(m[1]);
+  }
+  return 'Saariniemenkatu 3';
 }
 
 function scrapeKakumeiKan_(today) {
@@ -865,10 +948,10 @@ function scrapeKakumeiKan_(today) {
       end_date: endDate,
       start_time: times.start_time,
       end_time: times.end_time,
-      location: 'Hakaniemi',
+      location: extractKakumeiKanLocation_(product),
       status,
-      price: '',
-      notes: '',
+      price: extractKakumeiKanPrice_(product),
+      notes: extractKakumeiKanNotes_(product),
       url: sanitizeUrl_(effectiveHref) || CONFIG.SOURCES.KAKUMEI_KAN,
       source_url: CONFIG.SOURCES.KAKUMEI_KAN,
       last_seen: today,
@@ -975,7 +1058,7 @@ function scrapeHelsinkiShibariWorkshops_(today) {
       end_date: endDate,
       start_time: '',
       end_time: '',
-      location: 'Eskus, Suvilahti',
+      location: 'Eskus, Kaasutehtaankatu 1/33',
       status,
       price: '',
       notes: noteParts.join(' '),
@@ -1015,7 +1098,7 @@ function scrapeHelsinkiShibariPeerRope_(today) {
 
   const flushPending = () => {
     if (!pending) return;
-    const fullNotes = cleanText_(pending.notes.join(' '));
+    const fullNotes = cleanMultiline_(pending.notes.join('\n\n'));
     const combined = `${pending.title} ${fullNotes}`;
     const isPlayNight = /play\s*night|not recommended for.*beginner/i.test(combined);
     const title = pending.title.replace(/\s*\(NEW!\)\s*$/i, '').trim();
@@ -1033,10 +1116,10 @@ function scrapeHelsinkiShibariPeerRope_(today) {
       end_date: pending.startDate,
       start_time: '19:00',
       end_time: '23:00',
-      location: 'Eskus, Suvilahti',
+      location: 'Eskus, Kaasutehtaankatu 1/33',
       status: /cancel|peruttu/i.test(combined) ? 'cancelled' : 'open',
       price: '7 €',
-      notes: truncate_(fullNotes, 500),
+      notes: truncateMultiline_(fullNotes, 1500),
       url: `${CONFIG.SOURCES.HS_PEER_ROPE}#program`,
       source_url: CONFIG.SOURCES.HS_PEER_ROPE,
       last_seen: today,
@@ -1134,7 +1217,7 @@ function scrapeClubMore_(today) {
       const t = cleanText_(stripHtml_(p));
       if (t) noteBlocks.push(t);
     });
-    const notesText = truncate_(noteBlocks.join(' '), 500);
+    const notesText = truncateMultiline_(noteBlocks.join('\n\n'), 1500);
 
     const priceMatch = notesText.match(/(\d+(?:[.,]\d{1,2})?\s*€)/);
     const price = priceMatch ? cleanText_(priceMatch[1]) : '';
@@ -1317,8 +1400,10 @@ function scrapeUnisexTampere_(today) {
       .filter((t) => t && typeof t === 'object')
       .map((t) => String(t.slug || '').toLowerCase());
 
-    const descLinesText = htmlToLinesText_(String(ev.description || ''));
+    const rawDesc = String(ev.description || '');
+    const descLinesText = htmlToLinesText_(rawDesc);
     const descPlain = cleanText_(descLinesText);
+    const descReadable = htmlToReadableText_(rawDesc);
     const haystack = `${rawTitle} ${tagSlugs.join(' ')} ${descPlain}`;
 
     const inRopeCat = catSlugs.indexOf('koysisidontaa') !== -1 && ropeKwRe.test(haystack);
@@ -1377,7 +1462,7 @@ function scrapeUnisexTampere_(today) {
       location: location,
       status: status,
       price: formatUnisexPrice_(String(ev.cost || '')),
-      notes: truncate_(descPlain, 500),
+      notes: truncateMultiline_(descReadable, 1500),
       url: sanitizeUrl_(String(ev.url || '')) || CONFIG.SOURCES.UNISEX_PAGE,
       source_url: CONFIG.SOURCES.UNISEX_PAGE,
       last_seen: today,
@@ -1498,9 +1583,9 @@ function rihmosBuildEvent_(opts) {
     /alkeis|alkeet|matalan\s+kynnyksen|jamit|\bjam\b|makuuhuone/i.test(opts.rawTitle) &&
     !/vain\s+kokeneille|advanced/i.test(opts.rawTitle);
   const cleanedAnchor = opts.anchorText
-    ? cleanText_(opts.anchorText.replace(/\s*\|{1,2}\s*/g, ' '))
+    ? cleanMultiline_(opts.anchorText)
     : '';
-  const anchorLower = cleanedAnchor.toLowerCase();
+  const anchorLower = cleanText_(cleanedAnchor).toLowerCase();
   const rawTitleClean = cleanText_(opts.rawTitle);
   const titlePrefixRe = rawTitleClean
     ? new RegExp(`^${rawTitleClean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[—–:\\-]?\\s*`, 'i')
@@ -1538,7 +1623,7 @@ function rihmosBuildEvent_(opts) {
     location: opts.location,
     status: rihmosStatus_(opts.statusText),
     price: rihmosExtractPrice_(opts.anchorText),
-    notes: truncate_(notesParts.join(' '), 500),
+    notes: truncateMultiline_(notesParts.join('\n\n'), 1500),
     url: sanitizeUrl_(url) || CONFIG.SOURCES.RIHMOS_CALENDAR,
     source_url: CONFIG.SOURCES.RIHMOS_CALENDAR,
     last_seen: opts.today,
@@ -1556,9 +1641,7 @@ function scrapeRihmos_(today) {
   let am;
   while ((am = anchorRe.exec(html)) !== null) {
     const aid = am[1].trim().toLowerCase();
-    const bodyText = cleanText_(
-      stripHtml_(am[2].replace(/<br\s*\/?>/gi, ' | ').replace(/<\/p>/gi, ' || '))
-    );
+    const bodyText = htmlToReadableText_(am[2]);
     if (aid && bodyText) anchors[aid] = bodyText;
   }
 
@@ -1873,7 +1956,7 @@ function normalizeEvent_(ev) {
     location: cleanText_(ev.location),
     status: normalizeStatus_(ev.status),
     price: cleanText_(ev.price),
-    notes: cleanText_(ev.notes),
+    notes: cleanMultiline_(ev.notes),
     url: sanitizeUrl_(ev.url) || sanitizeUrl_(ev.source_url),
     source_url: sanitizeUrl_(ev.source_url),
     last_seen: cleanText_(ev.last_seen),
@@ -1955,10 +2038,41 @@ function cleanText_(s) {
   return String(s || '').replace(/\s+/g, ' ').trim();
 }
 
+function cleanMultiline_(s) {
+  return String(s || '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .split('\n')
+    .map((ln) => ln.replace(/[ \t]+/g, ' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function truncate_(s, maxLen) {
   const clean = cleanText_(s);
   if (clean.length <= maxLen) return clean;
   return clean.slice(0, maxLen - 1).replace(/\s+\S*$/, '') + '…';
+}
+
+function truncateMultiline_(s, maxLen) {
+  const clean = cleanMultiline_(s);
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen - 1).replace(/\s+\S*$/, '').trim() + '…';
+}
+
+function htmlToReadableText_(html) {
+  const s = String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<span[^>]*class="p"[^>]*>/gi, '\n\n')
+    .replace(/<\/(?:p|div|h[1-6]|blockquote)>/gi, '\n\n')
+    .replace(/<\/li>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '\n')
+    .replace(/<\/(?:td|th)>/gi, ' ')
+    .replace(/<[^>]+>/g, '');
+  return cleanMultiline_(decodeEntities_(s));
 }
 
 function slugify_(s) {

@@ -6,14 +6,32 @@ window.SHIBARI_CALENDAR_CONFIG = {
   icsPath: './events.ics',
   goatcounterCode: 'sinilandia',
   cities: ['Helsinki', 'Tampere', 'Turku'],
-  googleCalendar: {
-    addUrl:
-      'https://calendar.google.com/calendar/u/0?cid=YjU3OWJlODA2OGE4MGUyZjQ4NDM5YTFkZTEwMmNkYTM5ZTE0OTAzMGQ5OGMxOTczMjY2NTdmZTk1MDdhZTFmNkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t',
-    icalUrl:
-      'https://calendar.google.com/calendar/ical/b579be8068a80e2f48439a1de102cda39e149030d98c197326657fe9507ae1f6%40group.calendar.google.com/public/basic.ics',
-    embedUrl:
-      'https://calendar.google.com/calendar/embed?src=b579be8068a80e2f48439a1de102cda39e149030d98c197326657fe9507ae1f6%40group.calendar.google.com&ctz=Europe%2FHelsinki',
-  },
+  googleCalendars: [
+    {
+      id: 'helsinki',
+      city: 'Helsinki',
+      cities: ['Helsinki'],
+      title: 'Helsinki',
+      addUrl:
+        'https://calendar.google.com/calendar/u/0?cid=YjU3OWJlODA2OGE4MGUyZjQ4NDM5YTFkZTEwMmNkYTM5ZTE0OTAzMGQ5OGMxOTczMjY2NTdmZTk1MDdhZTFmNkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t',
+      icalUrl:
+        'https://calendar.google.com/calendar/ical/b579be8068a80e2f48439a1de102cda39e149030d98c197326657fe9507ae1f6%40group.calendar.google.com/public/basic.ics',
+      embedUrl:
+        'https://calendar.google.com/calendar/embed?src=b579be8068a80e2f48439a1de102cda39e149030d98c197326657fe9507ae1f6%40group.calendar.google.com&ctz=Europe%2FHelsinki',
+    },
+    {
+      id: 'tampere',
+      city: 'Tampere',
+      cities: ['Tampere', 'Turku'],
+      title: 'Tampere',
+      addUrl:
+        'https://calendar.google.com/calendar/u/0?cid=Y2U1OWM4MGI2NDUxNjJmMDIzYzMyOTcwNWM2OTQ2MGIzN2ExNGY5N2E5NTFhOGUwNDZmNzlmNDcwZDI0Y2EzMEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t',
+      icalUrl:
+        'https://calendar.google.com/calendar/ical/ce59c80b645162f023c329705c69460b37a14f97a951a8e046f79f470d24ca30%40group.calendar.google.com/public/basic.ics',
+      embedUrl:
+        'https://calendar.google.com/calendar/embed?src=ce59c80b645162f023c329705c69460b37a14f97a951a8e046f79f470d24ca30%40group.calendar.google.com&ctz=Europe%2FHelsinki',
+    },
+  ],
   allowedDomains: [
     'helsinkishibari.com',
     'www.helsinkishibari.com',
@@ -28,7 +46,6 @@ window.SHIBARI_CALENDAR_CONFIG = {
     'www.rihmos.fi',
     'unisex.fi',
     'www.unisex.fi',
-    'mymayropes.keino.io',
   ],
   organizations: [
     {
@@ -56,7 +73,7 @@ window.SHIBARI_CALENDAR_CONFIG = {
       name: 'Shibari Ropeplay',
       shortName: 'Shibari Ropeplay',
       cities: ['Helsinki'],
-      area: 'Vallila',
+      area: 'ClubX, Vallila',
       color: '#6D28D9',
       shape: 'triangle',
       url: 'https://clubx.biletti.fi/',
@@ -76,7 +93,7 @@ window.SHIBARI_CALENDAR_CONFIG = {
       name: 'Rihmos',
       shortName: 'Rihmos',
       cities: ['Tampere', 'Turku'],
-      area: 'Näsilinnankatu 22 A',
+      area: 'Keskusta',
       color: '#C2410C',
       shape: 'hexagon',
       url: 'https://www.rihmos.fi/#kalenteri',
@@ -86,20 +103,10 @@ window.SHIBARI_CALENDAR_CONFIG = {
       name: 'Unisex Tampere',
       shortName: 'Unisex Tampere',
       cities: ['Tampere'],
-      area: 'Rautatienkatu 22',
+      area: 'Keskusta',
       color: '#0369A1',
       shape: 'capsule',
       url: 'https://www.unisex.fi/tapahtumakalenteri/',
-    },
-    {
-      id: 'mymay_ropes',
-      name: 'MyMay Ropes',
-      shortName: 'MyMay Ropes',
-      cities: ['Tampere'],
-      area: 'Tampere',
-      color: '#A16207',
-      shape: 'star',
-      url: 'https://mymayropes.keino.io/events',
     },
   ],
 };

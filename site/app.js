@@ -99,8 +99,10 @@
 
   function setTheme(mode, persist) {
     document.documentElement.setAttribute('data-mode', mode);
-    document.getElementById('theme-icon').textContent = mode === 'dark' ? '☀' : '☾';
-    document.getElementById('theme-label').textContent = mode === 'dark' ? 'Light' : 'Dark';
+    var lightBtn = document.getElementById('btn-theme-light');
+    var darkBtn = document.getElementById('btn-theme-dark');
+    if (lightBtn) lightBtn.setAttribute('aria-pressed', mode === 'light' ? 'true' : 'false');
+    if (darkBtn) darkBtn.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
     if (persist) {
       try { localStorage.setItem('shibari-calendar-theme', mode); } catch (e) {}
     }
@@ -151,9 +153,9 @@
   function matchesSearch(ev) {
     var q = state.search.trim().toLowerCase();
     if (!q) return true;
-    var org = ORG_MAP[ev.org] || { name: ev.org_name || '' };
+    var org = ORG_MAP[ev.org] || { name: ev.org_name || '', area: '' };
     var hay = [
-      ev.title, ev.notes, ev.price, ev.location, ev.city, ev.org_name, org.name,
+      ev.title, ev.notes, ev.price, ev.location, org.area, ev.city, ev.org_name, org.name,
     ].join(' ').toLowerCase();
     return hay.indexOf(q) !== -1;
   }
@@ -515,8 +517,15 @@
         orgPill.appendChild(orgName);
         meta.appendChild(orgPill);
 
-        var place = ev.location || orgMeta.area || '';
         var evCity = ev.city || 'Helsinki';
+        var knownOrg = ORG_MAP[ev.org];
+        var place;
+        if (knownOrg) {
+          var isHomeCity = !Array.isArray(knownOrg.cities) || knownOrg.cities[0] === evCity;
+          place = isHomeCity ? (knownOrg.area || '') : '';
+        } else {
+          place = ev.location || '';
+        }
         if (evCity && place.toLowerCase().indexOf(evCity.toLowerCase()) === -1) {
           place = place ? (place + ', ' + evCity) : evCity;
         }
@@ -654,17 +663,119 @@
     renderEventList();
   }
 
+  function buildEmbedUrl(rawUrl) {
+    try {
+      var u = new URL(rawUrl);
+      u.searchParams.set('wkst', '2');
+      var lang = String((navigator.language || (navigator.languages && navigator.languages[0]) || '')).toLowerCase();
+      if (!lang || /^en(?:\b|-|_)/i.test(lang)) {
+        u.searchParams.set('hl', 'en_GB');
+      }
+      return u.href;
+    } catch (e) {
+      return rawUrl;
+    }
+  }
+
+  function renderCalendars() {
+    var container = document.getElementById('calendar-list');
+    if (!container) return;
+    container.textContent = '';
+
+    var list = (cfg && Array.isArray(cfg.googleCalendars) ? cfg.googleCalendars : []).slice();
+    list.sort(function (a, b) {
+      return String(a.title || '').localeCompare(String(b.title || ''));
+    });
+
+    list.forEach(function (cal) {
+      var section = document.createElement('section');
+      section.className = 'calendar-section';
+      section.dataset.calendar = cal.id || '';
+      section.dataset.cities = (Array.isArray(cal.cities) ? cal.cities : [cal.city]).filter(Boolean).join(',');
+
+      var header = document.createElement('div');
+      header.className = 'calendar-section-header';
+
+      var heading = document.createElement('div');
+      heading.className = 'calendar-section-heading';
+      var title = document.createElement('h2');
+      title.className = 'calendar-section-title';
+      title.textContent = cal.title || cal.city || 'Calendar';
+      heading.appendChild(title);
+      if (cal.note) {
+        var note = document.createElement('p');
+        note.className = 'calendar-section-note';
+        note.textContent = cal.note;
+        heading.appendChild(note);
+      }
+
+      var actions = document.createElement('div');
+      actions.className = 'calendar-section-actions';
+
+      if (cal.addUrl) {
+        var addLink = document.createElement('a');
+        addLink.className = 'btn btn-secondary';
+        addLink.href = cal.addUrl;
+        addLink.target = '_blank';
+        addLink.rel = 'noopener noreferrer';
+        var plusSpan = document.createElement('span');
+        plusSpan.setAttribute('aria-hidden', 'true');
+        plusSpan.textContent = '+';
+        var addTxt = document.createElement('span');
+        addTxt.textContent = 'Google Calendar';
+        addLink.appendChild(plusSpan);
+        addLink.appendChild(addTxt);
+        actions.appendChild(addLink);
+      }
+
+      if (cal.icalUrl) {
+        var subBtn = document.createElement('button');
+        subBtn.type = 'button';
+        subBtn.className = 'btn btn-secondary';
+        subBtn.textContent = 'Subscribe (.ics)';
+        subBtn.addEventListener('click', function () {
+          var label = cal.title || cal.city || '';
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(cal.icalUrl)
+              .then(function () {
+                showToast('Copied ' + label + ' .ics feed URL — paste it into Apple Calendar, Outlook, or Google Calendar to subscribe.');
+              })
+              .catch(function () {
+                window.open(cal.icalUrl, '_blank', 'noopener,noreferrer');
+              });
+          } else {
+            window.open(cal.icalUrl, '_blank', 'noopener,noreferrer');
+          }
+        });
+        actions.appendChild(subBtn);
+      }
+
+      header.appendChild(heading);
+      header.appendChild(actions);
+
+      var bezel = document.createElement('div');
+      bezel.className = 'glass-card calendar-bezel';
+      if (cal.embedUrl) {
+        var iframe = document.createElement('iframe');
+        iframe.className = 'gcal-iframe';
+        iframe.title = 'Shibari Calendar — ' + (cal.title || cal.city || 'Google Calendar');
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.src = buildEmbedUrl(cal.embedUrl);
+        bezel.appendChild(iframe);
+      }
+
+      section.appendChild(header);
+      section.appendChild(bezel);
+      container.appendChild(section);
+    });
+  }
+
   function initStaticConfig() {
     if (cfg && cfg.siteTitle) document.getElementById('site-title').textContent = cfg.siteTitle;
     if (cfg && cfg.subtitle) document.getElementById('site-subtitle').textContent = cfg.subtitle;
 
-    var gcal = (cfg && cfg.googleCalendar) || {};
-    var addBtn = document.getElementById('btn-add-gcal');
-    if (gcal.addUrl) addBtn.href = gcal.addUrl;
-
-    var iframe = document.getElementById('gcal-iframe');
-    if (gcal.embedUrl) iframe.src = gcal.embedUrl;
-
+    renderCalendars();
     setTheme(getTheme(), false);
   }
 
@@ -733,23 +844,11 @@
   }
 
   function wireControls() {
-    document.getElementById('btn-theme-toggle').addEventListener('click', function () {
-      setTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
+    document.getElementById('btn-theme-light').addEventListener('click', function () {
+      setTheme('light', true);
     });
-
-    document.getElementById('btn-ics').addEventListener('click', function () {
-      var icsAbsUrl = new URL((cfg && cfg.icsPath) || './events.ics', window.location.href).href;
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(icsAbsUrl)
-          .then(function () {
-            showToast('Copied .ics feed URL — paste it into Apple Calendar, Outlook, or Google Calendar to subscribe.');
-          })
-          .catch(function () {
-            window.location.href = (cfg && cfg.icsPath) || './events.ics';
-          });
-      } else {
-        window.location.href = (cfg && cfg.icsPath) || './events.ics';
-      }
+    document.getElementById('btn-theme-dark').addEventListener('click', function () {
+      setTheme('dark', true);
     });
 
     document.getElementById('tab-list').addEventListener('click', function () {
@@ -770,6 +869,9 @@
 
     document.getElementById('search-input').addEventListener('input', function (e) {
       state.search = e.target.value;
+      if (state.tab !== 'list' && state.search.trim() !== '') {
+        state.tab = 'list';
+      }
       renderAll();
     });
 
