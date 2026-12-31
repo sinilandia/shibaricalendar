@@ -442,6 +442,7 @@
         var card = document.createElement('article');
         card.className = 'glass-card event-card' + (ev.status !== 'open' ? ' unavailable' : '') + (past ? ' past' : '');
         card.dataset.org = ev.org;
+        card.dataset.status = ev.status || 'open';
         card.style.setProperty('--org-color', orgMeta.color);
 
         var row = document.createElement('div');
